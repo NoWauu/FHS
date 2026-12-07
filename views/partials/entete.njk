@@ -1,0 +1,21 @@
+{% set surAccueil = page.chemin == '/' %}
+<header class="entete" data-entete>
+  <div class="entete__barre">
+    <a class="entete__titre" href="/">{{ site.titreCourt }}</a>
+
+    <nav class="entete__nav" aria-label="Sections du dossier">
+      <ul>
+        {% for lien in site.navigation %}
+        <li><a href="{{ '' if surAccueil else '/' }}#{{ lien.ancre }}" data-nav-lien="{{ lien.ancre }}">{{ lien.libelle }}</a></li>
+        {% endfor %}
+        <li class="entete__nav-mobile"><a href="/sources">Sources</a></li>
+      </ul>
+    </nav>
+
+    <div class="entete__outils">
+      <a class="entete__outil entete__outil--large" href="/sources"{% if page.chemin == '/sources' %} aria-current="page"{% endif %}>Sources</a>
+      <button class="entete__outil" type="button" data-bascule-theme aria-pressed="false">Mode lecture</button>
+    </div>
+  </div>
+  <div class="entete__progression" aria-hidden="true"><span data-progression></span></div>
+</header>

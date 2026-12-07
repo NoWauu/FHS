@@ -1,0 +1,43 @@
+{#
+  Page d'erreur, volontairement indépendante du contenu (qui peut être la cause de l'erreur).
+  Reçoit : statut, titre, message, erreursContenu, pile (voir src/common/all-exceptions.filter.ts).
+#}
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ statut }} {{ titre }}</title>
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body class="trame bg-fond font-texte text-corps text-encre">
+  <main class="page-erreur">
+    <div class="millesime millesime--moyen"><span class="millesime__annee">{{ statut }}</span></div>
+    <h1 class="titre-section">{{ titre }}</h1>
+    <p class="chapo">{{ message }}</p>
+
+    {% if erreursContenu | length %}
+    <section class="page-erreur__bloc">
+      <h2>{{ erreursContenu | length }} erreur(s) dans content/</h2>
+      <table class="page-erreur__table">
+        <thead><tr><th scope="col">Fichier</th><th scope="col">Champ</th><th scope="col">Problème</th></tr></thead>
+        <tbody>
+          {% for e in erreursContenu %}
+          <tr><td><code>{{ e.fichier }}</code></td><td><code>{{ e.champ }}</code></td><td>{{ e.message }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </section>
+    {% endif %}
+
+    {% if pile %}
+    <section class="page-erreur__bloc">
+      <h2>Pile d’appel</h2>
+      <pre class="page-erreur__pile">{{ pile }}</pre>
+    </section>
+    {% endif %}
+
+    <p><a href="/">Revenir à l’accueil</a></p>
+  </main>
+</body>
+</html>

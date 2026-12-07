@@ -1,0 +1,37 @@
+{% from "macros/ui.njk" import pastille %}
+<section class="section section--surface" id="positions" aria-labelledby="titre-positions">
+  <div class="conteneur conteneur--large">
+    <header class="entete-section">
+      <h2 class="titre-section" id="titre-positions">{{ positions.titre | typo }}</h2>
+      <p class="entete-section__intro">{{ positions.intro | safe }}</p>
+    </header>
+
+    <div class="face-a-face">
+      {% for camp in positions.camps %}
+      <section class="camp camp--{{ camp.famille }}" aria-labelledby="camp-{{ camp.id }}">
+        <h3 class="camp__titre" id="camp-{{ camp.id }}">{{ pastille(camp.famille) }}{{ camp.titre | typo }}</h3>
+        <p class="camp__resume">{{ camp.resume | safe }}</p>
+        <ul class="arguments">
+          {% for arg in camp.arguments %}
+          <li class="argument">
+            <p class="argument__porteurs">{{ arg.porteurs }}</p>
+            <p class="argument__texte">{{ arg.texte | safe }}</p>
+          </li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% endfor %}
+    </div>
+
+    <div class="nuances">
+      <section class="nuance">
+        <h3 class="nuance__titre">{{ positions.entreDeux.titre | typo }}</h3>
+        <div class="prose-dossier">{{ positions.entreDeux.texte | safe }}</div>
+      </section>
+      <section class="nuance nuance--donnees">
+        <h3 class="nuance__titre">{{ positions.donnees.titre | typo }}</h3>
+        <div class="prose-dossier">{{ positions.donnees.texte | safe }}</div>
+      </section>
+    </div>
+  </div>
+</section>

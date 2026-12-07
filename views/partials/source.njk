@@ -1,0 +1,17 @@
+{# Une entrée de bibliographie. Attend la variable `s` (une source de sources.yaml). #}
+<li class="source{% if s.aVerifier and flags.editorial %} source--a-verifier{% endif %}" id="source-{{ s.id }}" value="{{ s.numero }}">
+  <span class="source__numero">{{ s.numero }}</span>
+  <span class="source__corps">
+    {% if s.url %}
+    <a class="source__titre" href="{{ s.url }}" target="_blank" rel="noopener noreferrer"{% if s.langue != 'fr' %} hreflang="{{ s.langue }}"{% endif %}>{{ s.titre }}</a>
+    {% else %}
+    <span class="source__titre">{{ s.titre }}</span>
+    {% endif %}
+    <span class="source__meta">
+      {{ s.media }}{% if s.auteur %}, {{ s.auteur }}{% endif %}{% if s.date %}, {{ s.date | dateFr }}{% endif %}{% if s.langue == 'en' %} (en anglais){% elif s.langue == 'he' %} (en hébreu){% endif %}
+    </span>
+    {% if s.aVerifier and flags.editorial %}
+    <span class="source__alerte">À vérifier{% if s.note %} : {{ s.note }}{% endif %}</span>
+    {% endif %}
+  </span>
+</li>

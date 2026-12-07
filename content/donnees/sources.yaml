@@ -1,0 +1,396 @@
+# =============================================================================
+# SOURCES
+# -----------------------------------------------------------------------------
+# Une source = un identifiant (kebab-case) que l'on cite dans le texte : [@id]
+# Plusieurs sources à la fois : [@id1; @id2]
+#
+# Le NUMÉRO affiché ([1], [2]…) est la position dans cette liste :
+# ajoutez les nouvelles sources à la fin pour ne pas renuméroter les anciennes.
+#
+# aVerifier: true -> la source est soulignée en orange en mode rédaction
+# (npm run dev) et listée par `npm run check:content`. Expliquez pourquoi dans `note`.
+#
+# Champs : id, titre, media, auteur?, date? (AAAA, AAAA-MM ou AAAA-MM-JJ), url?,
+#          langue (fr|en|he), type (presse|analyse|rapport|juridique|encyclopedie|groupe)
+# =============================================================================
+
+sources:
+  # --- Histoire du dispositif (1948-2023) -------------------------------------
+  - id: jpost-2024-ben-gourion
+    titre: "How Ben-Gurion's pragmatic decision led to haredim draft exemption - analysis"
+    media: The Jerusalem Post
+    date: 2024-06
+    url: https://www.jpost.com/israel-news/politics-and-diplomacy/article-807773
+    type: analyse
+
+  - id: ynet-ben-gourion-avertissement
+    titre: "'I may have created draft dodgers': Ben-Gurion's forgotten warning on Haredi draft exemptions"
+    media: Ynetnews
+    url: https://www.ynetnews.com/article/bk230n5cgg
+    type: presse
+    aVerifier: true
+    note: date de publication à relever sur l'article
+
+  - id: jns-report-exemption
+    titre: "The Haredi draft: How a limited deferment turned into a national dispute"
+    media: JNS (Jewish News Syndicate)
+    url: https://www.jns.org/feature/the-haredi-draft-how-a-limited-deferment-turned-into-a-national-dispute
+    type: analyse
+    aVerifier: true
+    note: date de publication à relever ; vérifier le chiffre de 800 reports en 1977
+
+  - id: ynet-he-histoire-exemption
+    titre: "תולדות הפטור: מבן-גוריון ובגין ועד חוק טל (Histoire de l'exemption, de Ben-Gourion et Begin à la loi Tal)"
+    media: Ynet
+    url: https://www.ynet.co.il/articles/mobile/0,7340,L-4242559,00.html
+    langue: he
+    type: presse
+
+  - id: idi-armee-du-peuple
+    titre: "The “People's Army”?"
+    media: Israel Democracy Institute
+    url: https://en.idi.org.il/articles/24626
+    type: analyse
+    aVerifier: true
+    note: vérifier que l'article soutient les passages qui le citent (armée du peuple, crainte de la sécularisation)
+
+  - id: inss-recrutement-yeshiva
+    titre: "Recruitment of Yeshiva Students"
+    media: INSS, Strategic Assessment
+    url: https://www.inss.org.il/strategic_assessment/recruitment-of-yeshiva-students/
+    type: analyse
+    aVerifier: true
+    note: vérifier que l'article couvre les arrêts de 1998 et de 2017
+
+  - id: wikipedia-torato-umanuto
+    titre: "Torato Umanuto"
+    media: Wikipedia (en)
+    url: https://en.wikipedia.org/wiki/Torato_Umanuto
+    type: encyclopedie
+
+  - id: wikipedia-loi-tal
+    titre: "Tal Law"
+    media: Wikipedia (en)
+    url: https://en.wikipedia.org/wiki/Tal_Law
+    type: encyclopedie
+
+  - id: wikipedia-conscription-israel
+    titre: "Conscription in Israel"
+    media: Wikipedia (en)
+    url: https://en.wikipedia.org/wiki/Conscription_in_Israel
+    type: encyclopedie
+    aVerifier: true
+    note: "vérifier : plus de 80 % des jeunes Juifs servent ; durée (environ 30 mois pour les hommes) ; exemption religieuse des femmes ; Druzes ; volontariat bédouin"
+
+  - id: wikipedia-hazon-ish
+    titre: "Chazon Ish"
+    media: Wikipedia (en)
+    url: https://en.wikipedia.org/wiki/Chazon_Ish
+    type: encyclopedie
+    aVerifier: true
+    note: vérifier la mention de la rencontre de 1952 avec Ben-Gourion et de la parabole des deux chariots
+
+  # --- 2023-2024 : expiration, guerre, arrêt de la Cour suprême -----------------
+  - id: wikipedia-guerre-gaza
+    titre: "Gaza war"
+    media: Wikipedia (en)
+    url: https://en.wikipedia.org/wiki/Gaza_war
+    type: encyclopedie
+    aVerifier: true
+    note: confirmer le nombre de réservistes mobilisés en octobre 2023 (environ 300 000 selon le groupe)
+
+  - id: loc-2024-cour-supreme
+    titre: "Israel: High Court Rules That State Must Draft Yeshiva Students to the Military"
+    media: Library of Congress, Global Legal Monitor
+    date: 2024-07-02
+    url: https://www.loc.gov/item/global-legal-monitor/2024-07-02/israel-high-court-rules-that-state-must-draft-yeshiva-students-to-the-military/
+    type: juridique
+
+  - id: idi-2024-decision-unanime
+    titre: "A Sharp, Unequivocal, and Unanimous Supreme Court Decision to Draft Haredim"
+    media: Israel Democracy Institute
+    date: 2024-06
+    url: https://en.idi.org.il/articles/54731
+    type: analyse
+
+  - id: globes-2024-cour-supreme
+    titre: "Court rules state must conscript yeshiva students to IDF"
+    media: Globes
+    date: 2024-06-25
+    url: https://en.globes.co.il/en/article-court-rules-state-must-conscript-yeshiva-students-to-idf-1001482575
+    type: presse
+
+  - id: toi-2024-premieres-convocations
+    titre: "In historic move, IDF issues draft orders to 1,000 ultra-Orthodox men"
+    media: The Times of Israel
+    date: 2024-07
+    url: https://www.timesofisrael.com/in-historic-move-idf-said-to-issue-1000-draft-orders-to-ultra-orthodox-men/
+    type: presse
+
+  - id: npr-2024-gallant
+    titre: "Benjamin Netanyahu fires Defense Minister Yoav Gallant, replaces him with Israel Katz"
+    media: NPR
+    date: 2024-11-05
+    url: https://www.npr.org/2024/11/05/nx-s1-5179904/israel-defense-minister-gallant-fired-netanyahu
+    type: presse
+
+  - id: ynet-2024-gallant
+    titre: "Gallant says fired over disagreements on draft, hostages and accountability"
+    media: Ynetnews
+    date: 2024-11
+    url: https://www.ynetnews.com/article/hj8dubu111e
+    type: presse
+
+  # --- 2025 : convocations, départ des partis haredim --------------------------
+  - id: ynet-2025-24000-convocations
+    titre: "IDF Personnel Chief: 24,000 Draft Notices Sent to Ultra-Orthodox This Year - Only 1,200 Reported"
+    media: Ynetnews
+    date: 2025
+    url: https://www.ynetnews.com/article/afq7fkb4c
+    type: presse
+    aVerifier: true
+    note: relever la date exacte de l'audition à la Knesset (printemps-été 2025)
+
+  - id: toi-2025-utj-quitte
+    titre: "United Torah Judaism quits gov't to protest new proposal on army enlistment exemptions"
+    media: The Times of Israel
+    date: 2025-07-14
+    url: https://www.timesofisrael.com/united-torah-judaism-quits-govt-to-protest-new-proposal-on-army-enlistment-exemptions/
+    type: presse
+
+  - id: toi-2025-shas-quitte
+    titre: "Shas bolts gov't for failing to enshrine Haredi non-enlistment in law, remains part of PM's coalition"
+    media: The Times of Israel
+    date: 2025-07-16
+    url: https://www.timesofisrael.com/shas-bolts-government-over-haredi-enlistment-remains-part-of-pms-coalition/
+    type: presse
+
+  - id: aljazeera-2025-utj
+    titre: "Israeli ultra-Orthodox party quits Netanyahu government over conscription"
+    media: Al Jazeera
+    date: 2025-07-15
+    url: https://www.aljazeera.com/news/2025/7/15/israeli-ultra-orthodox-party-quits-netanyahu-government-over-conscription
+    type: presse
+
+  # --- Données : démographie, emploi, économie, armée ---------------------------
+  - id: idi-2023-rapport-statistique
+    titre: "Annual Statistical Report on Ultra-Orthodox (Haredi) Society in Israel 2023"
+    media: Israel Democracy Institute
+    auteur: Gilad Malach, Lee Cahaner
+    date: 2023-12
+    url: https://en.idi.org.il/publications/52436
+    type: rapport
+
+  - id: idi-2024-rapport-statistique
+    titre: "Statistical Report on Ultra-Orthodox Society in Israel 2024"
+    media: Israel Democracy Institute
+    date: 2024
+    url: https://idi.org.il/media/27145/statistical-report-on-ultra-orthodox-society-in-israel-2024.pdf
+    type: rapport
+    aVerifier: true
+    note: confirmer dans le PDF les chiffres 13,6 % (2023), croissance de 4 %/an et projection de 16 % en 2030
+
+  - id: idi-2025-rapport-statistique
+    titre: "Annual Statistical Report on Ultra-Orthodox (Haredi) Society in Israel 2025"
+    media: Israel Democracy Institute
+    date: 2025-12
+    url: https://en.idi.org.il/publications/63300
+    type: rapport
+    aVerifier: true
+    note: confirmer 53-54 % d'emploi chez les hommes haredim et le chiffre de 1,45 million (14 %)
+
+  - id: jpost-2025-rapport-idi
+    titre: "Haredi population grows rapidly while male employment and army service stall, IDI report finds"
+    media: The Jerusalem Post
+    date: 2025-12
+    url: https://www.jpost.com/israel-news/article-880294
+    type: presse
+
+  - id: sipri-2025-depenses-militaires
+    titre: "Trends in World Military Expenditure, 2024"
+    media: SIPRI (Stockholm International Peace Research Institute)
+    date: 2025-04
+    url: https://www.sipri.org/sites/default/files/2025-04/2504_fs_milex_2024.pdf
+    type: rapport
+
+  - id: boi-2025-rapport-annuel
+    titre: "Bank of Israel Annual Report 2025, chapitre 1"
+    media: Banque d'Israël
+    date: 2026
+    url: https://www.boi.org.il/media/kfthsnyl/2025-chap-1e.pdf
+    type: rapport
+    aVerifier: true
+    note: confirmer dans le chapitre le coût budgétaire de la guerre (environ 350 milliards de shekels)
+
+  - id: maariv-2026-cout-guerre
+    titre: "350 מיליארד שקל למלחמה: האזהרה החריפה של בנק ישראל (350 milliards de shekels pour la guerre : l'avertissement de la Banque d'Israël)"
+    media: Maariv
+    auteur: Yehuda Sharoni
+    date: 2026
+    url: https://www.maariv.co.il/economy/israel/article-1300338
+    langue: he
+    type: presse
+
+  - id: boi-2025-communique-conscription
+    titre: "[Communiqué de presse sur le projet de loi de conscription]"
+    media: Banque d'Israël
+    date: 2025-12-10
+    url: https://boi.org.il/en/communication-and-publications/press-releases/10-12-25-en/
+    type: rapport
+
+  - id: ynet-2025-banque-israel-conscription
+    titre: "Bank of Israel warns draft law will not ease IDF reserve burden as penalties lack teeth"
+    media: Ynetnews
+    date: 2025-12
+    url: https://www.ynetnews.com/article/b1omlfug11g
+    type: presse
+
+  - id: ynet-penurie-12000
+    titre: "IDF chief again warns of 12,000-soldier shortage as Israel debates Haredi draft law"
+    media: Ynetnews
+    url: https://www.ynetnews.com/article/ske9xt000fe
+    type: presse
+    aVerifier: true
+    note: date de publication à relever
+
+  - id: toi-zamir-lettre
+    titre: "IDF chief warns PM, Katz that manpower shortage harming army's preparedness"
+    media: The Times of Israel
+    url: https://www.timesofisrael.com/idf-chief-said-to-warn-pm-katz-that-manpower-shortage-harming-armys-preparedness/
+    type: presse
+
+  # --- 2026 : sanctions, loi de gel, élections, coalition -------------------------
+  - id: toi-2026-sanctions-financieres
+    titre: "High Court orders government to impose financial sanctions on Haredi draft evaders"
+    media: The Times of Israel
+    url: https://www.timesofisrael.com/high-court-orders-government-to-impose-financial-sanctions-on-haredi-draft-evaders/
+    type: presse
+    aVerifier: true
+    note: confirmer la date (avril 2026 selon la carte des acteurs du groupe)
+
+  - id: toi-2026-oppressif
+    titre: "Haredi leaders assail 'oppressive' court's order to sanction draft evaders"
+    media: The Times of Israel (fil d'actualité)
+    url: https://www.timesofisrael.com/liveblog_entry/haredi-leaders-assail-oppressive-courts-order-to-sanction-draft-evaders/
+    type: presse
+
+  - id: globes-2026-sanctions
+    titre: "Supreme Court orders financial sanctions for draft evaders"
+    media: Globes
+    url: https://en.globes.co.il/en/article-1001540993
+    type: presse
+
+  - id: ynet-2026-loi-gel
+    titre: "Law freezing arrests of Haredi draft evaders passes Knesset as Netanyahu absent from vote"
+    media: Ynetnews
+    date: 2026-07
+    url: https://www.ynetnews.com/business/article/byqcgcqemg
+    type: presse
+
+  - id: globes-2026-suspension
+    titre: "High Court suspends law banning arrests of haredi draft dodgers"
+    media: Globes
+    date: 2026-07
+    url: https://en.globes.co.il/en/article-1001549518
+    type: presse
+
+  - id: toi-2026-annulation
+    titre: "High Court annuls Haredi draft-dodger arrest ban as unconstitutional violation of equality"
+    media: The Times of Israel
+    date: 2026-09-03
+    url: https://www.timesofisrael.com/high-court-annuls-haredi-draft-dodger-arrest-ban-as-unconstitutional-violation-of-equality/
+    type: presse
+
+  - id: haaretz-2026-annulation
+    titre: "'Glaring Flaws': Israel's Top Court Strikes Down Law Preventing Arrest of Haredi Draft Dodgers"
+    media: Haaretz
+    date: 2026-09-03
+    url: https://www.haaretz.com/israel-news/israel-politics/2026-09-03/ty-article/.premium/israels-top-court-strikes-down-law-preventing-arrest-of-haredi-draft-dodgers/000001a0-68b7-dca9-a1e2-7dfff1700000
+    type: presse
+
+  - id: toi-2026-resultats
+    titre: "With all votes counted, Netanyahu's bloc has 53 seats, Eisenkot's 48, Arab parties 19"
+    media: The Times of Israel
+    date: 2026-10
+    url: https://www.timesofisrael.com/with-all-votes-counted-netanyahus-bloc-at-53-seats-eisenkots-48-arab-parties-19/
+    type: presse
+
+  - id: manara-2026-election
+    titre: "Israel's Election: A Majority Against Netanyahu, but No Coalition to Replace Him"
+    media: Manara Magazine
+    date: 2026-11
+    url: https://manaramagazine.org/2026/11/israels-election-netanyahu-coalition/
+    type: analyse
+
+  - id: toi-2026-eisenkot-haredim
+    titre: "Eisenkot said prioritizing efforts to form coalition with ultra-Orthodox"
+    media: The Times of Israel
+    date: 2026-11
+    url: https://www.timesofisrael.com/eisenkot-said-prioritizing-efforts-to-form-coalition-with-ultra-orthodox/
+    type: presse
+
+  - id: jpost-2026-haredim-eisenkot
+    titre: "Haredi parties consider Gadi Eisenkot coalition amid military draft crisis"
+    media: The Jerusalem Post
+    date: 2026-11
+    url: https://www.jpost.com/israel-election-2026/article-914275
+    type: presse
+
+  - id: haaretz-2026-12-04
+    titre: "Eisenkot's Coalition Needs a Haredi Draft Law the High Court May Strike Down"
+    media: Haaretz
+    date: 2026-12-04
+    url: https://www.haaretz.com/israel-news/israel-politics/2026-12-04/ty-article/.premium/eisenkots-coalition-hinges-on-a-haredi-draft-deal-the-high-court-may-not-allow/000001a2-3d9d-d4de-a9f7-3ddf0b6a0000
+    type: analyse
+
+  - id: aljazeera-2026-12-05
+    titre: "December 6 deadline looms for Israel's government: Where do things stand?"
+    media: Al Jazeera
+    date: 2026-12-05
+    url: https://www.aljazeera.com/news/2026/12/5/december-6-deadline-looms-for-israels-government-where-do-things-stand
+    type: presse
+
+  - id: haaretz-2026-12-06
+    titre: "Eisenkot Expected to Announce Coalition Sunday Before Initial Mandate Expires"
+    media: Haaretz
+    date: 2026-12-06
+    url: https://www.haaretz.com/israel-news/israel-politics/2026-12-06/ty-article/.premium/eisenkot-set-to-announce-government-sunday-eyes-monday-swearing-in/000001a2-4a64-df29-afbb-7fed9a7d0000
+    type: presse
+
+  - id: toi-2026-yashar-utj
+    titre: "Yashar, UTJ said to reach draft exemption deal; Haredi party signals final okay still days away"
+    media: The Times of Israel
+    date: 2026-12
+    url: https://www.timesofisrael.com/yashar-utj-reportedly-reach-new-draft-exemption-deal-eisenkot-said-eyeing-new-government-monday/
+    type: presse
+
+  - id: jns-2026-eisenkot-accords
+    titre: "Eisenkot says bloc agreed on coalition deals, will move to form government 'promptly'"
+    media: JNS (Jewish News Syndicate)
+    date: 2026-12
+    url: https://www.jns.org/news/israel-news/eisenkot-says-bloc-agreed-on-coalition-deals-moves-to-form-government
+    type: presse
+
+  - id: jpost-2026-accord-bennett
+    titre: "Gadi Eisenkot secures coalition agreement with Bennett's B'Yachad party"
+    media: The Jerusalem Post
+    date: 2026-12
+    url: https://www.jpost.com/israel-news/politics-and-diplomacy/article-916727
+    type: presse
+
+  - id: jta-2026-12-07
+    titre: "7 changes Eisenkot could bring as Israel's next prime minister"
+    media: Jewish Telegraphic Agency
+    date: 2026-12-07
+    url: https://www.jta.org/2026/12/07/israel/7-changes-eisenkot-could-bring-as-israels-next-prime-minister
+    type: analyse
+
+  # --- Travail du groupe ----------------------------------------------------------
+  - id: groupe-cartes-acteurs
+    titre: "Cartes des acteurs, actes I à III (1948, 2023, 2026)"
+    media: Groupe FISA3, FHS
+    date: 2026-12
+    url: /images/cartes/acte-3-2026.png
+    langue: fr
+    type: groupe
+    note: synthèse du groupe à partir de Times of Israel, Jerusalem Post, Ynet, JNS, IDI, Al Jazeera, i24NEWS, Israel Hayom

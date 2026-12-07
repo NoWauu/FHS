@@ -1,0 +1,35 @@
+# Informations générales du site (titre, auteurs, menu).
+titre: La conscription des haredim en Israël
+titreCourt: Conscription des haredim
+sousTitre: Un devoir national face à l'étude de la Torah
+description: >-
+  Depuis 1948, les étudiants de yeshiva échappent au service militaire en Israël. En pleine guerre,
+  cette exemption fait et défait les gouvernements. Dossier sourcé : histoire, acteurs, chiffres, enjeux.
+miseAJour: 2026-12-07
+auteurs:
+  - Robin Nahélou
+  - Rafaël Touze
+  - Samuel Nikiema
+  - Mathilde Aimard-Fonteneau
+  - Téo Lemesle
+formation: FISA3
+cours: FHS, études des controverses sociotechniques
+encadrants:
+  - Larrissa Carvalho Fontes
+  - Manuel Irles
+dateRendu: 2026-12-09
+methode: |
+  Chaque chiffre et chaque événement renvoie à une source numérotée : survolez ou touchez
+  l'appel de note pour la voir, ou consultez la page des sources. Les cartes d'acteurs sont une
+  simplification : chaque lien résume une relation documentée. La situation politique évolue vite ;
+  les informations de 2026 reflètent l'état des sources à la date de mise à jour.
+navigation:
+  - { ancre: maintenant, libelle: Aujourd'hui }
+  - { ancre: dix-huit-ans, libelle: 18 ans }
+  - { ancre: controverse, libelle: Controverse }
+  - { ancre: histoire, libelle: Histoire }
+  - { ancre: acteurs, libelle: Acteurs }
+  - { ancre: chiffres, libelle: Chiffres }
+  - { ancre: positions, libelle: Positions }
+  - { ancre: et-maintenant, libelle: Et maintenant }
+  - { ancre: dossier, libelle: Dossier }

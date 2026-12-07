@@ -1,0 +1,20 @@
+{#
+  Page d'accueil : le dossier en une longue page.
+  Ordre narratif : on part d'aujourd'hui, on remonte à 1948, on revient à aujourd'hui.
+  Chaque section est un fichier de views/partials/accueil/, alimenté par un fichier de content/donnees/.
+#}
+{% extends "layouts/base.njk" %}
+
+{% block contenu %}
+  {% include "partials/accueil/ouverture.njk" %}    {# maintenant.yaml #}
+  {% include "partials/accueil/actualite.njk" %}    {# maintenant.yaml #}
+  {% include "partials/accueil/profils.njk" %}      {# profils.yaml #}
+  {% include "partials/accueil/controverse.njk" %}  {# controverse.yaml #}
+  {% include "partials/accueil/frise.njk" %}        {# frise.yaml #}
+  {% include "partials/accueil/acteurs.njk" %}      {# acteurs.yaml #}
+  {% include "partials/accueil/chiffres.njk" %}     {# chiffres.yaml #}
+  {% include "partials/accueil/positions.njk" %}    {# positions.yaml #}
+  {% include "partials/accueil/perspectives.njk" %} {# maintenant.yaml #}
+  {% include "partials/accueil/dossier.njk" %}      {# content/chapitres/*.md #}
+  {% include "partials/accueil/lexique.njk" %}      {# lexique.yaml #}
+{% endblock %}

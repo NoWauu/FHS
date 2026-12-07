@@ -1,0 +1,84 @@
+# =============================================================================
+# CHIFFRES CLÉS
+# forme: unites  -> un carré par `unite` personnes ; `surlignes` en rouge
+# forme: barres  -> barres sur une échelle commune de 0 à `max` ; `affichage` = texte de la valeur
+# forme: tuile   -> un chiffre seul
+# =============================================================================
+
+titre: Les ordres de grandeur
+intro: >-
+  Les chiffres qui rendent le statu quo difficile à tenir. Chacun renvoie à sa source.
+
+chiffres:
+  - id: de-400-a-63000
+    forme: unites
+    titre: De 400 étudiants à 63 000
+    total: 63000
+    surlignes: 400
+    unite: 100
+    libelleTotal: étudiants de yeshiva éligibles en 2024
+    libelleSurlignes: étudiants exemptés en 1948
+    texte: >-
+      L'exception de 1948 concernait environ 400 étudiants ; la Cour suprême en dénombrait environ
+      63 000 en 2024, soit plus de 150 fois plus [@jpost-2024-ben-gourion; @loc-2024-cour-supreme].
+
+  - id: emploi-hommes
+    forme: barres
+    titre: L'emploi des hommes
+    unite: "%"
+    max: 100
+    barres:
+      - { libelle: Hommes haredim, valeur: 54, affichage: environ 54 %, accent: true }
+      - { libelle: Autres hommes juifs, valeur: 86, affichage: plus de 85 % }
+    texte: >-
+      Sans passage par l'armée, les jeunes haredim n'acquièrent pas les compétences et les réseaux
+      qui facilitent l'entrée sur le marché du travail
+      [@idi-2025-rapport-statistique; @jpost-2025-rapport-idi].
+
+  - id: part-population
+    forme: barres
+    titre: La part des haredim dans la population
+    unite: "%"
+    max: 20
+    barres:
+      - { libelle: "2023", valeur: 13.6, affichage: "13,6 %", accent: true }
+      - { libelle: 2030 (projection), valeur: 16, affichage: environ 16 % }
+    texte: >-
+      La communauté croît d'environ 4 % par an, nettement plus vite que le reste de la population
+      [@idi-2024-rapport-statistique].
+
+  - id: depenses-militaires
+    forme: tuile
+    titre: Le poids de la défense
+    valeur: 8,8 %
+    legende: du PIB consacré aux dépenses militaires en 2024, le deuxième taux au monde après l'Ukraine
+    texte: >-
+      Les dépenses militaires d'Israël ont bondi de 65 % en 2024, à 46,5 milliards de dollars
+      [@sipri-2025-depenses-militaires].
+
+  - id: cout-guerre
+    forme: tuile
+    titre: Le coût de la guerre
+    valeur: 350 Md ₪
+    legende: coût budgétaire estimé de la guerre depuis le 7 octobre 2023, défense et dépenses civiles
+    texte: >-
+      Estimation de la Banque d'Israël dans son rapport annuel 2025 ; environ 116 milliards ont été
+      dépensés sur la seule année 2025 [@boi-2025-rapport-annuel; @maariv-2026-cout-guerre].
+
+  - id: gain-conscription
+    forme: tuile
+    titre: Ce que rapporterait la conscription
+    valeur: 9 à 14 Md ₪
+    legende: par an pour l'économie, si 20 000 hommes haredim de plus étaient enrôlés
+    texte: >-
+      Selon la Banque d'Israël, la fourchette haute suppose que le service accélère leur entrée sur
+      le marché du travail [@boi-2025-communique-conscription].
+
+  - id: penurie-soldats
+    forme: tuile
+    titre: Le manque de soldats
+    valeur: 12 000
+    legende: soldats manquants selon l'état-major, dont environ 7 000 combattants
+    texte: >-
+      Le chef d'état-major Eyal Zamir a averti le gouvernement que cette pénurie menace la
+      préparation de l'armée [@ynet-penurie-12000; @toi-zamir-lettre].

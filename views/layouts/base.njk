@@ -1,0 +1,39 @@
+{#
+  Gabarit commun à toutes les pages.
+  Chaque page définit {% block contenu %} et reçoit `site`, `page`, `donneesClient`, `flags`
+  (voir src/site/site.presenter.ts).
+#}
+<!doctype html>
+<html lang="fr" data-theme="sombre">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.titre }}</title>
+  <meta name="description" content="{{ page.description }}">
+  <meta property="og:title" content="{{ page.titre }}">
+  <meta property="og:description" content="{{ page.description }}">
+  <meta property="og:type" content="article">
+  <meta name="theme-color" content="#0f0f12">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="/css/site.css">
+  {# Applique le thème mémorisé avant le premier affichage (évite un flash). #}
+  <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+  <script type="module" src="/js/main.js"></script>
+</head>
+<body class="trame bg-fond font-texte text-corps text-encre antialiased{% if flags.editorial %} mode-editorial{% endif %}">
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+  {% include "partials/entete.njk" %}
+
+  <main id="contenu">
+    {% block contenu %}{% endblock %}
+  </main>
+
+  {% include "partials/pied.njk" %}
+
+  {# Bulle partagée par les appels de note et les termes du lexique (public/js/modules/bulles.js). #}
+  <div class="bulle" id="bulle" role="tooltip" hidden></div>
+  <script type="application/json" id="donnees-client">{{ donneesClient | json }}</script>
+</body>
+</html>

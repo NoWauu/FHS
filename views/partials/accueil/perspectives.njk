@@ -1,0 +1,17 @@
+<section class="section perspectives" id="et-maintenant" aria-labelledby="titre-perspectives">
+  <div class="conteneur">
+    <header class="entete-section">
+      <h2 class="titre-section" id="titre-perspectives">Et maintenant ?</h2>
+      <p class="entete-section__intro">{{ maintenant.situation }}. Les questions que le prochain gouvernement ne pourra pas contourner.</p>
+    </header>
+    <ul class="questions">
+      {% for q in maintenant.questions %}
+      <li class="question">
+        <h3 class="question__titre">{{ q.question | typo }}</h3>
+        <p class="question__texte">{{ q.texte | safe }}</p>
+      </li>
+      {% endfor %}
+    </ul>
+    <div class="conclusion prose-dossier">{{ maintenant.conclusion | safe }}</div>
+  </div>
+</section>

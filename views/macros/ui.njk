@@ -1,0 +1,44 @@
+{#
+  Composants réutilisables. Import :
+  {% from "macros/ui.njk" import millesime, enteteSection, pastille, carteActeur %}
+#}
+
+{# Bandeau rouge avec l'année, signature visuelle reprise des cartes d'acteurs. #}
+{% macro millesime(annee, taille='grand') %}
+<div class="millesime millesime--{{ taille }}">
+  <span class="millesime__annee">{{ annee }}</span>
+</div>
+{% endmacro %}
+
+{# Titre de section : le titre seul, et une introduction facultative. #}
+{% macro enteteSection(titre, intro='') %}
+<header class="entete-section">
+  <h2 class="titre-section">{{ titre | typo }}</h2>
+  {% if intro %}<p class="entete-section__intro">{{ intro | safe }}</p>{% endif %}
+</header>
+{% endmacro %}
+
+{# Petit repère carré de la couleur d'une famille d'acteurs (toujours accompagné d'un texte). #}
+{% macro pastille(famille) %}<span class="pastille pastille--{{ famille }}" aria-hidden="true"></span>{% endmacro %}
+
+{#
+  Carte d'un acteur dans une carte des relations.
+  Le nom est un bouton dont la zone cliquable couvre toute la carte (::after) :
+  les liens éventuels du texte (sources, lexique) restent cliquables au-dessus.
+#}
+{% macro carteActeur(acteur) %}
+<article
+  class="carte-acteur carte-acteur--{{ acteur.famille }}"
+  style="--col: {{ acteur.position.colonne }}; --ligne: {{ acteur.position.ligne + 1 }}; --hauteur: {{ acteur.position.hauteur }};"
+  data-acteur="{{ acteur.id }}"
+>
+  <p class="carte-acteur__role">{{ pastille(acteur.famille) }}{{ acteur.role }}</p>
+  <h4 class="carte-acteur__nom">
+    <button type="button" class="carte-acteur__bouton" data-acteur-bouton="{{ acteur.id }}" aria-pressed="false">{{ acteur.nom }}</button>
+  </h4>
+  <p class="carte-acteur__texte">{{ acteur.texte | safe }}</p>
+  {% for encadre in acteur.encadres %}
+  <p class="carte-acteur__encadre"><strong>{{ encadre.titre }}</strong> {{ encadre.texte | safe }}</p>
+  {% endfor %}
+</article>
+{% endmacro %}

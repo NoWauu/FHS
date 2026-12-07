@@ -1,0 +1,24 @@
+<footer class="pied">
+  <div class="pied__grille">
+    <div>
+      <p class="pied__titre">{{ site.titre }}</p>
+      <p class="pied__texte">{{ site.formation }}, {{ site.cours }}. Rendu le {{ site.dateRendu | dateFr }}.</p>
+      <p class="pied__texte">Contenu mis à jour le {{ site.miseAJour | dateFr }}.</p>
+    </div>
+    <div>
+      <p class="pied__etiquette">Auteurs</p>
+      <ul class="pied__liste">
+        {% for auteur in site.auteurs %}<li>{{ auteur }}</li>{% endfor %}
+      </ul>
+      <p class="pied__etiquette">Encadrement</p>
+      <ul class="pied__liste">
+        {% for encadrant in site.encadrants %}<li>{{ encadrant }}</li>{% endfor %}
+      </ul>
+    </div>
+    <div class="pied__methode">
+      <p class="pied__etiquette">Méthode</p>
+      {{ site.methode | safe }}
+      <ul class="pied__liens"><li><a href="/sources">Toutes les sources</a></li><li><a href="/#lexique">Lexique</a></li></ul>
+    </div>
+  </div>
+</footer>

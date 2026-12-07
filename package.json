@@ -1,0 +1,63 @@
+{
+  "name": "conscription-haredim",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Site d'information immersif : la conscription des haredim en Israël (FHS, études des controverses sociotechniques).",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=20.11"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n css,app -c magenta,cyan \"npm:dev:css\" \"npm:dev:app\"",
+    "dev:css": "tailwindcss -i assets/styles/main.css -o public/css/site.css --watch",
+    "dev:app": "nest start --watch",
+    "debug": "concurrently -k -n css,app -c magenta,cyan \"npm:dev:css\" \"nest start --debug --watch\"",
+    "build": "npm run build:css && nest build",
+    "build:css": "tailwindcss -i assets/styles/main.css -o public/css/site.css --minify",
+    "start": "node --enable-source-maps dist/main.js",
+    "check:content": "tsx src/scripts/check-content.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "jest",
+    "test:e2e": "npm run build:css && jest --config test/jest-e2e.json",
+    "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\" \"public/js/**/*.js\" \"assets/**/*.css\""
+  },
+  "dependencies": {
+    "@nestjs/common": "^11.0.0",
+    "@nestjs/core": "^11.0.0",
+    "@nestjs/platform-express": "^11.0.0",
+    "marked": "^15.0.0",
+    "nunjucks": "^3.2.4",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.1",
+    "yaml": "^2.6.0",
+    "zod": "^3.24.0"
+  },
+  "devDependencies": {
+    "@nestjs/cli": "^11.0.0",
+    "@nestjs/schematics": "^11.0.0",
+    "@nestjs/testing": "^11.0.0",
+    "@tailwindcss/cli": "^4.1.0",
+    "@types/express": "^5.0.0",
+    "@types/jest": "^29.5.14",
+    "@types/node": "^22.10.0",
+    "@types/nunjucks": "^3.2.6",
+    "@types/supertest": "^6.0.2",
+    "concurrently": "^9.1.0",
+    "jest": "^29.7.0",
+    "prettier": "^3.4.0",
+    "supertest": "^7.0.0",
+    "tailwindcss": "^4.1.0",
+    "ts-jest": "^29.2.5",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0"
+  },
+  "jest": {
+    "moduleFileExtensions": ["js", "json", "ts"],
+    "rootDir": "src",
+    "testRegex": ".*\\.spec\\.ts$",
+    "transform": {
+      "^.+\\.ts$": "ts-jest"
+    },
+    "testEnvironment": "node"
+  }
+}

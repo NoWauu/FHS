@@ -1,0 +1,55 @@
+# « Avoir 18 ans en Israël » : le même anniversaire, des obligations différentes.
+# niveau : obligatoire | conteste | volontaire (change la couleur du repère)
+titre: Avoir 18 ans en Israël
+intro: >-
+  Le même anniversaire, des obligations très différentes selon la communauté.
+  Choisissez un profil [@wikipedia-conscription-israel].
+
+profils:
+  - id: juif-non-haredi
+    libelle: Un jeune homme juif, non haredi
+    statut: Appelé sous les drapeaux
+    niveau: obligatoire
+    texte: |
+      Il reçoit sa convocation avant ses 18 ans, sert environ deux ans et demi, puis reste
+      [[réserviste|reservistes]] pendant une grande partie de sa vie adulte. Depuis octobre 2023,
+      beaucoup ont cumulé des mois de réserve. La Banque d'Israël estime à environ 38 000 shekels
+      le coût économique d'un seul mois de réserve pour un homme de 30 ans
+      [@boi-2025-communique-conscription].
+
+  - id: juive-non-haredie
+    libelle: Une jeune femme juive
+    statut: Appelée, avec une exemption religieuse possible
+    niveau: obligatoire
+    texte: |
+      Le service est obligatoire pour les femmes juives, avec une durée plus courte. Une femme
+      peut en être dispensée en déclarant que sa pratique religieuse l'en empêche ; c'est le cas
+      de la plupart des femmes haredies [@wikipedia-conscription-israel].
+
+  - id: etudiant-yeshiva
+    libelle: Un étudiant de yeshiva haredi
+    statut: Convoqué, mais sans obligation appliquée
+    niveau: conteste
+    texte: |
+      Pendant des décennies, il a enchaîné les reports jusqu'à l'âge où il n'est plus appelé. Depuis
+      l'arrêt de juin 2024, ce report n'a plus de base légale : il peut recevoir une convocation et
+      être déclaré réfractaire s'il ne s'y rend pas [@loc-2024-cour-supreme]. Dans les faits, les
+      arrestations restent rares et les sanctions font l'objet d'un bras de fer politique
+      [@toi-2026-annulation].
+
+  - id: druze
+    libelle: Un jeune Druze
+    statut: Appelé sous les drapeaux
+    niveau: obligatoire
+    texte: |
+      Les hommes de la communauté druze sont soumis à la conscription, à la demande de leurs
+      représentants depuis les années 1950. Ils servent dans toutes les armes
+      [@wikipedia-conscription-israel].
+
+  - id: arabe-bedouin
+    libelle: Un jeune Arabe ou Bédouin israélien
+    statut: Pas de conscription, engagement volontaire possible
+    niveau: volontaire
+    texte: |
+      Les citoyens arabes ne sont pas appelés. Certains s'engagent volontairement, en particulier
+      des Bédouins, souvent comme pisteurs [@wikipedia-conscription-israel].

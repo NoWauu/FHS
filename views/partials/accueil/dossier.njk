@@ -1,0 +1,23 @@
+<section class="section section--surface" id="dossier" aria-labelledby="titre-dossier">
+  <div class="conteneur">
+    <header class="entete-section">
+      <h2 class="titre-section" id="titre-dossier">Le dossier complet</h2>
+      <p class="entete-section__intro">Chaque chapitre développe une partie de cette page, avec toutes ses sources.</p>
+    </header>
+    <ol class="chapitres">
+      {% for ch in chapitres %}
+      <li class="chapitre-lien">
+        <a href="/dossier/{{ ch.slug }}">
+          <span class="chapitre-lien__annee">{{ ch.annee }}</span>
+          <span class="chapitre-lien__corps">
+            <span class="chapitre-lien__titre">{{ ch.titre | typo }}</span>
+            <span class="chapitre-lien__sous-titre">{{ ch.sousTitre | typo }}</span>
+            <span class="chapitre-lien__resume">{{ ch.resume | typo }}</span>
+            <span class="chapitre-lien__meta">{{ ch.minutesDeLecture }} min de lecture</span>
+          </span>
+        </a>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>

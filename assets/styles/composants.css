@@ -1,0 +1,1045 @@
+/* ==========================================================================
+   COMPOSANTS
+   Classes nommées d'après ce qu'elles affichent (repérables dans l'inspecteur),
+   écrites avec les utilitaires Tailwind (@apply) et les jetons de theme.css.
+   Ordre : socle, en-tête, ouverture, sections de l'accueil, chapitre, sources, pied.
+   ========================================================================== */
+
+@layer components {
+  /* ------------------------------------------------------------------------
+     Familles d'acteurs : chaque composant « --torah », « --etat »… reçoit --fam
+     ------------------------------------------------------------------------ */
+  [class*='--torah'] {
+    --fam: var(--color-torah);
+  }
+  [class*='--etat'] {
+    --fam: var(--color-etat);
+  }
+  [class*='--droit'] {
+    --fam: var(--color-droit);
+  }
+  [class*='--societe'] {
+    --fam: var(--color-societe);
+  }
+  [class*='--evenement'] {
+    --fam: var(--color-evenement);
+  }
+
+  .pastille {
+    @apply inline-block size-[0.62em] shrink-0;
+    background: var(--fam, var(--color-encre-douce));
+  }
+
+  /* ------------------------------------------------------------------------
+     Socle de mise en page
+     ------------------------------------------------------------------------ */
+  .lien-evitement {
+    @apply sr-only;
+  }
+  .lien-evitement:focus {
+    @apply not-sr-only fixed top-3 left-3 z-[70] bg-encre px-4 py-2 font-titre text-fond;
+  }
+
+  .conteneur {
+    @apply mx-auto w-full max-w-[60rem] px-[clamp(1.25rem,4vw,2.5rem)];
+  }
+  .conteneur--large {
+    @apply max-w-(--container-large);
+  }
+
+  .section {
+    @apply py-[clamp(4.5rem,10vw,8.5rem)];
+  }
+  .section--surface {
+    @apply border-y border-trait bg-surface;
+  }
+
+  .entete-section {
+    @apply mb-[clamp(2.5rem,5vw,4rem)];
+  }
+  .titre-section {
+    @apply text-titre-2 font-bold uppercase tracking-[-0.01em];
+  }
+  .entete-section__intro {
+    @apply mt-5 max-w-(--container-lecture) text-chapo text-encre-douce;
+  }
+
+  .chapo {
+    @apply text-chapo;
+  }
+  .chapo p + p {
+    @apply mt-5;
+  }
+
+  /* ------------------------------------------------------------------------
+     Bandeau rouge et année (« millésime »)
+     ------------------------------------------------------------------------ */
+  .millesime {
+    @apply inline-flex items-center bg-accent py-3 pr-[calc(var(--biais)+1.25rem)] pl-5 text-sur-accent;
+    clip-path: polygon(0 0, 100% 0, calc(100% - var(--biais)) 100%, 0 100%);
+  }
+  .millesime__annee {
+    @apply block font-titre font-extrabold italic tracking-[-0.03em] tabular-nums;
+  }
+  .millesime--grand .millesime__annee {
+    @apply text-millesime;
+  }
+  .millesime--moyen .millesime__annee {
+    @apply text-[clamp(4rem,10vw,7.5rem)] leading-[0.85];
+  }
+  .millesime--rail .millesime__annee {
+    @apply text-[clamp(2.75rem,8vw,7rem)] leading-[0.85];
+  }
+  .millesime__annee.est-change {
+    animation: annee-bascule 420ms var(--ease-sortie);
+  }
+
+  /* ------------------------------------------------------------------------
+     En-tête fixe
+     ------------------------------------------------------------------------ */
+  .entete {
+    @apply fixed inset-x-0 top-0 z-50 border-b border-trait backdrop-blur-md;
+    background: color-mix(in oklab, var(--color-fond) 94%, transparent);
+  }
+  .entete__barre {
+    @apply flex h-14 items-center gap-6 px-[clamp(1rem,3vw,2rem)];
+  }
+  .entete__titre {
+    @apply flex items-center gap-2.5 font-titre text-base font-bold whitespace-nowrap uppercase no-underline sm:text-lg;
+  }
+  .entete__titre::before {
+    @apply block h-4 w-3 bg-accent content-[''];
+    clip-path: polygon(0 0, 100% 0, 60% 100%, 0 100%);
+  }
+  .entete__nav {
+    /* Sous 80rem, le menu passe sur une seconde ligne, hors de la zone floutée : fond plein. */
+    @apply absolute inset-x-0 top-14 overflow-x-auto border-b border-trait bg-fond xl:static xl:ml-auto xl:border-0 xl:bg-transparent;
+    scrollbar-width: none;
+  }
+  .entete__nav ul {
+    @apply flex gap-5 px-[clamp(1rem,3vw,2rem)] py-2 whitespace-nowrap xl:gap-6 xl:px-0 xl:py-0;
+  }
+  .entete__nav a {
+    @apply font-titre text-base font-medium text-encre-douce no-underline transition-colors hover:text-encre;
+  }
+  .entete__nav a.est-actif {
+    @apply text-encre underline decoration-accent decoration-2 underline-offset-[0.4em];
+  }
+  .entete__outils {
+    @apply ml-auto flex items-center gap-2 xl:ml-6;
+  }
+  .entete__outil--large {
+    @apply max-sm:hidden;
+  }
+  .entete__nav-mobile {
+    @apply sm:hidden;
+  }
+  .entete__outil {
+    @apply border border-trait px-2.5 py-1 sm:px-3 font-titre text-base font-medium whitespace-nowrap text-encre no-underline transition-colors hover:border-encre;
+  }
+  .entete__outil[aria-pressed='true'],
+  .entete__outil[aria-current='page'] {
+    @apply border-encre bg-encre text-fond;
+  }
+  .entete__progression {
+    @apply absolute inset-x-0 -bottom-px h-[2px];
+  }
+  .entete__progression span {
+    @apply block h-full origin-left bg-accent;
+    transform: scaleX(var(--progression, 0));
+  }
+
+  /* ------------------------------------------------------------------------
+     Ouverture (haut de l'accueil et des chapitres)
+     ------------------------------------------------------------------------ */
+  .ouverture {
+    @apply pt-[clamp(7.5rem,14vh,9.5rem)] pb-[clamp(3rem,8vw,6rem)];
+  }
+  .ouverture__bandeau {
+    @apply relative flex max-w-[78rem] flex-col gap-x-10 gap-y-4 bg-accent py-[clamp(1.5rem,3.5vw,2.75rem)] pr-[calc(var(--biais)*2.2)] pl-[clamp(1.25rem,5vw,4.5rem)] text-sur-accent md:flex-row md:items-center;
+    clip-path: polygon(0 0, 100% 0, calc(100% - var(--biais) * 1.6) 100%, 0 100%);
+    animation: bandeau-entree 900ms var(--ease-sortie) both;
+  }
+  .ouverture__bandeau .millesime {
+    @apply bg-transparent p-0;
+    clip-path: none;
+  }
+  .ouverture__titres {
+    @apply max-w-[38rem];
+  }
+  .ouverture__acte {
+    @apply font-titre text-lg font-medium opacity-90;
+  }
+  .ouverture__titre {
+    @apply mt-1 text-titre-1 font-bold uppercase;
+  }
+  .ouverture__sous-titre {
+    @apply mt-3 font-titre text-titre-3 font-medium;
+  }
+  .ouverture__bandeau--chapitre .ouverture__titre {
+    @apply text-titre-2;
+  }
+
+  .ouverture__corps {
+    @apply mx-auto mt-[clamp(3rem,6vw,5rem)] grid max-w-(--container-large) gap-12 px-[clamp(1.25rem,4vw,2.5rem)] lg:grid-cols-[1.1fr_1fr] lg:gap-16;
+  }
+  .ouverture__situation {
+    @apply font-titre text-etiquette font-semibold tracking-[0.18em] text-droit uppercase;
+  }
+  .ouverture__accroche {
+    @apply mt-3 mb-6 text-titre-3 font-bold;
+  }
+
+  /* Champ de points : un point = N personnes */
+  .champ-points {
+    @apply self-end;
+  }
+  .champ-points__grille {
+    @apply grid grid-cols-[repeat(20,1fr)] gap-[clamp(3px,0.45vw,6px)];
+  }
+  .point {
+    @apply aspect-square rounded-full bg-trait;
+    animation: point-apparition 500ms var(--ease-sortie) both;
+    animation-delay: calc(400ms + var(--i) * 3ms);
+  }
+  .point--allume {
+    @apply bg-accent;
+    animation:
+      point-apparition 500ms var(--ease-sortie) both,
+      point-allumage 900ms var(--ease-sortie) both;
+    animation-delay: calc(400ms + var(--i) * 3ms), 1.5s;
+  }
+  .champ-points__legende {
+    @apply mt-6 font-titre;
+  }
+  .champ-points__chiffres {
+    @apply flex flex-wrap gap-x-8 gap-y-2 text-xl text-encre-douce;
+  }
+  .champ-points__chiffres strong {
+    @apply block text-titre-3 font-bold text-encre;
+  }
+  .champ-points__allumes strong::before {
+    @apply mr-2 inline-block size-3 rounded-full bg-accent align-middle content-[''];
+  }
+  .champ-points__note {
+    @apply mt-4 font-texte text-legende text-encre-douce;
+  }
+
+  /* ------------------------------------------------------------------------
+     Les derniers mois
+     ------------------------------------------------------------------------ */
+  .fil-actu {
+    @apply border-t border-trait;
+  }
+  .fil-actu__item {
+    @apply grid gap-2 border-b border-trait py-7 md:grid-cols-[11rem_1fr] md:gap-8;
+  }
+  .fil-actu__date {
+    @apply font-titre text-xl font-semibold text-encre-douce;
+  }
+  .fil-actu__titre {
+    @apply text-titre-3 font-bold;
+  }
+  .fil-actu__texte {
+    @apply mt-2 max-w-(--container-lecture);
+  }
+  .transition {
+    @apply mt-[clamp(4rem,8vw,6rem)] max-w-(--container-lecture) border-l-4 border-accent pl-6 font-texte text-titre-3 italic;
+  }
+
+  /* ------------------------------------------------------------------------
+     Avoir 18 ans (onglets)
+     ------------------------------------------------------------------------ */
+  .profils__choix {
+    @apply mb-10 flex flex-wrap gap-2;
+  }
+  .profils__onglet {
+    @apply border border-trait px-4 py-2 text-left font-titre text-lg font-medium text-encre-douce transition-colors hover:border-encre hover:text-encre;
+  }
+  .profils__onglet[aria-selected='true'] {
+    @apply border-encre bg-encre text-fond;
+  }
+  .profil {
+    @apply grid gap-6 border-t border-trait pt-8 md:grid-cols-[1fr_1.35fr] md:gap-12;
+  }
+  .profil + .profil {
+    @apply mt-10;
+  }
+  .profil__libelle {
+    @apply font-titre text-xl text-encre-douce;
+  }
+  .profil__statut {
+    @apply mt-2 flex items-baseline gap-3 font-titre text-titre-2 leading-none font-bold uppercase;
+  }
+  .profil__marque {
+    @apply inline-block size-[0.5em] shrink-0 bg-encre;
+  }
+  .profil--conteste .profil__marque {
+    @apply bg-accent;
+  }
+  .profil--volontaire .profil__marque {
+    @apply rounded-full bg-societe;
+  }
+  .profil__texte p + p {
+    @apply mt-4;
+  }
+
+  /* ------------------------------------------------------------------------
+     Pourquoi c'est une controverse
+     ------------------------------------------------------------------------ */
+  .problematique {
+    @apply my-[clamp(3rem,7vw,5rem)] border-l-4 border-accent pl-6 md:pl-10;
+  }
+  .problematique p {
+    @apply max-w-[46rem] font-texte text-[clamp(1.45rem,2.4vw,2.05rem)] leading-[1.35];
+  }
+  .tensions {
+    @apply grid gap-x-10 gap-y-12 md:grid-cols-2;
+  }
+  .tension {
+    @apply border-t-[3px] pt-5;
+    border-color: var(--fam);
+  }
+  .tension__titre {
+    @apply flex items-baseline gap-3 text-titre-3 font-bold;
+  }
+  .tension__question {
+    @apply mt-3 font-texte text-xl italic;
+  }
+  .tension__texte {
+    @apply mt-3 text-legende text-encre-douce;
+  }
+
+  /* ------------------------------------------------------------------------
+     Frise (le bandeau suit le défilement)
+     ------------------------------------------------------------------------ */
+  .frise__grille {
+    @apply grid gap-x-16 lg:grid-cols-[minmax(15rem,21rem)_1fr];
+  }
+  .frise__rail {
+    @apply sticky top-[6.6rem] z-10 -mx-[clamp(1.25rem,4vw,2.5rem)] mb-6 flex items-center gap-4 px-[clamp(1.25rem,4vw,2.5rem)] py-2 lg:top-28 lg:mx-0 lg:mb-0 lg:block lg:self-start lg:px-0 lg:py-0;
+    background: var(--color-fond);
+  }
+  @media (min-width: 64rem) {
+    .frise__rail {
+      background: none;
+    }
+  }
+  .frise__acte-courant {
+    @apply font-titre text-lg leading-tight font-medium text-encre-douce lg:mt-5;
+  }
+  .frise__acte {
+    @apply mt-24 first:mt-0;
+  }
+  .frise__acte-titre {
+    @apply text-titre-2 font-bold uppercase;
+  }
+  .frise__acte-numero {
+    @apply block font-titre text-lg font-semibold tracking-normal text-accent normal-case;
+  }
+  .frise__acte-periode {
+    @apply block font-titre text-xl font-medium text-encre-douce normal-case;
+  }
+  .etape {
+    @apply border-b border-trait py-10 transition-opacity duration-500;
+  }
+  .frise[data-js] .etape:not(.est-active) {
+    @apply opacity-40;
+  }
+  .etape__date {
+    @apply flex items-center gap-2.5 font-titre text-lg font-semibold text-encre-douce;
+  }
+  .etape__titre {
+    @apply mt-2 text-titre-3 font-bold;
+  }
+  .etape__texte {
+    @apply mt-3 max-w-(--container-lecture);
+  }
+  .etape__suite {
+    @apply mt-4 font-titre text-base font-medium;
+  }
+
+  /* ------------------------------------------------------------------------
+     Cartes des acteurs
+     ------------------------------------------------------------------------ */
+  .cartes__choix {
+    @apply mb-10 grid grid-cols-3 gap-2;
+  }
+  .cartes__onglet {
+    @apply border border-trait p-3 text-left text-encre-douce transition-colors hover:border-encre md:p-4;
+  }
+  .cartes__onglet[aria-selected='true'] {
+    @apply border-accent bg-accent text-sur-accent;
+  }
+  .cartes__onglet-annee {
+    @apply block font-titre text-[clamp(2rem,4vw,3rem)] leading-none font-extrabold italic;
+  }
+  .cartes__onglet-titre {
+    @apply mt-1 hidden font-titre text-base sm:block;
+  }
+
+  .carte__entete {
+    @apply mb-12 grid gap-6 lg:grid-cols-[auto_1fr];
+  }
+  .carte__bandeau {
+    @apply flex items-center gap-5 bg-accent py-4 pr-[calc(var(--biais)+1.5rem)] pl-6 text-sur-accent;
+    clip-path: polygon(0 0, 100% 0, calc(100% - var(--biais)) 100%, 0 100%);
+  }
+  .carte__annee {
+    @apply font-titre text-[clamp(3.25rem,7vw,5.5rem)] leading-[0.85] font-extrabold italic;
+  }
+  .carte__titre {
+    @apply text-2xl leading-tight font-bold uppercase;
+  }
+  .carte__titre span {
+    @apply block text-base font-medium normal-case;
+  }
+  .carte__enjeu {
+    @apply border-t-2 border-droit bg-surface-haute p-5;
+  }
+  .carte__enjeu-titre {
+    @apply mb-1 font-titre text-etiquette font-semibold tracking-[0.2em] text-droit uppercase;
+  }
+
+  .carte__plan {
+    @apply relative grid gap-y-5 lg:grid-cols-3 lg:gap-x-[clamp(3.5rem,7vw,7rem)];
+  }
+  .carte__colonne {
+    @apply mt-4 font-titre text-etiquette font-semibold tracking-[0.2em] uppercase first:mt-0 lg:mt-0;
+    order: calc(var(--col) * 100);
+  }
+  .carte__colonne::before {
+    content: '// ';
+  }
+  .carte__colonne:nth-child(1) {
+    @apply text-torah;
+  }
+  .carte__colonne:nth-child(2) {
+    @apply text-etat;
+  }
+  .carte__colonne:nth-child(3) {
+    @apply text-droit;
+  }
+
+  .carte-acteur {
+    @apply relative bg-surface-haute p-5 pr-7 transition-opacity duration-300;
+    order: calc(var(--col) * 100 + var(--ligne));
+    box-shadow: inset 0 0 0 1px var(--fam);
+    clip-path: polygon(
+      0 0,
+      calc(100% - var(--coin)) 0,
+      100% var(--coin),
+      100% 100%,
+      var(--coin) 100%,
+      0 calc(100% - var(--coin))
+    );
+  }
+  @media (min-width: 64rem) {
+    .carte__colonne {
+      grid-column: var(--col);
+      grid-row: 1;
+    }
+    .carte-acteur {
+      grid-column: var(--col);
+      grid-row: var(--ligne) / span var(--hauteur);
+    }
+  }
+  .carte-acteur--evenement {
+    @apply bg-evenement text-sur-accent;
+  }
+  .carte-acteur--evenement .carte-acteur__role,
+  .carte-acteur--evenement .carte-acteur__texte {
+    @apply text-sur-accent;
+  }
+  .carte-acteur--evenement .pastille {
+    @apply bg-sur-accent;
+  }
+  .carte-acteur.est-selectionne {
+    box-shadow: inset 0 0 0 3px var(--fam);
+  }
+  .carte-acteur:has(.carte-acteur__bouton:focus-visible) {
+    box-shadow: inset 0 0 0 3px var(--color-encre);
+  }
+  .carte[data-selection] .carte-acteur:not(.est-selectionne, .est-lie) {
+    @apply opacity-30;
+  }
+  .carte-acteur__role {
+    @apply flex items-center gap-2 font-titre text-[0.78rem] font-semibold tracking-[0.13em] text-encre-douce uppercase;
+  }
+  .carte-acteur__nom {
+    @apply mt-2 text-[clamp(1.35rem,2vw,1.8rem)] leading-[1.02] font-bold uppercase;
+  }
+  .carte-acteur__bouton {
+    @apply text-left uppercase;
+    font: inherit;
+  }
+  .carte-acteur__bouton:focus-visible {
+    outline: none;
+  }
+  .carte-acteur__bouton::after {
+    @apply absolute inset-0 content-[''];
+  }
+  .carte-acteur__texte {
+    @apply mt-2 text-[1rem] leading-snug text-encre-douce;
+  }
+  .carte-acteur__encadre {
+    @apply mt-3 text-[1rem] leading-snug;
+  }
+  .carte-acteur__encadre strong {
+    @apply font-titre font-semibold text-droit;
+  }
+  .carte-acteur a {
+    @apply relative z-[1];
+  }
+
+  .carte__liens {
+    @apply pointer-events-none absolute inset-0 hidden size-full overflow-visible lg:block;
+  }
+  .lien {
+    fill: none;
+    stroke-width: 1.5;
+    opacity: 0.22;
+    transition: opacity 250ms;
+  }
+  .lien--conflit {
+    stroke: var(--color-conflit);
+  }
+  .lien--soutien {
+    stroke: var(--color-soutien);
+  }
+  .lien--juridique {
+    stroke: var(--color-juridique);
+  }
+  .lien--pointille {
+    stroke-dasharray: 6 5;
+  }
+  .lien.est-actif {
+    opacity: 1;
+    stroke-width: 2.25;
+  }
+  .carte[data-selection] .lien:not(.est-actif) {
+    opacity: 0.06;
+  }
+  .lien-etiquette {
+    @apply pointer-events-none absolute z-[2] hidden max-w-[13rem] -translate-x-1/2 -translate-y-1/2 border bg-fond px-1.5 py-1 text-center font-titre text-[0.8rem] leading-tight text-encre lg:block;
+    border-color: var(--type);
+  }
+
+  .carte__relations {
+    @apply mt-10 border-t border-trait pt-6;
+  }
+  .carte__relations-invite,
+  .carte__relations-titre {
+    @apply mb-3 font-titre text-xl font-semibold;
+  }
+  .carte__relations-invite {
+    @apply font-medium text-encre-douce;
+  }
+  .relations {
+    @apply grid gap-x-10 md:grid-cols-2;
+  }
+  .relation {
+    @apply flex gap-3 border-b border-trait py-2.5 text-legende;
+  }
+  .relation__trait {
+    @apply mt-[0.7em] w-8 shrink-0 border-t-2;
+  }
+  .relation--conflit .relation__trait {
+    @apply border-conflit;
+  }
+  .relation--soutien .relation__trait {
+    @apply border-soutien;
+  }
+  .relation--juridique .relation__trait {
+    @apply border-juridique;
+  }
+  .relation--pointille .relation__trait {
+    @apply border-dashed;
+  }
+  .relation__texte strong {
+    @apply font-titre text-[1.05em] font-semibold;
+  }
+  .relation__fleche {
+    @apply text-encre-douce;
+  }
+
+  .carte__pied {
+    @apply mt-10 grid gap-8 text-legende lg:grid-cols-2;
+  }
+  .legende {
+    @apply flex flex-wrap content-start gap-x-6 gap-y-2 font-titre text-base;
+  }
+  .legende li {
+    @apply flex items-center;
+  }
+  .legende__trait {
+    @apply mr-2 inline-block w-7 border-t-2;
+  }
+  .legende__trait--conflit {
+    @apply border-conflit;
+  }
+  .legende__trait--soutien {
+    @apply border-soutien;
+  }
+  .legende__trait--juridique {
+    @apply border-juridique;
+  }
+  .legende__trait--pointille {
+    @apply border-dashed border-encre-douce;
+  }
+  .carte__contexte {
+    @apply border border-dashed border-trait p-5 lg:row-span-2;
+  }
+  .carte__contexte p + p {
+    @apply mt-3;
+  }
+  .carte__sources {
+    @apply text-encre-douce;
+  }
+  .carte__sources a {
+    @apply mt-1 block font-titre text-base text-encre;
+  }
+
+  /* ------------------------------------------------------------------------
+     Chiffres
+     ------------------------------------------------------------------------ */
+  .chiffres {
+    @apply grid gap-6 md:grid-cols-2 xl:grid-cols-3;
+  }
+  .chiffre {
+    @apply flex flex-col gap-5 border-t-2 border-trait bg-surface p-6;
+  }
+  .chiffre--unites {
+    @apply col-span-full;
+  }
+  .chiffre__titre {
+    @apply text-titre-3 font-bold;
+  }
+  .unites {
+    @apply grid grid-cols-[repeat(auto-fill,minmax(9px,1fr))] gap-[3px];
+  }
+  .unite {
+    @apply inline-block aspect-square min-w-[9px] bg-trait;
+  }
+  .unite--accent {
+    @apply bg-accent;
+  }
+  .chiffre__legende-donnees {
+    @apply flex flex-wrap items-center gap-x-6 gap-y-2 font-titre text-base;
+  }
+  .chiffre__legende-donnees > span {
+    @apply flex items-center gap-2;
+  }
+  .chiffre__echelle {
+    @apply text-encre-douce;
+  }
+  .barres {
+    @apply grid gap-4;
+  }
+  /* Barre : libellé au-dessus, valeur juste après la barre. La longueur de la barre est
+     proportionnelle à --part (0 à 1), sur une piste qui réserve la place de la valeur. */
+  .barre {
+    @apply grid gap-1.5;
+  }
+  .barre__libelle {
+    @apply font-titre text-base font-medium;
+  }
+  .barre__piste {
+    @apply flex h-9 items-center gap-2;
+  }
+  .barre__remplissage {
+    @apply h-full shrink-0 rounded-r bg-encre-douce;
+    width: calc((100% - 7.5rem) * var(--part));
+  }
+  .barre--accent .barre__remplissage {
+    @apply bg-accent;
+  }
+  .barre__valeur {
+    @apply font-titre text-lg font-semibold whitespace-nowrap;
+  }
+  .tuile__valeur {
+    @apply font-titre text-[clamp(2.75rem,4.6vw,4.25rem)] leading-none font-extrabold whitespace-nowrap italic tabular-nums;
+  }
+  .tuile__legende {
+    @apply font-titre text-lg leading-snug text-encre-douce;
+  }
+  .chiffre__texte {
+    @apply mt-auto border-t border-trait pt-4 text-legende text-encre-douce;
+  }
+
+  /* ------------------------------------------------------------------------
+     Positions
+     ------------------------------------------------------------------------ */
+  .face-a-face {
+    @apply grid gap-14 lg:grid-cols-2 lg:gap-0;
+  }
+  @media (min-width: 64rem) {
+    .camp:first-child {
+      @apply pr-12;
+    }
+    .camp + .camp {
+      @apply border-l border-trait pl-12;
+    }
+  }
+  .camp__titre {
+    @apply flex items-baseline gap-3 text-titre-2 font-bold uppercase;
+  }
+  .camp__resume {
+    @apply mt-4 mb-8 text-chapo;
+  }
+  .argument {
+    @apply border-t border-trait py-5;
+  }
+  .argument__porteurs {
+    @apply flex items-center gap-2 font-titre text-lg font-semibold;
+  }
+  .argument__porteurs::before {
+    @apply inline-block h-0.5 w-5 content-[''];
+    background: var(--fam);
+  }
+  .argument__texte {
+    @apply mt-2;
+  }
+  .nuances {
+    @apply mt-16 grid gap-6 lg:grid-cols-2;
+  }
+  .nuance {
+    @apply bg-surface-haute p-6 md:p-8;
+  }
+  .nuance--donnees {
+    @apply border-l-4 border-droit;
+  }
+  .nuance__titre {
+    @apply mb-3 text-titre-3 font-bold;
+  }
+
+  /* ------------------------------------------------------------------------
+     Et maintenant ?
+     ------------------------------------------------------------------------ */
+  .questions {
+    @apply grid gap-x-10 gap-y-10 md:grid-cols-2;
+  }
+  .question {
+    @apply border-t-2 border-accent pt-4;
+  }
+  .question__titre {
+    @apply text-titre-3 font-bold;
+  }
+  .question__texte {
+    @apply mt-3;
+  }
+  .conclusion {
+    @apply mt-[clamp(4rem,8vw,6rem)] text-chapo;
+  }
+
+  /* ------------------------------------------------------------------------
+     Le dossier complet
+     ------------------------------------------------------------------------ */
+  .chapitres {
+    @apply border-t border-trait;
+  }
+  .chapitre-lien a {
+    @apply grid grid-cols-[5.5rem_1fr] gap-5 border-b border-trait py-8 no-underline md:grid-cols-[9rem_1fr] md:gap-8;
+  }
+  .chapitre-lien__annee {
+    @apply font-titre text-[clamp(2.25rem,5vw,3.75rem)] leading-none font-extrabold text-accent italic;
+  }
+  .chapitre-lien__corps {
+    @apply grid gap-1.5;
+  }
+  .chapitre-lien__titre {
+    @apply font-titre text-titre-3 font-bold;
+  }
+  .chapitre-lien a:hover .chapitre-lien__titre {
+    @apply underline decoration-accent decoration-2 underline-offset-4;
+  }
+  .chapitre-lien__sous-titre {
+    @apply font-titre text-xl text-encre-douce;
+  }
+  .chapitre-lien__resume {
+    @apply mt-2 max-w-(--container-lecture);
+  }
+  .chapitre-lien__meta {
+    @apply mt-1 font-titre text-base text-encre-douce;
+  }
+
+  /* ------------------------------------------------------------------------
+     Lexique
+     ------------------------------------------------------------------------ */
+  .lexique {
+    @apply grid gap-x-12 md:grid-cols-2;
+  }
+  .lexique__entree {
+    @apply border-t border-trait py-5 transition-colors;
+  }
+  .lexique__entree:target {
+    @apply bg-surface-haute px-4;
+  }
+  .lexique__terme {
+    @apply flex flex-wrap items-baseline justify-between gap-3 font-titre text-2xl font-bold;
+  }
+  .lexique__hebreu {
+    @apply font-texte text-xl font-normal text-encre-douce;
+  }
+  .lexique__definition {
+    @apply mt-2 text-legende text-encre-douce;
+  }
+
+  /* ------------------------------------------------------------------------
+     Texte long (chapitres, introductions) et appels de note
+     ------------------------------------------------------------------------ */
+  .prose-dossier {
+    @apply max-w-(--container-lecture);
+  }
+  .prose-dossier > * + * {
+    @apply mt-5;
+  }
+  .prose-dossier h2 {
+    @apply mt-16 mb-2 text-titre-3 font-bold uppercase md:text-[2.1rem];
+  }
+  .prose-dossier h3 {
+    @apply mt-10 text-2xl font-bold;
+  }
+  .prose-dossier ul,
+  .prose-dossier ol {
+    @apply grid gap-3 pl-6;
+  }
+  .prose-dossier ul {
+    @apply list-[square] marker:text-accent;
+  }
+  .prose-dossier ol {
+    @apply list-decimal;
+  }
+  .prose-dossier blockquote {
+    @apply my-10 border-l-4 border-accent pl-6 text-[1.4rem] leading-snug italic;
+  }
+  .prose-dossier strong {
+    @apply font-bold;
+  }
+
+  .cites {
+    @apply font-titre text-[0.72em] font-semibold whitespace-nowrap;
+    vertical-align: super;
+    line-height: 0;
+  }
+  .cites::before {
+    content: '[';
+  }
+  .cites::after {
+    content: ']';
+  }
+  .cite {
+    @apply px-[0.08em] text-accent no-underline hover:underline;
+  }
+  /* Mode rédaction : les sources « aVerifier » s'affichent en jaune, soulignées en tirets */
+  .mode-editorial .cite--a-verifier {
+    @apply text-droit underline decoration-dashed;
+  }
+  .terme {
+    @apply cursor-help no-underline;
+    border-bottom: 1px dotted var(--color-encre-douce);
+  }
+  .terme:hover {
+    border-bottom-style: solid;
+  }
+  .erreur-contenu {
+    @apply bg-accent px-1 text-sur-accent;
+  }
+
+  /* Bulle des sources et du lexique */
+  .bulle {
+    @apply fixed z-[60] w-[min(22rem,calc(100vw-1.5rem))] border border-trait bg-surface-haute p-4 text-[1rem] leading-snug text-encre;
+    box-shadow: 0 16px 40px rgb(0 0 0 / 0.4);
+  }
+  .bulle__type {
+    @apply font-titre text-etiquette font-semibold tracking-[0.14em] text-encre-douce uppercase;
+  }
+  .bulle__titre {
+    @apply mt-1 font-titre text-lg leading-tight font-semibold;
+  }
+  .bulle__hebreu {
+    @apply ml-2 font-texte font-normal text-encre-douce;
+  }
+  .bulle__meta {
+    @apply mt-1 font-titre text-base text-encre-douce;
+  }
+  .bulle__texte {
+    @apply mt-2;
+  }
+  .bulle__alerte {
+    @apply mt-2 font-titre text-base text-droit;
+  }
+  .bulle__liens {
+    @apply mt-3 flex flex-wrap gap-4 font-titre text-base;
+  }
+
+  /* ------------------------------------------------------------------------
+     Page chapitre
+     ------------------------------------------------------------------------ */
+  .chapitre__entete {
+    @apply pt-[clamp(7.5rem,14vh,9.5rem)];
+  }
+  .chapitre__meta {
+    @apply mt-12 grid gap-3;
+  }
+  .chapitre__meta .chapo {
+    @apply max-w-(--container-lecture);
+  }
+  .chapitre__duree {
+    @apply font-titre text-lg text-encre-douce;
+  }
+  .chapitre__grille {
+    @apply mt-12 grid gap-12 lg:grid-cols-[14rem_1fr] lg:gap-16;
+  }
+  .sommaire {
+    @apply hidden lg:sticky lg:top-24 lg:block lg:self-start;
+  }
+  .sommaire__titre {
+    @apply mb-3 font-titre text-etiquette font-semibold tracking-[0.16em] text-encre-douce uppercase;
+  }
+  .sommaire ol {
+    @apply grid gap-1 border-l border-trait;
+  }
+  .sommaire a {
+    @apply -ml-px block border-l-2 border-transparent py-1 pl-4 font-titre text-base leading-tight text-encre-douce no-underline hover:text-encre;
+  }
+  .sommaire a.est-actif {
+    @apply border-accent text-encre;
+  }
+  .sources-chapitre {
+    @apply mt-20 border-t border-trait pt-4;
+  }
+  .suite-chapitres {
+    @apply grid gap-4 py-16 md:grid-cols-2;
+  }
+  .suite-chapitres__lien {
+    @apply grid gap-1 border border-trait p-6 no-underline transition-colors hover:border-encre;
+  }
+  .suite-chapitres__lien--suivant {
+    @apply md:text-right;
+  }
+  .suite-chapitres__sens {
+    @apply font-titre text-base text-encre-douce;
+  }
+  .suite-chapitres__titre {
+    @apply font-titre text-titre-3 font-bold;
+  }
+
+  /* ------------------------------------------------------------------------
+     Sources
+     ------------------------------------------------------------------------ */
+  .page-sources {
+    @apply pt-[clamp(7.5rem,14vh,9.5rem)];
+  }
+  .liste-sources {
+    @apply list-none pl-0;
+  }
+  .source {
+    @apply grid grid-cols-[2.75rem_1fr] gap-3 border-b border-trait py-4 transition-colors;
+  }
+  .source:target {
+    @apply bg-surface-haute;
+  }
+  .source__numero {
+    @apply font-titre text-xl font-bold text-accent tabular-nums;
+  }
+  .source__corps {
+    @apply grid gap-1;
+  }
+  .source__titre {
+    @apply font-medium;
+  }
+  .source__meta {
+    @apply font-titre text-base text-encre-douce;
+  }
+  .source__alerte {
+    @apply font-titre text-base text-droit;
+  }
+  .avertissement-editorial {
+    @apply mb-8 border border-droit p-4 font-titre text-lg text-droit;
+  }
+
+  /* ------------------------------------------------------------------------
+     Pied de page
+     ------------------------------------------------------------------------ */
+  .pied {
+    @apply border-t border-trait bg-surface py-16;
+  }
+  .pied__grille {
+    @apply mx-auto grid max-w-(--container-large) gap-10 px-[clamp(1.25rem,4vw,2.5rem)] text-legende md:grid-cols-[1.2fr_1fr_1.4fr];
+  }
+  .pied__titre {
+    @apply mb-3 font-titre text-xl font-bold uppercase;
+  }
+  .pied__texte {
+    @apply text-encre-douce;
+  }
+  .pied__etiquette {
+    @apply mt-6 mb-2 font-titre text-etiquette font-semibold tracking-[0.16em] text-encre-douce uppercase first:mt-0;
+  }
+  .pied__liste {
+    @apply font-titre text-lg;
+  }
+  .pied__methode p {
+    @apply text-encre-douce;
+  }
+  .pied__liens {
+    @apply mt-4 flex gap-5 font-titre text-lg;
+  }
+
+  /* ------------------------------------------------------------------------
+     Page d'erreur
+     ------------------------------------------------------------------------ */
+  .page-erreur {
+    @apply mx-auto grid max-w-[64rem] gap-6 px-6 py-20;
+  }
+  .page-erreur__bloc {
+    @apply mt-6 grid gap-3;
+  }
+  .page-erreur__bloc h2 {
+    @apply text-2xl font-bold;
+  }
+  .page-erreur__table {
+    @apply w-full border-collapse text-left text-legende;
+  }
+  .page-erreur__table th,
+  .page-erreur__table td {
+    @apply border-b border-trait py-2 pr-4 align-top;
+  }
+  .page-erreur__table code {
+    @apply font-mono text-[0.85em] text-droit;
+  }
+  .page-erreur__pile {
+    @apply overflow-auto bg-surface p-4 font-mono text-sm whitespace-pre-wrap text-encre-douce;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Animations (désactivées si l'utilisateur réduit les animations : base.css)
+   -------------------------------------------------------------------------- */
+@keyframes bandeau-entree {
+  from {
+    transform: translateX(-6%);
+    opacity: 0;
+  }
+}
+@keyframes point-apparition {
+  from {
+    transform: scale(0.2);
+    opacity: 0;
+  }
+}
+@keyframes point-allumage {
+  from {
+    background: var(--color-trait);
+  }
+  40% {
+    transform: scale(1.6);
+  }
+}
+@keyframes annee-bascule {
+  from {
+    transform: translateY(18%);
+    opacity: 0;
+  }
+}

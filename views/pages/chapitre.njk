@@ -1,0 +1,78 @@
+{#
+  Un chapitre du dossier (content/chapitres/*.md).
+  Reçoit : chapitre, sourcesCitees, precedent, suivant, chapitres.
+#}
+{% extends "layouts/base.njk" %}
+{% from "macros/ui.njk" import millesime %}
+
+{% block contenu %}
+<article class="chapitre">
+  <header class="chapitre__entete">
+    <div class="ouverture__bandeau ouverture__bandeau--chapitre">
+      {{ millesime(chapitre.annee, 'moyen') }}
+      <div class="ouverture__titres">
+        <p class="ouverture__acte">Dossier, chapitre {{ chapitre.ordre }} sur {{ chapitres | length }}</p>
+        <h1 class="ouverture__titre">{{ chapitre.titre | typo }}</h1>
+        <p class="ouverture__sous-titre">{{ chapitre.sousTitre | typo }}</p>
+      </div>
+    </div>
+    <div class="conteneur conteneur--large chapitre__meta">
+      <p class="chapo">{{ chapitre.resume | typo }}</p>
+      <p class="chapitre__duree">{{ chapitre.minutesDeLecture }} min de lecture, {{ sourcesCitees | length }} sources</p>
+    </div>
+  </header>
+
+  <div class="conteneur conteneur--large chapitre__grille">
+    {% if chapitre.toc | length %}
+    <nav class="sommaire" aria-label="Sommaire du chapitre">
+      <p class="sommaire__titre">Dans ce chapitre</p>
+      <ol>
+        {% for entree in chapitre.toc %}
+        <li><a href="#{{ entree.id }}" data-sommaire-lien="{{ entree.id }}">{{ entree.titre }}</a></li>
+        {% endfor %}
+      </ol>
+    </nav>
+    {% endif %}
+
+    <div class="prose-dossier prose-dossier--chapitre" data-chapitre-texte>
+      {{ chapitre.html | safe }}
+
+      {% if sourcesCitees | length %}
+      <section class="sources-chapitre" aria-labelledby="sources-chapitre-titre">
+        <h2 id="sources-chapitre-titre">Sources de ce chapitre</h2>
+        <ol class="liste-sources">
+          {% for s in sourcesCitees %}
+          {% include "partials/source.njk" %}
+          {% endfor %}
+        </ol>
+      </section>
+      {% endif %}
+    </div>
+  </div>
+
+  <nav class="suite-chapitres conteneur conteneur--large" aria-label="Chapitres">
+    {% if precedent %}
+    <a class="suite-chapitres__lien" href="/dossier/{{ precedent.slug }}">
+      <span class="suite-chapitres__sens">Chapitre précédent</span>
+      <span class="suite-chapitres__titre">{{ precedent.titre }}</span>
+    </a>
+    {% else %}
+    <a class="suite-chapitres__lien" href="/">
+      <span class="suite-chapitres__sens">Retour</span>
+      <span class="suite-chapitres__titre">Le dossier en une page</span>
+    </a>
+    {% endif %}
+    {% if suivant %}
+    <a class="suite-chapitres__lien suite-chapitres__lien--suivant" href="/dossier/{{ suivant.slug }}">
+      <span class="suite-chapitres__sens">Chapitre suivant</span>
+      <span class="suite-chapitres__titre">{{ suivant.titre }}</span>
+    </a>
+    {% else %}
+    <a class="suite-chapitres__lien suite-chapitres__lien--suivant" href="/sources">
+      <span class="suite-chapitres__sens">Pour aller plus loin</span>
+      <span class="suite-chapitres__titre">Toutes les sources</span>
+    </a>
+    {% endif %}
+  </nav>
+</article>
+{% endblock %}

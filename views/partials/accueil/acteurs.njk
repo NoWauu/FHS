@@ -1,0 +1,86 @@
+{% from "macros/ui.njk" import carteActeur %}
+{#
+  Cartes des acteurs : une par acte, reconstruites depuis acteurs.yaml.
+  Cliquer un acteur trace ses relations (public/js/modules/carte-acteurs.js).
+  La dernière carte (la plus récente) est affichée par défaut.
+#}
+{% set derniere = acteurs.cartes | last %}
+<section class="section section--surface" id="acteurs" aria-labelledby="titre-acteurs">
+  <div class="conteneur conteneur--large">
+    <header class="entete-section">
+      <h2 class="titre-section" id="titre-acteurs">{{ acteurs.titre | typo }}</h2>
+      <p class="entete-section__intro">{{ acteurs.intro | safe }}</p>
+    </header>
+
+    <div data-onglets data-onglets-defaut="carte-{{ derniere.id }}">
+      <div class="cartes__choix" role="tablist" aria-label="Choisir une époque" data-onglets-liste hidden>
+        {% for carte in acteurs.cartes %}
+        <button type="button" role="tab" class="cartes__onglet" id="onglet-carte-{{ carte.id }}"
+                aria-controls="carte-{{ carte.id }}" aria-selected="{{ 'true' if loop.last else 'false' }}"
+                tabindex="{{ '0' if loop.last else '-1' }}">
+          <span class="cartes__onglet-annee">{{ carte.annee }}</span>
+          <span class="cartes__onglet-titre">{{ carte.acte }}. {{ carte.titre }}</span>
+        </button>
+        {% endfor %}
+      </div>
+
+      {% for carte in acteurs.cartes %}
+      <article class="carte" id="carte-{{ carte.id }}" role="tabpanel" aria-labelledby="onglet-carte-{{ carte.id }}" data-onglets-panneau data-carte>
+        <header class="carte__entete">
+          <div class="carte__bandeau">
+            <span class="carte__annee">{{ carte.annee }}</span>
+            <h3 class="carte__titre"><span>{{ carte.acte }}</span> {{ carte.titre | typo }}</h3>
+          </div>
+          <div class="carte__enjeu">
+            <p class="carte__enjeu-titre">Enjeu</p>
+            <p>{{ carte.enjeu | safe }}</p>
+          </div>
+        </header>
+
+        <div class="carte__plan" data-carte-plan>
+          {% for colonne in carte.colonnes %}
+          <p class="carte__colonne" style="--col: {{ loop.index }};">{{ colonne }}</p>
+          {% endfor %}
+          {% for acteur in carte.acteurs %}{{ carteActeur(acteur) }}{% endfor %}
+          <svg class="carte__liens" data-carte-liens aria-hidden="true"></svg>
+        </div>
+
+        {# Relations : lues par le JS pour tracer les flèches, et lisibles telles quelles sans JS. #}
+        <div class="carte__relations" aria-live="polite">
+          <p class="carte__relations-invite" data-relations-invite>Choisissez un acteur pour afficher ses relations.</p>
+          <h4 class="carte__relations-titre" data-relations-titre hidden></h4>
+          <ul class="relations" data-relations>
+            {% for lien in carte.liens %}
+            <li class="relation relation--{{ lien.type }}{% if lien.pointille %} relation--pointille{% endif %}"
+                data-de="{{ lien.de }}" data-vers="{{ lien.vers }}" data-type="{{ lien.type }}" data-pointille="{{ 'true' if lien.pointille else 'false' }}">
+              <span class="relation__trait" aria-hidden="true"></span>
+              <span class="relation__texte">
+                <strong>{{ lien.nomDe }}</strong> <span class="relation__fleche">vers</span> <strong>{{ lien.nomVers }}</strong> :
+                <span data-libelle>{{ lien.libelle | typo }}</span>
+              </span>
+            </li>
+            {% endfor %}
+          </ul>
+        </div>
+
+        <footer class="carte__pied">
+          <ul class="legende">
+            <li><span class="legende__trait legende__trait--conflit"></span>Conflit, opposition</li>
+            <li><span class="legende__trait legende__trait--soutien"></span>Soutien, négociation</li>
+            <li><span class="legende__trait legende__trait--juridique"></span>Acte juridique ou institutionnel</li>
+            <li><span class="legende__trait legende__trait--pointille"></span>{{ carte.legendePointille }}</li>
+          </ul>
+          {% if carte.contexte | length %}
+          <div class="carte__contexte">
+            <p class="carte__enjeu-titre">Contexte</p>
+            {% for paragraphe in carte.contexte %}<p>{{ paragraphe | safe }}</p>{% endfor %}
+          </div>
+          {% endif %}
+          <p class="carte__sources">Sources de la carte : {{ carte.sourcesCarte }}
+            <a href="{{ carte.image }}" target="_blank" rel="noopener">Voir la carte originale du groupe (PNG)</a></p>
+        </footer>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>

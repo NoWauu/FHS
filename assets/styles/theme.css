@@ -1,0 +1,108 @@
+/* ==========================================================================
+   CHARTE GRAPHIQUE
+   --------------------------------------------------------------------------
+   Tout ce qui définit l'apparence du site est ici : couleurs, polices,
+   tailles, formes, mouvement. Les gabarits n'utilisent que ces jetons
+   (ex. `bg-fond`, `text-encre`, `font-titre`) : changer une valeur ici
+   la change partout. Les couleurs par défaut de Tailwind sont désactivées
+   pour qu'aucune couleur « hors charte » ne puisse se glisser dans le code.
+
+   Polices : l'URL de chargement est en première ligne de main.css.
+   Après modification : `npm run build:css` (ou `npm run dev`, qui surveille).
+   ========================================================================== */
+
+@theme {
+  --color-*: initial;
+
+  /* Fonds et surfaces, du plus profond au plus proche */
+  --color-fond: #0f0f12;
+  --color-surface: #18181d;
+  --color-surface-haute: #222229;
+  --color-trait: #30303a;
+
+  /* Textes */
+  --color-encre: #f2efea;
+  --color-encre-douce: #aaa59d;
+
+  /* Accent : le bandeau rouge des cartes d'acteurs */
+  --color-accent: #d7132a;
+  --color-sur-accent: #ffffff;
+
+  /* Familles d'acteurs (palette vérifiée pour le daltonisme, voir README) */
+  --color-torah: #ea4256; /* monde de la Torah : rabbins, partis haredim, yeshivot */
+  --color-etat: #2b7ec4; /* exécutif : gouvernement, armée en tant qu'institution */
+  --color-droit: #c9921c; /* droit : Cour suprême, conseillère juridique, lois */
+  --color-societe: #c79aec; /* opposition et société civile */
+  --color-evenement: #d7132a; /* événements (7 octobre, élections) */
+
+  /* Relations dans les cartes d'acteurs */
+  --color-conflit: #ea4256;
+  --color-soutien: #f2efea;
+  --color-juridique: #c9921c;
+
+  /* Typographie : titres condensés (comme les cartes), texte courant en Frank Ruhl Libre,
+     caractère de la presse israélienne qui couvre le latin et l'hébreu. */
+  --font-titre: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --font-texte: 'Frank Ruhl Libre', Georgia, 'Times New Roman', serif;
+
+  /* Échelle typographique */
+  --text-millesime: clamp(5.5rem, 16vw, 13rem);
+  --text-millesime--line-height: 0.82;
+  --text-titre-1: clamp(2.75rem, 6.2vw, 5.75rem);
+  --text-titre-1--line-height: 0.95;
+  --text-titre-2: clamp(2.1rem, 4.2vw, 3.75rem);
+  --text-titre-2--line-height: 1;
+  --text-titre-3: clamp(1.45rem, 2.2vw, 1.9rem);
+  --text-titre-3--line-height: 1.1;
+  --text-chapo: clamp(1.25rem, 1.7vw, 1.55rem);
+  --text-chapo--line-height: 1.5;
+  --text-corps: 1.1875rem;
+  --text-corps--line-height: 1.7;
+  --text-legende: 0.9375rem;
+  --text-legende--line-height: 1.45;
+  --text-etiquette: 0.8125rem;
+  --text-etiquette--line-height: 1.3;
+
+  /* Largeurs de lecture */
+  --container-lecture: 42rem;
+  --container-large: 76rem;
+
+  /* Mouvement */
+  --ease-sortie: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Jetons sans utilitaire Tailwind associé */
+:root {
+  /* Coins coupés des cartes (haut droit, bas gauche), comme sur les cartes d'acteurs */
+  --coin: 14px;
+  /* Inclinaison du bord droit du bandeau rouge */
+  --biais: 2.6rem;
+  /* Trame diagonale du fond */
+  --trame: rgb(255 255 255 / 0.022);
+  --duree-base: 450ms;
+  color-scheme: dark;
+}
+
+/* --------------------------------------------------------------------------
+   Variante « papier » : mode lecture clair, activé par le bouton du bandeau.
+   Mêmes noms de jetons, autres valeurs.
+   -------------------------------------------------------------------------- */
+[data-theme='papier'] {
+  --color-fond: #f4f0e8;
+  --color-surface: #fbf8f2;
+  --color-surface-haute: #ece6da;
+  --color-trait: #d6cfc1;
+  --color-encre: #1c1a17;
+  --color-encre-douce: #5d574e;
+  --color-accent: #b3122a;
+  --color-torah: #b3122a;
+  --color-etat: #1d5f9e;
+  --color-droit: #a87710;
+  --color-societe: #8b5cc9;
+  --color-evenement: #b3122a;
+  --color-conflit: #b3122a;
+  --color-soutien: #1c1a17;
+  --color-juridique: #a87710;
+  --trame: rgb(0 0 0 / 0.03);
+  color-scheme: light;
+}

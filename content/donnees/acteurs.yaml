@@ -1,0 +1,287 @@
+# =============================================================================
+# CARTES DES ACTEURS : une carte par acte, transcrite des cartes du groupe.
+#
+# acteurs[].position : colonne (1 à 3), ligne (1, 2, 3…), hauteur (lignes occupées)
+# acteurs[].famille  : torah | etat | droit | societe | evenement (couleur du cadre)
+# liens[].type       : conflit (rouge) | soutien (blanc) | juridique (jaune)
+# liens[].pointille  : true pour une relation ponctuelle, interne ou en cours
+#
+# Le texte des cartes ne contient pas d'appel de note : les sources de chaque carte
+# sont dans `sourcesCarte`, et chaque fait est sourcé dans la frise et le dossier.
+# =============================================================================
+
+titre: Qui pèse sur la décision
+intro: >-
+  Trois moments, trois cartes. Choisissez une époque, puis un acteur pour afficher ses relations.
+  Les cartes sont une simplification : chaque lien résume une relation documentée
+  [@groupe-cartes-acteurs].
+
+cartes:
+  # ---------------------------------------------------------------------------
+  - id: acte-1
+    annee: 1948
+    acte: Acte I
+    titre: La naissance de l'exemption
+    enjeu: >-
+      Un État en guerre a besoin de soldats ; le monde haredi, décimé par la Shoah, veut sauver ses
+      yeshivot. Le compromis : un report pour quelques centaines d'étudiants, pensé comme une
+      exception.
+    colonnes: [Monde de la Torah, Direction de l'État, Armée et droit]
+    contexte:
+      - Guerre d'indépendance, 1948-1949. L'exemption vise une petite élite d'étudiants et se veut provisoire.
+      - Aucune exemption permanente n'est inscrite dans la loi pour les haredim en tant que groupe.
+      - "En 1977, Begin supprime le plafond de 800 reports : le nombre d'exemptés s'envole."
+    legendePointille: Relation ponctuelle ou ultérieure
+    sourcesCarte: Jerusalem Post, Ynet, Israel Democracy Institute, JNS, Segula.
+    image: /images/cartes/acte-1-1948.png
+    acteurs:
+      - id: hazon-ish
+        nom: Le Hazon Ish
+        role: Autorité spirituelle, Bnei Brak
+        famille: torah
+        texte: Rav Avraham Yeshayahu Karelitz. Promeut une société où tout homme capable se consacre à l'étude.
+        position: { colonne: 1, ligne: 1 }
+      - id: levin
+        nom: Yitzhak-Meir Levin
+        role: Parti Agoudat Israël
+        famille: torah
+        texte: Le parti appelle d'abord à s'enrôler, puis obtient une exception pour les yeshivot.
+        position: { colonne: 1, ligne: 2 }
+      - id: yeshivot
+        nom: Les yeshivot
+        role: Institutions
+        famille: torah
+        texte: Environ 400 étudiants concernés. Un monde d'étude à reconstruire après la Shoah.
+        position: { colonne: 1, ligne: 3 }
+      - id: ben-gourion
+        nom: David Ben-Gourion
+        role: Premier ministre et ministre de la Défense
+        famille: etat
+        texte: >-
+          Accepte un report pour environ 400 étudiants, tout en rappelant que la loi doit s'appliquer
+          à tous de façon égale.
+        encadres:
+          - titre: "1958."
+            texte: Écrit au grand-rabbin Herzog que leur nombre a augmenté et que « la situation a changé ».
+        position: { colonne: 2, ligne: 1, hauteur: 2 }
+      - id: conseil-etat
+        nom: Conseil d'État provisoire
+        role: Institution
+        famille: etat
+        texte: Assemblée où Ben-Gourion rapporte sa décision de ne pas enrôler les étudiants.
+        position: { colonne: 2, ligne: 3 }
+      - id: galili
+        nom: Yisrael Galili
+        role: Chef d'état-major de la Haganah
+        famille: droit
+        texte: Avant l'indépendance, exempte les étudiants inscrits sur des listes approuvées, pour 1948 seulement.
+        position: { colonne: 3, ligne: 1 }
+      - id: loi-1949
+        nom: Loi sur le service (1949)
+        role: Texte de loi
+        famille: droit
+        texte: Son article 12 sert de base à l'exemption, reconduite d'année en année.
+        position: { colonne: 3, ligne: 2 }
+    liens:
+      - { de: hazon-ish, vers: ben-gourion, type: soutien, pointille: true, libelle: "1952 : rencontre à Bnei Brak" }
+      - { de: hazon-ish, vers: levin, type: soutien, libelle: guide spirituel }
+      - { de: levin, vers: ben-gourion, type: soutien, libelle: demande d'exempter environ 400 étudiants }
+      - { de: ben-gourion, vers: levin, type: soutien, libelle: "accorde un report limité, pas une exemption de groupe" }
+      - { de: levin, vers: yeshivot, type: soutien, libelle: défend leur maintien }
+      - { de: galili, vers: ben-gourion, type: juridique, libelle: "ordre de 1948 : exempter les étudiants des listes approuvées" }
+      - { de: ben-gourion, vers: loi-1949, type: juridique, libelle: "1949 : prolonge l'exemption par l'article 12" }
+      - { de: ben-gourion, vers: conseil-etat, type: juridique, libelle: y annonce sa décision (octobre 1948) }
+
+  # ---------------------------------------------------------------------------
+  - id: acte-2
+    annee: 2023
+    acte: Acte II
+    titre: L'expiration
+    enjeu: >-
+      Le cadre légal du report expire le 30 juin 2023. Le gouvernement, qui dépend des partis
+      haredim, gèle la conscription par simple décision. La justice, puis la guerre, rouvrent le
+      dossier.
+    colonnes: [Monde de la Torah, Pouvoir exécutif, Droit et contre-pouvoirs]
+    legendePointille: Tension interne ou relation ponctuelle
+    sourcesCarte: >-
+      Times of Israel, Jerusalem Post, Israel Democracy Institute, The Forward, Middle East
+      Quarterly. Certaines positions se précisent en 2024 et sont datées comme telles.
+    image: /images/cartes/acte-2-2023.png
+    acteurs:
+      - id: sages-torah
+        nom: Les sages de la Torah
+        role: Autorités rabbiniques
+        famille: torah
+        texte: "Rav Dov Lando (Degel HaTorah) et les rabbins de Shas : l'étude passe avant l'uniforme."
+        position: { colonne: 1, ligne: 1 }
+      - id: partis-haredim
+        nom: Gafni, Goldknopf, Deri
+        role: Partis UTJ et Shas
+        famille: torah
+        texte: Rejoignent la coalition en décembre 2022, contre la promesse de légaliser l'exemption.
+        position: { colonne: 1, ligne: 2 }
+      - id: etudiants
+        nom: Étudiants de yeshiva
+        role: Les premiers concernés
+        famille: torah
+        texte: Environ 63 000 éligibles selon la Cour. Leur report n'a plus de base légale après le 30 juin.
+        position: { colonne: 1, ligne: 3 }
+      - id: sept-octobre
+        nom: 7 octobre 2023
+        role: Événement
+        famille: evenement
+        texte: L'attaque du Hamas et la guerre font du service militaire une question vitale.
+        position: { colonne: 1, ligne: 4 }
+      - id: netanyahou
+        nom: Benjamin Netanyahou
+        role: Gouvernement, Likoud et alliés
+        famille: etat
+        texte: Coalition investie le 29 décembre 2022, avec UTJ et Shas.
+        encadres:
+          - titre: 25 juin 2023.
+            texte: >-
+              La décision 682 demande à l'armée de ne pas enrôler les étudiants jusqu'au vote d'une
+              nouvelle loi, attendue pour le 31 mars 2024.
+          - titre: Réforme judiciaire.
+            texte: >-
+              Les partis haredim espèrent qu'elle permettra de passer outre la jurisprudence de la
+              Cour sur l'exemption.
+        position: { colonne: 2, ligne: 1, hauteur: 3 }
+      - id: gallant
+        nom: Yoav Gallant
+        role: Ministre de la Défense
+        famille: etat
+        texte: Lie tout assouplissement à des avantages pour les soldats ; critique de l'exemption.
+        position: { colonne: 2, ligne: 4 }
+      - id: petitionnaires
+        nom: Les pétitionnaires
+        role: Société civile
+        famille: societe
+        texte: Le Mouvement pour un gouvernement de qualité presse la Cour d'abréger le délai du gouvernement.
+        position: { colonne: 3, ligne: 1 }
+      - id: cour-supreme
+        nom: La Cour suprême
+        role: Justice, Haute Cour
+        famille: droit
+        texte: Rejette d'abord une pétition (juillet 2023), puis impose la conscription à 9 contre 0 en juin 2024.
+        position: { colonne: 3, ligne: 2 }
+      - id: baharav-miara
+        nom: Gali Baharav-Miara
+        role: Conseillère juridique du gouvernement
+        famille: droit
+        texte: "Refuse de défendre le statu quo : sans loi, ne pas enrôler est illégal."
+        position: { colonne: 3, ligne: 3 }
+      - id: gantz
+        nom: Benny Gantz
+        role: Opposition, Unité nationale
+        famille: societe
+        texte: Rejoint le gouvernement d'urgence après le 7 octobre et siège au cabinet de guerre.
+        position: { colonne: 3, ligne: 4 }
+    liens:
+      - { de: sages-torah, vers: partis-haredim, type: soutien, libelle: fixent la ligne }
+      - { de: partis-haredim, vers: netanyahou, type: soutien, libelle: entrent au gouvernement contre la promesse d'une loi d'exemption }
+      - { de: netanyahou, vers: etudiants, type: juridique, libelle: "décision 682 (25 juin 2023) : pas de convocation" }
+      - { de: netanyahou, vers: gallant, type: conflit, pointille: true, libelle: "ministre, en désaccord" }
+      - { de: petitionnaires, vers: cour-supreme, type: juridique, libelle: saisissent la Cour (juin 2023) }
+      - { de: cour-supreme, vers: netanyahou, type: conflit, libelle: "loi invalidée en 2017, expirée le 30 juin 2023" }
+      - { de: baharav-miara, vers: netanyahou, type: conflit, libelle: juge la non-conscription sans base légale }
+      - { de: gantz, vers: gallant, type: soutien, libelle: "cabinet de guerre (oct. 2023) : tous deux critiques de l'exemption" }
+
+  # ---------------------------------------------------------------------------
+  - id: acte-3
+    annee: 2026
+    acte: Acte III
+    titre: Le pivot électoral
+    enjeu: >-
+      Situation au 30 novembre 2026. Législatives du 27 octobre : bloc Netanyahou 53 sièges, bloc
+      Eisenkot 48, personne à 61. Les partis haredim deviennent le pivot de la coalition, et la
+      conscription le prix de leur soutien [@toi-2026-resultats].
+    colonnes: [Monde de la Torah, Prétendants au pouvoir, "Armée, droit et opposition"]
+    legendePointille: Approche en cours
+    sourcesCarte: >-
+      Times of Israel, Jerusalem Post, JNS, Ynet, Al Jazeera, i24NEWS, Israel Hayom. Négociations de
+      coalition en cours : cette carte peut vite vieillir.
+    image: /images/cartes/acte-3-2026.png
+    acteurs:
+      - id: lando-hirsch
+        nom: Rav Lando et Rav Hirsch
+        role: Autorités rabbiniques, Degel HaTorah
+        famille: torah
+        texte: Ordonnent le départ du gouvernement en 2025, puis la dissolution de la Knesset en 2026.
+        position: { colonne: 1, ligne: 1 }
+      - id: asher-deri
+        nom: Yaakov Asher, Aryeh Deri
+        role: Partis haredim, UTJ et Shas
+        famille: torah
+        texte: Exigent une solution immédiate aux arrestations et aux sanctions visant les étudiants.
+        encadres:
+          - titre: Le dilemme.
+            texte: >-
+              Rester fidèles à Netanyahou ou rejoindre Eisenkot. Une partie d'UTJ envisage
+              l'opposition sans garantie d'exemption, en échange de postes et de budgets.
+        position: { colonne: 1, ligne: 2, hauteur: 2 }
+      - id: manifestants
+        nom: Les manifestants
+        role: La rue haredie
+        famille: torah
+        texte: Routes bloquées et rassemblements devant les prisons militaires, parfois violents.
+        position: { colonne: 1, ligne: 4 }
+      - id: netanyahou
+        nom: Benjamin Netanyahou
+        role: Premier ministre sortant, Likoud (bloc de 53 sièges)
+        famille: etat
+        texte: >-
+          Fait voter en juillet 2026 le gel des poursuites contre les réfractaires jusqu'après le
+          scrutin, et se dit opposé à leur arrestation.
+        encadres:
+          - titre: Après le vote.
+            texte: Tente de retenir les partis haredim dans son camp.
+        position: { colonne: 2, ligne: 1, hauteur: 2 }
+      - id: eisenkot
+        nom: Gadi Eisenkot
+        role: Chef de l'opposition, Yashar (bloc de 48 sièges)
+        famille: societe
+        texte: Défend l'égalité devant le service, mais donne la priorité à une coalition avec les haredim.
+        position: { colonne: 2, ligne: 3 }
+      - id: liberman
+        nom: Avigdor Liberman
+        role: Yisraël Beiteinou
+        famille: societe
+        texte: "Volte-face : accepte de gouverner avec les haredim, mais refuse de dépendre du parti arabe Ra'am."
+        position: { colonne: 2, ligne: 4 }
+      - id: zamir
+        nom: Eyal Zamir
+        role: Chef d'état-major
+        famille: droit
+        texte: Alerte sur la pénurie de soldats et multiplie les convocations, en conflit avec le ministre Israel Katz.
+        position: { colonne: 3, ligne: 1 }
+      - id: cour-supreme
+        nom: La Cour suprême
+        role: Justice, Haute Cour
+        famille: droit
+        texte: "Avril : lie aides au logement et à la garde d'enfants au service. Septembre : annule la loi de gel."
+        position: { colonne: 3, ligne: 2 }
+      - id: baharav-miara
+        nom: Gali Baharav-Miara
+        role: Conseillère juridique du gouvernement
+        famille: droit
+        texte: Juge la loi de gel discriminatoire et adoptée selon une procédure viciée.
+        position: { colonne: 3, ligne: 3 }
+      - id: bennett
+        nom: Naftali Bennett
+        role: B'Yachad
+        famille: societe
+        texte: Voit dans la loi de gel un aval officiel à l'insoumission ; discret sur le sujet pendant les tractations.
+        position: { colonne: 3, ligne: 4 }
+    liens:
+      - { de: lando-hirsch, vers: netanyahou, type: conflit, libelle: "retirent leur confiance, appellent à dissoudre la Knesset (mai 2026)" }
+      - { de: lando-hirsch, vers: asher-deri, type: soutien, libelle: "écartent Gafni (sept. 2026), placent Yaakov Asher" }
+      - { de: asher-deri, vers: netanyahou, type: conflit, libelle: quittent la coalition (juillet 2025) }
+      - { de: netanyahou, vers: asher-deri, type: soutien, libelle: loi de gel des poursuites (juillet 2026) }
+      - { de: eisenkot, vers: asher-deri, type: soutien, pointille: true, libelle: "les courtise : gel d'application envisagé jusqu'à un an" }
+      - { de: asher-deri, vers: manifestants, type: soutien, libelle: base et pression de la rue }
+      - { de: zamir, vers: netanyahou, type: conflit, libelle: juge la loi de gel « inconcevable » }
+      - { de: cour-supreme, vers: netanyahou, type: conflit, libelle: annule la loi de gel (septembre 2026) }
+      - { de: baharav-miara, vers: cour-supreme, type: juridique, libelle: plaide l'annulation }
+      - { de: liberman, vers: eisenkot, type: soutien, libelle: "le soutient, s'ouvre aux haredim" }
+      - { de: liberman, vers: bennett, type: soutien, libelle: même bloc d'opposition }

@@ -1,0 +1,19 @@
+<section class="section" id="lexique" aria-labelledby="titre-lexique">
+  <div class="conteneur conteneur--large">
+    <header class="entete-section">
+      <h2 class="titre-section" id="titre-lexique">Lexique</h2>
+      <p class="entete-section__intro">Les termes soulignés en pointillés dans le texte renvoient ici.</p>
+    </header>
+    <dl class="lexique">
+      {% for t in lexique.termes %}
+      <div class="lexique__entree" id="terme-{{ t.id }}">
+        <dt class="lexique__terme">
+          {{ t.terme }}
+          {% if t.hebreu %}<span class="lexique__hebreu" lang="he" dir="rtl">{{ t.hebreu }}</span>{% endif %}
+        </dt>
+        <dd class="lexique__definition">{{ t.definition | safe }}</dd>
+      </div>
+      {% endfor %}
+    </dl>
+  </div>
+</section>

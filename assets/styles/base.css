@@ -1,0 +1,70 @@
+/* Réglages des éléments HTML. Les valeurs viennent de theme.css. */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply min-h-screen bg-fond text-encre;
+    font-feature-settings: 'kern', 'liga';
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Trame diagonale discrète, reprise du fond des cartes d'acteurs */
+  .trame {
+    background-image: repeating-linear-gradient(135deg, transparent 0 22px, var(--trame) 22px 23px);
+    background-attachment: fixed;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-titre;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a {
+    @apply underline decoration-1 underline-offset-[0.18em];
+    text-decoration-color: color-mix(in oklab, currentColor 45%, transparent);
+  }
+  a:hover {
+    text-decoration-color: currentColor;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-encre);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    @apply bg-accent text-sur-accent;
+  }
+
+  button {
+    @apply cursor-pointer;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

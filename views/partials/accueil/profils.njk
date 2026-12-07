@@ -1,0 +1,28 @@
+<section class="section section--surface" id="dix-huit-ans" aria-labelledby="titre-profils">
+  <div class="conteneur">
+    <header class="entete-section">
+      <h2 class="titre-section" id="titre-profils">{{ profils.titre | typo }}</h2>
+      <p class="entete-section__intro">{{ profils.intro | safe }}</p>
+    </header>
+
+    {# Sans JavaScript, tous les profils s'affichent les uns sous les autres. #}
+    <div class="profils" data-onglets>
+      <div class="profils__choix" role="tablist" aria-label="Choisir un profil" data-onglets-liste hidden>
+        {% for p in profils.profils %}
+        <button type="button" role="tab" class="profils__onglet" id="onglet-{{ p.id }}"
+                aria-controls="profil-{{ p.id }}" aria-selected="{{ 'true' if loop.first else 'false' }}"
+                tabindex="{{ '0' if loop.first else '-1' }}">{{ p.libelle }}</button>
+        {% endfor %}
+      </div>
+      {% for p in profils.profils %}
+      <article class="profil profil--{{ p.niveau }}" id="profil-{{ p.id }}" role="tabpanel" aria-labelledby="onglet-{{ p.id }}" data-onglets-panneau>
+        <div>
+          <p class="profil__libelle">{{ p.libelle }}</p>
+          <p class="profil__statut"><span class="profil__marque" aria-hidden="true"></span>{{ p.statut | typo }}</p>
+        </div>
+        <div class="profil__texte">{{ p.texte | safe }}</div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>

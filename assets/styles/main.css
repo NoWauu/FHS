@@ -1,0 +1,16 @@
+/* Polices : cette ligne doit rester la première du fichier (règle CSS des @import).
+   Si vous changez de police, mettez aussi à jour --font-titre / --font-texte dans theme.css. */
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;1,700;1,800&family=Frank+Ruhl+Libre:wght@400;500;700&display=swap');
+
+@import 'tailwindcss';
+
+/* 1. Charte graphique : couleurs, polices, tailles (le seul fichier à modifier pour l'apparence) */
+@import './theme.css';
+/* 2. Réglages des éléments HTML */
+@import './base.css';
+/* 3. Composants, rangés dans l'ordre de la page */
+@import './composants.css';
+
+/* Fichiers où Tailwind cherche des classes utilitaires */
+@source '../../views';
+@source '../../public/js';

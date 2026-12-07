@@ -1,0 +1,19 @@
+<section class="section" id="actualite" aria-labelledby="titre-actualite">
+  <div class="conteneur">
+    <header class="entete-section">
+      <h2 class="titre-section" id="titre-actualite">Les derniers mois</h2>
+    </header>
+    <ol class="fil-actu">
+      {% for fait in maintenant.faits %}
+      <li class="fil-actu__item">
+        <time class="fil-actu__date" datetime="{{ fait.date }}">{{ fait.date | dateFr }}</time>
+        <div>
+          <h3 class="fil-actu__titre">{{ fait.titre | typo }}</h3>
+          <p class="fil-actu__texte">{{ fait.texte | safe }}</p>
+        </div>
+      </li>
+      {% endfor %}
+    </ol>
+    <p class="transition">{{ maintenant.transition | typo }}</p>
+  </div>
+</section>

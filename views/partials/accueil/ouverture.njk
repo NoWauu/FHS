@@ -1,0 +1,35 @@
+{% from "macros/ui.njk" import millesime %}
+{% set c = maintenant.compteur %}
+<section class="ouverture" id="maintenant" aria-labelledby="titre-principal">
+  <div class="ouverture__bandeau">
+    {{ millesime(maintenant.annee) }}
+    <div class="ouverture__titres">
+      <p class="ouverture__acte">{{ maintenant.acte }}</p>
+      <h1 class="ouverture__titre" id="titre-principal">{{ site.titre | typo }}</h1>
+      <p class="ouverture__sous-titre">{{ site.sousTitre | typo }}</p>
+    </div>
+  </div>
+
+  <div class="ouverture__corps">
+    <div class="ouverture__texte">
+      <p class="ouverture__situation">{{ maintenant.situation }}</p>
+      <h2 class="ouverture__accroche">{{ maintenant.titre | typo }}</h2>
+      <div class="chapo">{{ maintenant.chapo | safe }}</div>
+    </div>
+
+    <figure class="champ-points" data-champ-points aria-labelledby="champ-points-legende">
+      <div class="champ-points__grille" role="img"
+           aria-label="{{ c.total | nombre }} {{ c.libelleTotal }}, dont {{ c.reponses | nombre }} {{ c.libelleReponses }}">
+        {% set allumes = c.reponses // c.unite %}
+        {% for i in range(0, c.total // c.unite) %}<span class="point{% if i < allumes %} point--allume{% endif %}" style="--i: {{ i }}"></span>{% endfor %}
+      </div>
+      <figcaption id="champ-points-legende" class="champ-points__legende">
+        <p class="champ-points__chiffres">
+          <span><strong>{{ c.total | nombre }}</strong> {{ c.libelleTotal }}</span>
+          <span class="champ-points__allumes"><strong>{{ c.reponses | nombre }}</strong> {{ c.libelleReponses }}</span>
+        </p>
+        <p class="champ-points__note">Un point = {{ c.unite | nombre }} personnes. {{ c.legende | safe }}</p>
+      </figcaption>
+    </figure>
+  </div>
+</section>

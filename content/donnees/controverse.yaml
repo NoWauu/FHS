@@ -1,0 +1,53 @@
+# Pourquoi le sujet est une controverse : introduction, problématique, lignes de fracture.
+titre: Pourquoi c'est une controverse
+
+introduction: |
+  Israël repose sur une armée de conscription, souvent appelée « armée du peuple »
+  [@idi-armee-du-peuple]. Plus de 80 % des jeunes Juifs israéliens font leur service ; les Druzes y
+  sont soumis et des Bédouins s'engagent volontairement [@wikipedia-conscription-israel]. Depuis
+  octobre 2023, le pays mène la guerre la plus longue et la plus coûteuse de son histoire récente,
+  et des centaines de milliers de [[réservistes|reservistes]] ont été rappelés
+  [@wikipedia-guerre-gaza; @boi-2025-rapport-annuel].
+
+  Dans ce contexte, l'exemption de fait des étudiants de [[yeshiva]] est vécue par une majorité
+  comme une rupture d'égalité. Pour les [[haredim]], au contraire, l'étude de la Torah est leur
+  contribution à la survie du peuple juif. Et les gouvernements successifs ont besoin des voix
+  de leurs partis pour exister.
+
+problematique: >-
+  Comment concilier l'égalité devant le service militaire, les besoins sécuritaires d'Israël en
+  temps de guerre et la préservation du mode de vie ultra-orthodoxe, alors que le statu quo devient
+  politiquement, juridiquement et économiquement insoutenable ?
+
+tensions:
+  - id: egalite
+    titre: L'égalité devant le devoir de défense
+    question: Peut-on exiger de certains citoyens qu'ils risquent leur vie et en dispenser d'autres ?
+    famille: droit
+    texte: >-
+      La Cour suprême juge depuis 1998 qu'une exemption de groupe exige une loi, puis qu'elle doit
+      respecter l'[[égalité devant la loi|egalite-devant-la-loi]]. En juin 2024, elle ordonne
+      d'enrôler les étudiants de yeshiva [@loc-2024-cour-supreme; @idi-2024-decision-unanime].
+  - id: liberte-religieuse
+    titre: La liberté religieuse
+    question: L'État peut-il imposer l'uniforme à une communauté qui voit dans l'étude un devoir sacré ?
+    famille: torah
+    texte: >-
+      Pour les rabbins haredim, l'étude protège le peuple juif autant que l'armée, et le service
+      expose les jeunes à la [[sécularisation|secularisation]]. Ils défendent le principe de
+      [[Torato Oumanouto]] [@wikipedia-torato-umanuto].
+  - id: stabilite-politique
+    titre: La stabilité politique
+    question: Un gouvernement peut-il trancher sans perdre sa majorité ?
+    famille: etat
+    texte: >-
+      Les coalitions dépendent des partis haredim Shas et UTJ. En juillet 2025, leur départ du
+      gouvernement réduit la majorité de Netanyahou à une voix
+      [@toi-2025-utj-quitte; @toi-2025-shas-quitte].
+  - id: soutenabilite
+    titre: La soutenabilité économique et démographique
+    question: Combien de temps un système peut-il exempter une part croissante de sa jeunesse ?
+    famille: societe
+    texte: >-
+      La communauté croît d'environ 4 % par an, travaille moins et contribue peu à l'effort de
+      défense [@idi-2024-rapport-statistique; @jpost-2025-rapport-idi].

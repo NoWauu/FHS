@@ -1,0 +1,242 @@
+# =============================================================================
+# FRISE : les étapes de la controverse, regroupées en trois actes (comme les cartes d'acteurs).
+# famille : couleur du repère (torah | etat | droit | societe | evenement)
+# chapitre : slug d'un fichier de content/chapitres/ pour le lien « Approfondir »
+# =============================================================================
+
+titre: De 400 étudiants à une crise nationale
+intro: >-
+  Soixante-dix-huit ans d'un report pensé comme provisoire. Faites défiler : l'année change à
+  gauche.
+
+actes:
+  - { numero: 1, titre: La naissance de l'exemption, periode: 1948-1977 }
+  - { numero: 2, titre: Les juges contre le statu quo, periode: 1998-2023 }
+  - { numero: 3, titre: Le pivot électoral, periode: 2024-2026 }
+
+evenements:
+  # --- Acte I ---------------------------------------------------------------------
+  - id: report-1948
+    annee: 1948
+    acte: 1
+    famille: etat
+    titre: Ben-Gourion accorde un report à 400 étudiants
+    chapitre: histoire
+    texte: |
+      En pleine guerre d'indépendance, le parti Agoudat Israël demande que les étudiants de
+      [[yeshiva]] ne soient pas enrôlés : la conscription, plaide-t-il, ferait fermer des
+      institutions déjà décimées par la Shoah. David Ben-Gourion, Premier ministre et ministre de la
+      Défense, accorde un report à environ 400 étudiants, pour 1948 seulement, tout en rappelant
+      que la loi doit s'appliquer à tous [@jpost-2024-ben-gourion; @ynet-ben-gourion-avertissement].
+
+  - id: loi-1949
+    annee: 1949
+    acte: 1
+    famille: droit
+    titre: La loi sur le service rend le report reconductible
+    chapitre: histoire
+    texte: |
+      La loi sur le service de sécurité autorise le ministre de la Défense à reporter le service.
+      Le report des étudiants est prolongé, puis reconduit d'année en année : il devient la règle
+      [@jns-report-exemption; @wikipedia-torato-umanuto].
+
+  - id: hazon-ish-1952
+    annee: 1952
+    acte: 1
+    famille: torah
+    titre: La rencontre de Bnei Brak
+    chapitre: histoire
+    texte: |
+      Ben-Gourion rend visite au Hazon Ish, autorité spirituelle du monde haredi. Le rabbin défend
+      une société où tout homme capable se consacre à l'étude ; la tradition retient sa parabole
+      du chariot plein, la Torah, devant lequel le chariot vide doit céder le passage
+      [@wikipedia-hazon-ish; @groupe-cartes-acteurs].
+
+  - id: lettre-1958
+    annee: 1958
+    acte: 1
+    famille: etat
+    titre: « La situation a changé »
+    chapitre: histoire
+    texte: |
+      Dix ans plus tard, Ben-Gourion écrit au grand-rabbin Herzog : quand il a exempté les étudiants
+      de yeshiva, « leur nombre était faible ». Il s'inquiète déjà d'inscriptions gonflées
+      [@ynet-ben-gourion-avertissement].
+
+  - id: begin-1977
+    annee: 1977
+    acte: 1
+    famille: etat
+    titre: Begin supprime le plafond
+    chapitre: histoire
+    texte: |
+      Arrivé au pouvoir avec le soutien d'Agoudat Israël, Menahem Begin lève le plafond du nombre de
+      reports, fixé à 800. Le nombre d'exemptés s'envole
+      [@ynet-he-histoire-exemption; @jns-report-exemption].
+
+  # --- Acte II --------------------------------------------------------------------
+  - id: arret-1998
+    annee: 1998
+    acte: 2
+    famille: droit
+    titre: La Cour suprême exige une loi
+    chapitre: histoire
+    texte: |
+      Saisie notamment par le député Amnon Rubinstein, la [[Cour suprême|cour-supreme]] juge que le
+      ministre ne peut pas dispenser toute une population sans base législative : c'est à la
+      [[Knesset]] de trancher [@wikipedia-loi-tal; @inss-recrutement-yeshiva].
+
+  - id: loi-tal-2002
+    annee: 2002
+    acte: 2
+    famille: droit
+    titre: La loi Tal
+    chapitre: histoire
+    texte: |
+      La Knesset inscrit le report dans la loi. À 22 ans, l'étudiant peut prendre une « année de
+      décision » pour travailler, puis faire un service court ou civil. Peu de jeunes s'en saisissent
+      [@wikipedia-loi-tal].
+
+  - id: fin-loi-tal-2012
+    annee: 2012
+    acte: 2
+    famille: droit
+    titre: La loi Tal est invalidée
+    chapitre: histoire
+    texte: |
+      La Cour suprême la déclare inconstitutionnelle : dix ans après, l'égalité promise n'est pas là.
+      La loi expire en août [@wikipedia-loi-tal].
+
+  - id: invalidation-2017
+    annee: 2017
+    acte: 2
+    famille: droit
+    titre: Nouvelle loi, nouvelle censure
+    chapitre: histoire
+    texte: |
+      Une loi de 2014 prévoyait des objectifs de recrutement et des sanctions pénales. Assouplie en
+      2015 à la demande des partis haredim revenus au gouvernement, elle est invalidée en
+      septembre 2017. Suivent des années de délais accordés au gouvernement
+      [@inss-recrutement-yeshiva; @jns-report-exemption].
+
+  - id: expiration-2023
+    annee: 2023
+    date: 2023-06-30
+    acte: 2
+    famille: etat
+    titre: Le cadre légal expire
+    chapitre: histoire
+    texte: |
+      Le dernier délai prend fin le 30 juin 2023. Cinq jours plus tôt, la décision gouvernementale
+      682 a demandé à l'armée de ne pas convoquer les étudiants jusqu'au vote d'une nouvelle loi.
+      Quelque 63 000 jeunes sont concernés [@loc-2024-cour-supreme; @groupe-cartes-acteurs].
+
+  - id: sept-octobre-2023
+    annee: 2023
+    date: 2023-10-07
+    acte: 2
+    famille: evenement
+    titre: Le 7 octobre
+    chapitre: histoire
+    texte: |
+      L'attaque du Hamas déclenche la guerre. Environ 300 000 [[réservistes|reservistes]] sont
+      rappelés. Un débat chronique devient une question de survie [@wikipedia-guerre-gaza].
+
+  # --- Acte III -------------------------------------------------------------------
+  - id: arret-2024
+    annee: 2024
+    date: 2024-06-25
+    acte: 3
+    famille: droit
+    titre: À neuf contre zéro, la fin de l'exemption de fait
+    chapitre: aujourdhui
+    texte: |
+      Faute de loi, juge la Cour suprême à l'unanimité, l'État doit enrôler les étudiants de yeshiva
+      et cesser de financer les yeshivot dont les élèves se dérobent
+      [@loc-2024-cour-supreme; @globes-2024-cour-supreme; @idi-2024-decision-unanime].
+
+  - id: convocations-2024
+    annee: 2024
+    date: 2024-07
+    acte: 3
+    famille: etat
+    titre: Les premières convocations
+    chapitre: aujourdhui
+    texte: |
+      Tsahal envoie un premier millier de convocations à des hommes haredim
+      [@toi-2024-premieres-convocations]. En 2025, environ 24 000 ont été envoyées ; environ 1 200
+      jeunes se sont présentés [@ynet-2025-24000-convocations].
+
+  - id: gallant-2024
+    annee: 2024
+    date: 2024-11-05
+    acte: 3
+    famille: etat
+    titre: Le ministre de la Défense est limogé
+    chapitre: aujourdhui
+    texte: |
+      Netanyahou renvoie Yoav Gallant, qui venait d'approuver des milliers de convocations et
+      refusait de voter une loi d'exemption. Gallant cite la conscription parmi les raisons de son
+      renvoi [@npr-2024-gallant; @ynet-2024-gallant].
+
+  - id: depart-haredim-2025
+    annee: 2025
+    date: 2025-07
+    acte: 3
+    famille: torah
+    titre: Les partis haredim quittent le gouvernement
+    chapitre: aujourdhui
+    texte: |
+      Sur instruction du Conseil des sages de la Torah, UTJ quitte la coalition le 14 juillet ; deux
+      jours plus tard, les ministres de Shas démissionnent tout en restant dans la majorité.
+      Netanyahou ne dispose plus que de 61 sièges sur 120
+      [@toi-2025-utj-quitte; @toi-2025-shas-quitte; @aljazeera-2025-utj].
+
+  - id: sanctions-2026
+    annee: 2026
+    date: 2026-04
+    acte: 3
+    famille: droit
+    titre: Des aides publiques liées au service
+    chapitre: aujourdhui
+    texte: |
+      La Cour suprême ordonne de priver les réfractaires de plusieurs avantages : réductions sur le
+      logement, aides à la garde d'enfants, transports
+      [@toi-2026-sanctions-financieres; @globes-2026-sanctions].
+
+  - id: loi-gel-2026
+    annee: 2026
+    date: 2026-07
+    acte: 3
+    famille: etat
+    titre: La loi de gel, votée puis annulée
+    chapitre: aujourdhui
+    texte: |
+      Avant la campagne, la coalition fait voter un gel des arrestations de réfractaires inscrits en
+      yeshiva, malgré l'opposition du chef d'état-major Eyal Zamir [@ynet-2026-loi-gel]. Suspendue
+      dès le lendemain, la loi est annulée le 3 septembre
+      [@globes-2026-suspension; @toi-2026-annulation].
+
+  - id: legislatives-2026
+    annee: 2026
+    date: 2026-10-27
+    acte: 3
+    famille: evenement
+    titre: Personne à 61
+    chapitre: aujourdhui
+    texte: |
+      53 sièges pour le bloc Netanyahou, 48 pour celui de Gadi Eisenkot, 19 pour les partis arabes.
+      Les partis haredim deviennent le pivot de toute coalition
+      [@toi-2026-resultats; @manara-2026-election].
+
+  - id: coalition-2026
+    annee: 2026
+    date: 2026-12
+    acte: 3
+    famille: societe
+    titre: La conscription, prix de la coalition
+    chapitre: aujourdhui
+    texte: |
+      Gadi Eisenkot défend l'égalité devant le service mais négocie en priorité avec les haredim. Le
+      cadre d'accord évoqué avec UTJ pourrait à son tour être contesté devant la Cour
+      [@toi-2026-eisenkot-haredim; @toi-2026-yashar-utj; @haaretz-2026-12-04].

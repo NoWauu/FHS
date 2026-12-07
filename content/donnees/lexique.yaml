@@ -1,0 +1,108 @@
+# =============================================================================
+# LEXIQUE
+# Dans le texte : [[Yeshiva]] (l'id est déduit du mot : « yeshiva »)
+#                 ou [[yeshivot|yeshiva]] (texte affiché | id du terme).
+# =============================================================================
+
+termes:
+  - id: conscription
+    terme: Conscription
+    hebreu: גיוס חובה
+    definition: >-
+      Mécanisme par lequel l'État impose à une partie de sa population l'accomplissement d'un service
+      militaire, au titre de l'obligation civique et de la défense nationale.
+
+  - id: haredim
+    terme: Haredim
+    hebreu: חרדים
+    definition: >-
+      « Ceux qui craignent Dieu ». Groupe socioreligieux du judaïsme ultra-orthodoxe, caractérisé par
+      une interprétation rigoriste de la Halakha (loi juive) et une forte volonté de préserver son
+      identité communautaire. Singulier : haredi.
+
+  - id: torah
+    terme: Torah
+    hebreu: תורה
+    definition: >-
+      Texte fondateur du judaïsme, source première de l'autorité religieuse et normative de la
+      tradition juive. Par extension, l'ensemble de l'enseignement religieux.
+
+  - id: yeshiva
+    terme: Yeshiva
+    hebreu: ישיבה
+    definition: >-
+      Établissement d'enseignement religieux consacré à l'étude approfondie des textes talmudiques et
+      juridiques. Pluriel : yeshivot. Le kollel accueille les hommes mariés.
+
+  - id: torato-oumanouto
+    terme: Torato Oumanouto
+    hebreu: תורתו אומנותו
+    definition: >-
+      « La Torah est son métier ». Principe selon lequel l'étude permanente des textes sacrés est une
+      contribution spirituelle essentielle à la survie et à la protection du peuple juif. Il a donné
+      son nom au dispositif de report du service militaire.
+
+  - id: exemption-militaire
+    terme: Exemption militaire
+    definition: >-
+      Régime dérogatoire qui dispense certains citoyens de l'obligation de servir. Pour les étudiants
+      de yeshiva, il s'agit juridiquement de reports successifs qui, prolongés jusqu'à l'âge limite,
+      équivalent à une exemption.
+
+  - id: reservistes
+    terme: Réservistes
+    hebreu: מילואים
+    definition: >-
+      Anciens appelés susceptibles d'être remobilisés pour renforcer l'armée en cas de crise ou de
+      guerre. En Israël, le service de réserve (miluim) dure une grande partie de la vie adulte.
+
+  - id: knesset
+    terme: Knesset
+    hebreu: כנסת
+    definition: >-
+      Parlement monocaméral d'Israël, composé de 120 députés. Il vote les lois et contrôle le
+      gouvernement ; une coalition doit y réunir au moins 61 sièges.
+
+  - id: cour-supreme
+    terme: Cour suprême d'Israël
+    hebreu: בית המשפט העליון
+    definition: >-
+      Plus haute juridiction du pays. Siégeant comme Haute Cour de justice, elle contrôle la légalité
+      des décisions publiques et la conformité des lois aux Lois fondamentales.
+
+  - id: egalite-devant-la-loi
+    terme: Principe d'égalité devant la loi
+    definition: >-
+      Norme fondamentale qui garantit l'application uniforme des droits et des obligations à tous les
+      citoyens, sans privilège ni discrimination.
+
+  - id: liberte-religieuse
+    terme: Liberté religieuse
+    definition: >-
+      Liberté pour les individus et les communautés d'exercer, de transmettre et d'organiser leurs
+      pratiques religieuses sans ingérence injustifiée de l'État.
+
+  - id: secularisation
+    terme: Sécularisation
+    definition: >-
+      Recul de l'influence des normes religieuses dans la vie sociale, culturelle ou institutionnelle.
+      Les haredim craignent que le service militaire l'accélère dans leur communauté.
+
+  - id: statu-quo
+    terme: Statu quo
+    definition: >-
+      Compromis politique hérité de 1948 entre l'État et les autorités religieuses, qui couvre
+      notamment l'exemption des étudiants de yeshiva.
+
+  - id: etat-de-droit
+    terme: État de droit
+    definition: >-
+      Principe selon lequel tous les acteurs politiques et institutionnels sont soumis au droit et aux
+      décisions de justice.
+
+  - id: conseillere-juridique
+    terme: Conseillère juridique du gouvernement
+    definition: >-
+      Équivalent israélien du procureur général : elle conseille le gouvernement, le représente devant
+      les tribunaux et peut refuser de défendre une décision qu'elle juge illégale. Le poste est occupé
+      par Gali Baharav-Miara.

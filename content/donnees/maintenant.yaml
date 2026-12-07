@@ -1,0 +1,92 @@
+# =============================================================================
+# AUJOURD'HUI : ouverture de la page, fil des derniers mois, « Et maintenant ? ».
+# C'est le fichier à mettre à jour en priorité quand l'actualité bouge.
+# =============================================================================
+
+annee: 2026
+acte: Acte III. Le pivot électoral
+situation: Situation au 7 décembre 2026
+titre: Une coalition suspendue à la conscription
+
+chapo: |
+  Depuis 1948, les hommes qui consacrent leur vie à l'étude de la [[Torah]] peuvent échapper au
+  service militaire en Israël. Pensé pour environ 400 étudiants, ce report est devenu une exemption
+  de masse pour les [[haredim]], les juifs ultra-orthodoxes : quelque 63 000 étudiants de
+  [[yeshiva]] en bénéficiaient lorsque la [[Cour suprême|cour-supreme]] l'a déclaré illégal en
+  juin 2024 [@jpost-2024-ben-gourion; @loc-2024-cour-supreme].
+
+  Trois ans après le 7 octobre 2023, dans un pays qui consacrait 8,8 % de son PIB à la défense en
+  2024 [@sipri-2025-depenses-militaires], cette exception fait et défait les gouvernements. Aux
+  législatives du 27 octobre 2026, aucun bloc n'a atteint les 61 sièges [@toi-2026-resultats].
+  Le futur gouvernement dépend des partis haredim, et leur prix est connu : la question de la
+  conscription.
+
+compteur:
+  total: 24000
+  reponses: 1200
+  unite: 100
+  libelleTotal: convocations envoyées à des haredim depuis juillet 2024
+  libelleReponses: se sont présentés
+  legende: >-
+    Chiffres présentés à la Knesset en 2025 par le chef de la direction du personnel de Tsahal
+    [@ynet-2025-24000-convocations].
+
+faits:
+  - date: 2026-07
+    titre: La Knesset vote un gel des arrestations
+    texte: >-
+      La coalition fait adopter, par 58 voix contre 54, une loi qui suspend arrestations et
+      poursuites contre les étudiants de yeshiva réfractaires jusqu'après les élections. La Cour
+      suprême la suspend aussitôt [@ynet-2026-loi-gel; @globes-2026-suspension].
+  - date: 2026-09-03
+    titre: La Cour suprême annule la loi de gel
+    texte: >-
+      Les juges l'annulent pour vice de procédure législative ; une majorité d'entre eux la juge
+      aussi contraire à l'égalité [@toi-2026-annulation; @haaretz-2026-annulation].
+  - date: 2026-10-27
+    titre: Des législatives sans majorité
+    texte: >-
+      Bloc Netanyahou : 53 sièges. Bloc Eisenkot : 48. Partis arabes : 19. Ni l'un ni l'autre ne
+      peut gouverner sans alliés, et les partis haredim deviennent l'arbitre
+      [@toi-2026-resultats; @manara-2026-election].
+  - date: 2026-12
+    titre: Eisenkot forme sa coalition, la conscription en suspens
+    texte: >-
+      Gadi Eisenkot (Yashar) dit avoir conclu ses accords de coalition, dont un avec le B'Yachad de
+      Naftali Bennett, et prépare son investiture. Un cadre d'accord sur les exemptions est évoqué
+      avec UTJ, sans feu vert final du parti haredi
+      [@jns-2026-eisenkot-accords; @jpost-2026-accord-bennett; @toi-2026-yashar-utj].
+
+transition: Pour comprendre comment une mesure d'exception de 1948 en est arrivée là, il faut remonter le temps.
+
+questions:
+  - question: Une loi d'exemption peut-elle survivre à la Cour suprême ?
+    texte: >-
+      Les juges ont invalidé ou privé de base légale chaque version du dispositif depuis 1998. Un
+      accord qui exempterait largement les étudiants de yeshiva risque la même censure
+      [@haaretz-2026-12-04; @wikipedia-loi-tal].
+  - question: Qui comblera le manque de soldats ?
+    texte: >-
+      L'armée dit manquer d'environ 12 000 soldats, dont quelque 7 000 combattants
+      [@ynet-penurie-12000]. Sans recrues haredies, la charge retombe sur les appelés et les
+      [[réservistes|reservistes]] [@toi-zamir-lettre].
+  - question: Quelles sanctions pour les réfractaires ?
+    texte: >-
+      La Cour suprême a ordonné de priver les réfractaires de certaines aides, logement et garde
+      d'enfants compris [@toi-2026-sanctions-financieres; @globes-2026-sanctions]. La Banque
+      d'Israël juge peu dissuasives les sanctions prévues par le projet de loi de 2025
+      [@ynet-2025-banque-israel-conscription].
+  - question: Le statu quo peut-il tenir face à la démographie ?
+    texte: >-
+      Les haredim représentaient 13,6 % de la population en 2023 et devraient approcher 16 % en
+      2030 [@idi-2024-rapport-statistique]. Chaque année d'attente élargit la cohorte concernée.
+
+conclusion: |
+  L'exemption née en 1948 pour 400 étudiants est devenue un enjeu central de la société
+  israélienne. La guerre de 2023 a levé le tabou : l'égalité devant le service, le besoin de soldats
+  et le poids économique d'une communauté en forte croissance rendent le [[statu quo|statu-quo]]
+  difficile à tenir.
+
+  La controverse reste pourtant ouverte, car chaque solution se heurte à un camp pour qui un
+  principe fondamental est en jeu : l'égalité des citoyens d'un côté, la fidélité à un mode de vie
+  religieux de l'autre.

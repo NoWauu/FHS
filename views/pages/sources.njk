@@ -1,0 +1,28 @@
+{% extends "layouts/base.njk" %}
+
+{% block contenu %}
+<section class="section page-sources">
+  <div class="conteneur">
+    <header class="entete-section">
+      <h1 class="titre-section">Sources</h1>
+      <p class="entete-section__intro">
+        {{ sources | length }} sources, numérotées comme dans le texte : l’appel <span class="cites"><span class="cite">7</span></span>
+        renvoie à la source 7. Les articles en ligne s’ouvrent dans un nouvel onglet.
+      </p>
+    </header>
+
+    {% if flags.editorial and aVerifier > 0 %}
+    <p class="avertissement-editorial">
+      Mode rédaction : {{ aVerifier }} source(s) marquée(s) « aVerifier » dans content/donnees/sources.yaml.
+      Ce bandeau disparaît en production.
+    </p>
+    {% endif %}
+
+    <ol class="liste-sources">
+      {% for s in sources %}
+      {% include "partials/source.njk" %}
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+{% endblock %}

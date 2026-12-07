@@ -1,0 +1,50 @@
+{% from "macros/ui.njk" import pastille %}
+{#
+  Frise « scrollytelling » : le bandeau rouge reste fixe à gauche et son année change
+  à mesure que les étapes défilent (public/js/modules/frise.js).
+#}
+{% set premier = frise.actes[0].evenements[0] %}
+<section class="section frise" id="histoire" aria-labelledby="titre-frise">
+  <div class="conteneur conteneur--large">
+    <header class="entete-section">
+      <h2 class="titre-section" id="titre-frise">{{ frise.titre | typo }}</h2>
+      <p class="entete-section__intro">{{ frise.intro | safe }}</p>
+    </header>
+
+    <div class="frise__grille">
+      <div class="frise__rail" aria-hidden="true">
+        <div class="millesime millesime--rail" data-frise-millesime>
+          <span class="millesime__annee" data-frise-annee>{{ premier.annee }}</span>
+        </div>
+        <p class="frise__acte-courant" data-frise-acte>Acte {{ frise.actes[0].numero }}. {{ frise.actes[0].titre }}</p>
+      </div>
+
+      <ol class="frise__etapes">
+        {% for acte in frise.actes %}
+        <li class="frise__acte">
+          <h3 class="frise__acte-titre">
+            <span class="frise__acte-numero">Acte {{ acte.numero }}</span>
+            {{ acte.titre | typo }}
+            <span class="frise__acte-periode">{{ acte.periode }}</span>
+          </h3>
+          <ol>
+            {% for e in acte.evenements %}
+            <li class="etape" id="etape-{{ e.id }}" data-etape data-annee="{{ e.annee }}" data-acte="Acte {{ acte.numero }}. {{ acte.titre }}">
+              <p class="etape__date">
+                {{ pastille(e.famille) }}
+                <time datetime="{{ e.date if e.date else e.annee }}">{{ (e.date | dateFr) if e.date else e.annee }}</time>
+              </p>
+              <h4 class="etape__titre">{{ e.titre | typo }}</h4>
+              <div class="etape__texte">{{ e.texte | safe }}</div>
+              {% if e.chapitre %}
+              <p class="etape__suite"><a href="/dossier/{{ e.chapitre }}">Approfondir dans le dossier</a></p>
+              {% endif %}
+            </li>
+            {% endfor %}
+          </ol>
+        </li>
+        {% endfor %}
+      </ol>
+    </div>
+  </div>
+</section>

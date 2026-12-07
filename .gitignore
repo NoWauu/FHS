@@ -1,0 +1,7 @@
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+.env
+# CSS généré par Tailwind (npm run build:css)
+public/css/site.css

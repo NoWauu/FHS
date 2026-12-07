@@ -1,0 +1,54 @@
+{#
+  Les chiffres clés. Trois formes, choisies dans chiffres.yaml par le champ `forme` :
+  - unites : un carré par groupe de N personnes (comparer deux ordres de grandeur) ;
+  - barres : comparer quelques valeurs sur une même échelle ;
+  - tuile  : un chiffre seul, quand il n'y a rien à comparer.
+#}
+<section class="section" id="chiffres" aria-labelledby="titre-chiffres">
+  <div class="conteneur conteneur--large">
+    <header class="entete-section">
+      <h2 class="titre-section" id="titre-chiffres">{{ chiffres.titre | typo }}</h2>
+      <p class="entete-section__intro">{{ chiffres.intro | safe }}</p>
+    </header>
+
+    <div class="chiffres">
+      {% for ch in chiffres.chiffres %}
+      <figure class="chiffre chiffre--{{ ch.forme }}">
+        <h3 class="chiffre__titre">{{ ch.titre | typo }}</h3>
+
+        {% if ch.forme == 'unites' %}
+          {% set n = ch.total // ch.unite %}
+          {% set lit = ch.surlignes // ch.unite %}
+          <div class="unites" role="img" aria-label="{{ ch.total | nombre }} {{ ch.libelleTotal }}, dont {{ ch.surlignes | nombre }} {{ ch.libelleSurlignes }}">
+            {% for i in range(0, n) %}<span class="unite{% if i < lit %} unite--accent{% endif %}"></span>{% endfor %}
+          </div>
+          <p class="chiffre__legende-donnees">
+            <span><span class="unite unite--accent" aria-hidden="true"></span> {{ ch.surlignes | nombre }} {{ ch.libelleSurlignes }}</span>
+            <span><span class="unite" aria-hidden="true"></span> {{ ch.total | nombre }} {{ ch.libelleTotal }}</span>
+            <span class="chiffre__echelle">Un carré = {{ ch.unite | nombre }} personnes</span>
+          </p>
+
+        {% elif ch.forme == 'barres' %}
+          <dl class="barres">
+            {% for b in ch.barres %}
+            <div class="barre{% if b.accent %} barre--accent{% endif %}">
+              <dt class="barre__libelle">{{ b.libelle }}</dt>
+              <dd class="barre__piste" style="--part: {{ (b.valeur / ch.max) | round(4) }}">
+                <span class="barre__remplissage"></span>
+                <span class="barre__valeur">{{ b.affichage }}</span>
+              </dd>
+            </div>
+            {% endfor %}
+          </dl>
+
+        {% else %}
+          <p class="tuile__valeur">{{ ch.valeur }}</p>
+          <p class="tuile__legende">{{ ch.legende | typo }}</p>
+        {% endif %}
+
+        <figcaption class="chiffre__texte">{{ ch.texte | safe }}</figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,72 @@
+# Les deux grandes positions, et ce qui se joue entre elles.
+titre: Deux principes face à face
+intro: >-
+  Chaque camp défend un principe qu'il juge non négociable. Les arguments ci-dessous sont ceux
+  que les acteurs avancent eux-mêmes.
+
+camps:
+  - id: egalite
+    titre: Partager le fardeau
+    famille: droit
+    resume: >-
+      Le service est un devoir commun : en dispenser un groupe entier rompt l'égalité et affaiblit la
+      défense en pleine guerre.
+    arguments:
+      - porteurs: Cour suprême, conseillère juridique du gouvernement
+        texte: >-
+          Sans loi, ne pas enrôler est illégal ; une exemption de groupe viole l'égalité devant la loi
+          [@loc-2024-cour-supreme; @toi-2026-annulation].
+      - porteurs: État-major, ministère de la Défense
+        texte: >-
+          L'armée manque d'environ 12 000 soldats ; les réservistes s'épuisent
+          [@ynet-penurie-12000].
+      - porteurs: Opposition (Lapid, Liberman, Gantz), réservistes et familles de soldats
+        texte: >-
+          Le projet de 2025 est une « loi d'évitement » ; il faut des sanctions réelles contre les
+          réfractaires [@toi-2025-utj-quitte].
+      - porteurs: Banque d'Israël
+        texte: >-
+          Enrôler 20 000 hommes haredim de plus rapporterait 9 à 14 milliards de shekels par an
+          [@boi-2025-communique-conscription].
+
+  - id: etude
+    titre: Protéger l'étude
+    famille: torah
+    resume: >-
+      L'étude de la Torah est une contribution à la survie du peuple juif ; l'imposer à l'armée
+      menace un mode de vie entier.
+    arguments:
+      - porteurs: Rabbins ultra-orthodoxes, Conseil des sages de la Torah
+        texte: >-
+          L'étude protège Israël autant que les armes ; c'est le sens de [[Torato Oumanouto]]
+          [@wikipedia-torato-umanuto].
+      - porteurs: Shas et UTJ
+        texte: >-
+          Refus des sanctions et défense du financement des yeshivot, jusqu'à quitter le
+          gouvernement en juillet 2025 [@toi-2025-utj-quitte; @toi-2025-shas-quitte].
+      - porteurs: Familles et institutions haredies
+        texte: >-
+          L'armée, environnement mixte et séculier, éloignerait les jeunes de la communauté : la
+          crainte de la [[sécularisation|secularisation]] [@idi-armee-du-peuple].
+      - porteurs: Leaders haredim
+        texte: >-
+          Ils qualifient d'« oppressif » l'ordre de la Cour de sanctionner financièrement les
+          réfractaires [@toi-2026-oppressif].
+
+entreDeux:
+  titre: Entre les deux, les gouvernements
+  texte: |
+    Le gouvernement Netanyahou a cherché une loi qui augmente un peu le nombre de recrues sans
+    rompre avec les partis haredim : son intérêt était de sauver la coalition
+    [@npr-2024-gallant; @ynet-2026-loi-gel]. Gadi Eisenkot défend l'égalité devant le service mais
+    négocie en priorité avec ces mêmes partis [@toi-2026-eisenkot-haredim]. Aucun gouvernement ne
+    peut se passer d'eux, aucune loi d'exemption ne passe la Cour suprême : c'est le cœur de
+    l'impasse.
+
+donnees:
+  titre: Ce que disent les données
+  texte: |
+    La crainte que l'armée « sécularise » les jeunes est un argument central. Les données de
+    l'Israel Democracy Institute la nuancent : la plupart des recrues issues du monde haredi
+    l'avaient déjà quitté avant de s'enrôler. Environ 60 % des hommes sortis de la communauté
+    s'engagent, contre 8 % de ceux qui y restent [@idi-2025-rapport-statistique; @jpost-2025-rapport-idi].

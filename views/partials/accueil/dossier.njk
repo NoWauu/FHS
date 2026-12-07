@@ -1,10 +1,10 @@
-<section class="section section--surface" id="dossier" aria-labelledby="titre-dossier">
-  <div class="conteneur">
+<section class="section dossier" id="dossier" aria-labelledby="titre-dossier">
+  <div class="conteneur conteneur--large">
     <header class="entete-section">
-      <h2 class="titre-section" id="titre-dossier">Le dossier complet</h2>
+      <h2 class="titre-section" id="titre-dossier" data-titre-anime>Le dossier complet</h2>
       <p class="entete-section__intro">Chaque chapitre développe une partie de cette page, avec toutes ses sources.</p>
     </header>
-    <ol class="chapitres">
+    <ol class="chapitres" data-revele="groupe">
       {% for ch in chapitres %}
       <li class="chapitre-lien">
         <a href="/dossier/{{ ch.slug }}">

@@ -49,9 +49,13 @@ export function initOnglets() {
     liste.addEventListener('keydown', (event) => {
       const index = onglets.indexOf(document.activeElement);
       if (index === -1) return;
+      const suivant = onglets[(index + 1) % onglets.length];
+      const precedent = onglets[(index - 1 + onglets.length) % onglets.length];
       const cibles = {
-        ArrowRight: onglets[(index + 1) % onglets.length],
-        ArrowLeft: onglets[(index - 1 + onglets.length) % onglets.length],
+        ArrowRight: suivant,
+        ArrowDown: suivant,
+        ArrowLeft: precedent,
+        ArrowUp: precedent,
         Home: onglets[0],
         End: onglets[onglets.length - 1],
       };

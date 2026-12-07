@@ -1,28 +1,34 @@
-<section class="section section--surface" id="dix-huit-ans" aria-labelledby="titre-profils">
-  <div class="conteneur">
+{#
+  Avoir 18 ans : on choisit un profil, le verdict s'imprime comme un tampon
+  (public/js/modules/profils.js, au-dessus des onglets de onglets.js).
+  Sans JavaScript, tous les profils s'affichent les uns sous les autres.
+#}
+<section class="section profils-section" id="dix-huit-ans" aria-labelledby="titre-profils">
+  <div class="conteneur conteneur--large">
     <header class="entete-section">
-      <h2 class="titre-section" id="titre-profils">{{ profils.titre | typo }}</h2>
-      <p class="entete-section__intro">{{ profils.intro | safe }}</p>
+      <h2 class="titre-section" id="titre-profils" data-titre-anime>{{ profils.titre | typo }}</h2>
+      <p class="entete-section__intro" data-revele>{{ profils.intro | safe }}</p>
     </header>
 
-    {# Sans JavaScript, tous les profils s'affichent les uns sous les autres. #}
-    <div class="profils" data-onglets>
-      <div class="profils__choix" role="tablist" aria-label="Choisir un profil" data-onglets-liste hidden>
+    <div class="profils" data-onglets data-profils>
+      <div class="profils__choix" role="tablist" aria-label="Choisir un profil" aria-orientation="vertical" data-onglets-liste hidden>
         {% for p in profils.profils %}
-        <button type="button" role="tab" class="profils__onglet" id="onglet-{{ p.id }}"
+        <button type="button" role="tab" class="profils__onglet profils__onglet--{{ p.niveau }}" id="onglet-{{ p.id }}"
                 aria-controls="profil-{{ p.id }}" aria-selected="{{ 'true' if loop.first else 'false' }}"
-                tabindex="{{ '0' if loop.first else '-1' }}">{{ p.libelle }}</button>
+                tabindex="{{ '0' if loop.first else '-1' }}">
+          <span class="profils__onglet-libelle">{{ p.libelle }}</span>
+        </button>
         {% endfor %}
       </div>
-      {% for p in profils.profils %}
-      <article class="profil profil--{{ p.niveau }}" id="profil-{{ p.id }}" role="tabpanel" aria-labelledby="onglet-{{ p.id }}" data-onglets-panneau>
-        <div>
+      <div class="profils__panneaux">
+        {% for p in profils.profils %}
+        <article class="profil profil--{{ p.niveau }}" id="profil-{{ p.id }}" role="tabpanel" aria-labelledby="onglet-{{ p.id }}" data-onglets-panneau>
           <p class="profil__libelle">{{ p.libelle }}</p>
-          <p class="profil__statut"><span class="profil__marque" aria-hidden="true"></span>{{ p.statut | typo }}</p>
-        </div>
-        <div class="profil__texte">{{ p.texte | safe }}</div>
-      </article>
-      {% endfor %}
+          <p class="profil__statut" data-tampon><span>{{ p.statut | typo }}</span></p>
+          <div class="profil__texte">{{ p.texte | safe }}</div>
+        </article>
+        {% endfor %}
+      </div>
     </div>
   </div>
 </section>

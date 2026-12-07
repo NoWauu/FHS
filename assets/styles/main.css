@@ -1,6 +1,7 @@
 /* Polices : cette ligne doit rester la première du fichier (règle CSS des @import).
-   Si vous changez de police, mettez aussi à jour --font-titre / --font-texte dans theme.css. */
-@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;1,700;1,800&family=Frank+Ruhl+Libre:wght@400;500;700&display=swap');
+   Si vous changez de police, mettez aussi à jour --font-pochoir / --font-titre / --font-texte
+   dans theme.css. */
+@import url('https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil:wght@600..900&family=Big+Shoulders:wght@500..800&family=Frank+Ruhl+Libre:wght@400;500;700;900&display=swap');
 
 @import 'tailwindcss';
 
@@ -10,6 +11,8 @@
 @import './base.css';
 /* 3. Composants, rangés dans l'ordre de la page */
 @import './composants.css';
+/* 4. États initiaux et finaux des animations (GSAP, public/js/modules/mouvement.js) */
+@import './mouvement.css';
 
 /* Fichiers où Tailwind cherche des classes utilitaires */
 @source '../../views';

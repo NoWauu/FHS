@@ -7,11 +7,11 @@
 <section class="section" id="chiffres" aria-labelledby="titre-chiffres">
   <div class="conteneur conteneur--large">
     <header class="entete-section">
-      <h2 class="titre-section" id="titre-chiffres">{{ chiffres.titre | typo }}</h2>
-      <p class="entete-section__intro">{{ chiffres.intro | safe }}</p>
+      <h2 class="titre-section" id="titre-chiffres" data-titre-anime>{{ chiffres.titre | typo }}</h2>
+      <p class="entete-section__intro" data-revele>{{ chiffres.intro | safe }}</p>
     </header>
 
-    <div class="chiffres">
+    <div class="chiffres" data-revele="groupe">
       {% for ch in chiffres.chiffres %}
       <figure class="chiffre chiffre--{{ ch.forme }}">
         <h3 class="chiffre__titre">{{ ch.titre | typo }}</h3>
@@ -19,7 +19,7 @@
         {% if ch.forme == 'unites' %}
           {% set n = ch.total // ch.unite %}
           {% set lit = ch.surlignes // ch.unite %}
-          <div class="unites" role="img" aria-label="{{ ch.total | nombre }} {{ ch.libelleTotal }}, dont {{ ch.surlignes | nombre }} {{ ch.libelleSurlignes }}">
+          <div class="unites" data-unites role="img" aria-label="{{ ch.total | nombre }} {{ ch.libelleTotal }}, dont {{ ch.surlignes | nombre }} {{ ch.libelleSurlignes }}">
             {% for i in range(0, n) %}<span class="unite{% if i < lit %} unite--accent{% endif %}"></span>{% endfor %}
           </div>
           <p class="chiffre__legende-donnees">
@@ -33,16 +33,16 @@
             {% for b in ch.barres %}
             <div class="barre{% if b.accent %} barre--accent{% endif %}">
               <dt class="barre__libelle">{{ b.libelle }}</dt>
-              <dd class="barre__piste" style="--part: {{ (b.valeur / ch.max) | round(4) }}">
+              <dd class="barre__piste" data-barre style="--part: {{ (b.valeur / ch.max) | round(4) }}">
                 <span class="barre__remplissage"></span>
-                <span class="barre__valeur">{{ b.affichage }}</span>
+                <span class="barre__valeur" data-compteur>{{ b.affichage }}</span>
               </dd>
             </div>
             {% endfor %}
           </dl>
 
         {% else %}
-          <p class="tuile__valeur">{{ ch.valeur }}</p>
+          <p class="tuile__valeur" data-compteur>{{ ch.valeur }}</p>
           <p class="tuile__legende">{{ ch.legende | typo }}</p>
         {% endif %}
 

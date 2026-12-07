@@ -1,19 +1,26 @@
-<section class="section" id="actualite" aria-labelledby="titre-actualite">
-  <div class="conteneur">
-    <header class="entete-section">
-      <h2 class="titre-section" id="titre-actualite">Les derniers mois</h2>
+{# Aujourd'hui : la situation à la date de mise à jour, puis le fil des derniers mois. #}
+<section class="section aujourdhui quadrillage" id="maintenant" aria-labelledby="titre-maintenant">
+  <div class="conteneur conteneur--large aujourdhui__grille">
+    <header class="aujourdhui__entete">
+      <p class="surtitre">{{ maintenant.situation }}</p>
+      <h2 class="titre-section" id="titre-maintenant" data-titre-anime>{{ maintenant.titre | typo }}</h2>
     </header>
-    <ol class="fil-actu">
+    <div class="chapo aujourdhui__chapo" data-revele>{{ maintenant.chapo | safe }}</div>
+  </div>
+
+  <div class="conteneur conteneur--large">
+    <h3 class="aujourdhui__fil-titre">Les derniers mois</h3>
+    <ol class="depeches">
       {% for fait in maintenant.faits %}
-      <li class="fil-actu__item">
-        <time class="fil-actu__date" datetime="{{ fait.date }}">{{ fait.date | dateFr }}</time>
-        <div>
-          <h3 class="fil-actu__titre">{{ fait.titre | typo }}</h3>
-          <p class="fil-actu__texte">{{ fait.texte | safe }}</p>
+      <li class="depeche" data-revele="depeche">
+        <time class="depeche__date" datetime="{{ fait.date }}">{{ fait.date | dateFr }}</time>
+        <div class="depeche__corps">
+          <h4 class="depeche__titre">{{ fait.titre | typo }}</h4>
+          <p class="depeche__texte">{{ fait.texte | safe }}</p>
         </div>
       </li>
       {% endfor %}
     </ol>
-    <p class="transition">{{ maintenant.transition | typo }}</p>
+    <p class="transition" data-texte-eclaire>{{ maintenant.transition | typo }}</p>
   </div>
 </section>

@@ -36,6 +36,8 @@ function initCarte(carte) {
 
   let selection = null;
   let etiquettes = [];
+  // Liens à tracer au prochain dessin : 'tout' (première apparition), 'actifs' (nouvelle sélection)
+  let aTracer = null;
 
   // --- Sélection -------------------------------------------------------------
   const selectionner = (id) => {
@@ -66,6 +68,7 @@ function initCarte(carte) {
     }
     invite.hidden = selection !== null;
     titre.hidden = false;
+    if (aTracer !== 'tout') aTracer = 'actifs';
     dessiner();
     journal('carte-acteurs', carte.id, 'sélection :', selection);
   };
@@ -95,6 +98,9 @@ function initCarte(carte) {
     const traces = calculerTraces(liens, boites);
     // Une étiquette posée entre deux colonnes ne doit pas déborder sur les cartes.
     const couloir = parseFloat(getComputedStyle(plan).columnGap) - 8;
+    const mode = aTracer;
+    aTracer = null;
+    let rang = 0;
     for (const trace of traces) {
       const actif =
         selection !== null && (trace.lien.de === selection || trace.lien.vers === selection);
@@ -103,7 +109,13 @@ function initCarte(carte) {
       chemin.setAttribute('marker-end', `url(#fleche-${trace.lien.type})`);
       chemin.classList.add('lien', `lien--${trace.lien.type}`);
       if (trace.lien.pointille) chemin.classList.add('lien--pointille');
+      // pathLength = 1 permet de tracer le lien de 0 à 100 % (sauf les pointillés, dont il fausserait les tirets)
+      else chemin.setAttribute('pathLength', '1');
       if (actif) chemin.classList.add('est-actif');
+      if (mode === 'tout' || (mode === 'actifs' && actif)) {
+        chemin.classList.add('est-trace');
+        chemin.style.setProperty('--retard', `${rang++ * (mode === 'tout' ? 55 : 90)}ms`);
+      }
       svg.append(chemin);
       if (actif) etiquettes.push(placerEtiquette(plan, trace, trace.memeColonne ? null : couloir));
     }
@@ -111,6 +123,14 @@ function initCarte(carte) {
   });
 
   new ResizeObserver(dessiner).observe(plan);
+  // Première apparition à l'écran : tous les liens se tracent
+  const premiereVue = new IntersectionObserver((entrees) => {
+    if (!entrees.some((e) => e.isIntersecting)) return;
+    aTracer = 'tout';
+    dessiner();
+    premiereVue.disconnect();
+  }, { threshold: 0.25 });
+  premiereVue.observe(plan);
   ECRAN_LARGE.addEventListener('change', dessiner);
   carte.closest('[data-onglets]')?.addEventListener('onglets:change', dessiner);
   document.fonts?.ready.then(dessiner);

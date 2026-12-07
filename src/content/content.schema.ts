@@ -128,13 +128,31 @@ export function createContentSchemas(md: MarkdownRenderer) {
     situation: z.string(),
     titre: z.string(),
     chapo: markdown,
-    compteur: z.object({
-      total: z.number().int().positive(),
-      reponses: z.number().int().nonnegative(),
-      unite: z.number().int().positive(),
-      libelleTotal: z.string(),
-      libelleReponses: z.string(),
-      legende: markdownInline,
+    prologue: z.object({
+      invite: z.string(),
+      scenes: z
+        .array(
+          z.object({
+            id: idSchema,
+            annee: z.coerce.string(),
+            chiffre: z.number().int().nonnegative(),
+            libelle: z.string(),
+            texte: markdownInline,
+            unite: z.string(),
+            points: z
+              .object({
+                total: z.number().int().positive().max(100_000),
+                allumes: z.number().int().nonnegative(),
+                disposition: z.enum(['bloc', 'disperse']).default('bloc'),
+              })
+              .refine((p) => p.allumes <= p.total, {
+                message: '« allumes » ne peut pas dépasser « total »',
+              }),
+          }),
+        )
+        .min(1)
+        .max(8)
+        .superRefine(uniqueIds),
     }),
     faits: z.array(z.object({ date: dateSchema, titre: z.string(), texte: markdownInline })).min(1),
     transition: z.string(),

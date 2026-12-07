@@ -1,12 +1,13 @@
 {#
   Page d'accueil : le dossier en une longue page.
-  Ordre narratif : on part d'aujourd'hui, on remonte à 1948, on revient à aujourd'hui.
+  Ordre narratif : on part des chiffres d'aujourd'hui, on remonte à 1948, on revient à aujourd'hui.
   Chaque section est un fichier de views/partials/accueil/, alimenté par un fichier de content/donnees/.
+  Monde de l'État (sombre, par défaut) ou monde de l'étude (.monde-etude, papier) : voir theme.css.
 #}
 {% extends "layouts/base.njk" %}
 
 {% block contenu %}
-  {% include "partials/accueil/ouverture.njk" %}    {# maintenant.yaml #}
+  {% include "partials/accueil/prologue.njk" %}     {# maintenant.yaml › prologue #}
   {% include "partials/accueil/actualite.njk" %}    {# maintenant.yaml #}
   {% include "partials/accueil/profils.njk" %}      {# profils.yaml #}
   {% include "partials/accueil/controverse.njk" %}  {# controverse.yaml #}

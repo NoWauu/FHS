@@ -1,21 +1,38 @@
+{#
+  En-tête fixe : marque, section en cours, outils, et bouton « Sommaire » qui ouvre
+  le menu plein écran (public/js/modules/menu.js). Sans JavaScript, le menu s'affiche
+  sous l'en-tête comme une simple liste de liens.
+#}
 {% set surAccueil = page.chemin == '/' %}
 <header class="entete" data-entete>
   <div class="entete__barre">
     <a class="entete__titre" href="/">{{ site.titreCourt }}</a>
-
-    <nav class="entete__nav" aria-label="Sections du dossier">
-      <ul>
-        {% for lien in site.navigation %}
-        <li><a href="{{ '' if surAccueil else '/' }}#{{ lien.ancre }}" data-nav-lien="{{ lien.ancre }}">{{ lien.libelle }}</a></li>
-        {% endfor %}
-        <li class="entete__nav-mobile"><a href="/sources">Sources</a></li>
-      </ul>
-    </nav>
-
+    <p class="entete__section" aria-hidden="true"><span data-entete-section></span></p>
     <div class="entete__outils">
       <a class="entete__outil entete__outil--large" href="/sources"{% if page.chemin == '/sources' %} aria-current="page"{% endif %}>Sources</a>
-      <button class="entete__outil" type="button" data-bascule-theme aria-pressed="false">Mode lecture</button>
+      <button class="entete__outil entete__outil--large" type="button" data-bascule-theme aria-pressed="false">Mode lecture</button>
+      <button class="entete__menu" type="button" aria-expanded="false" aria-controls="menu" data-menu-bouton>
+        <span class="entete__menu-icone" aria-hidden="true"><span></span><span></span></span>
+        <span class="entete__menu-libelle">Sommaire</span>
+      </button>
     </div>
   </div>
   <div class="entete__progression" aria-hidden="true"><span data-progression></span></div>
 </header>
+
+<nav class="menu quadrillage" id="menu" aria-label="Sections du dossier" data-menu>
+  <ol class="menu__liste">
+    {% for lien in site.navigation %}
+    <li class="menu__item" style="--i: {{ loop.index0 }}">
+      <a class="menu__lien" href="{{ '' if surAccueil else '/' }}#{{ lien.ancre }}" data-nav-lien="{{ lien.ancre }}">
+        <span class="menu__numero">{{ loop.index }}</span><span class="menu__libelle">{{ lien.libelle }}</span>
+      </a>
+    </li>
+    {% endfor %}
+  </ol>
+  <div class="menu__outils">
+    <a href="/sources">Toutes les sources</a>
+    <a href="{{ '' if surAccueil else '/' }}#lexique">Lexique</a>
+    <button type="button" class="menu__theme" data-bascule-theme aria-pressed="false">Mode lecture</button>
+  </div>
+</nav>

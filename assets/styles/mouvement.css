@@ -1,0 +1,85 @@
+/* ==========================================================================
+   MOUVEMENT : états initiaux des animations
+   --------------------------------------------------------------------------
+   Les animations sont jouées par GSAP (public/js/modules/mouvement.js). Ce fichier
+   ne fait que cacher, avant le premier affichage, ce qui va entrer en scène dans
+   le premier écran, pour éviter un clignotement.
+
+   Trois garde-fous :
+   - sans JavaScript (html.sans-js), rien n'est caché ;
+   - avec les animations réduites (html.mouvement-reduit), rien n'est caché ;
+   - si le JavaScript n'a pas pris la main au bout de 2,5 s (html sans .intro-geree),
+     une animation CSS de secours révèle tout.
+   ========================================================================== */
+
+@layer components {
+  html.js:not(.mouvement-reduit) .intro,
+  html.js:not(.mouvement-reduit) [data-titre-intro] {
+    opacity: 0;
+  }
+  html.js:not(.mouvement-reduit):not(.intro-geree) .intro,
+  html.js:not(.mouvement-reduit):not(.intro-geree) [data-titre-intro] {
+    animation: intro-secours 600ms var(--ease-sortie) 2.5s forwards;
+  }
+
+  /* Mots découpés par SplitText : chaque mot monte depuis un masque */
+  .mot-masque {
+    @apply overflow-hidden pb-[0.06em] align-top;
+  }
+
+  /* Texte éclairé mot à mot au défilement : avant d'être lus, les mots sont éteints */
+  .mot-eclaire {
+    transition: color 200ms;
+  }
+
+  /* Tampon du verdict (Avoir 18 ans) : rejoué à chaque changement de profil */
+  .profil__statut.est-tamponne span {
+    animation: tampon 520ms var(--ease-tampon) both;
+  }
+
+  /* Liens des cartes d'acteurs : tracés comme à la main (pathLength = 1) */
+  .lien.est-trace:not(.lien--pointille) {
+    stroke-dasharray: 1;
+    animation: trace 900ms var(--ease-sortie) both;
+    animation-delay: var(--retard, 0ms);
+  }
+  .lien--pointille.est-trace {
+    animation: apparition 600ms var(--ease-sortie) both;
+    animation-delay: var(--retard, 0ms);
+  }
+}
+
+@keyframes intro-secours {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes tampon {
+  0% {
+    opacity: 0;
+    transform: rotate(-9deg) scale(1.9);
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(-2.5deg) scale(1);
+  }
+}
+
+@keyframes trace {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes apparition {
+  from {
+    opacity: 0;
+  }
+}

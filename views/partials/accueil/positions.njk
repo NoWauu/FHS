@@ -1,16 +1,37 @@
 {% from "macros/ui.njk" import pastille %}
-<section class="section section--surface" id="positions" aria-labelledby="titre-positions">
+{#
+  Positions, mises en page comme une page d'étude (daf) : les deux principes au centre,
+  les arguments de chaque camp en commentaire dans la marge de son côté, les nuances
+  en bas de page. Petit écran : centre, puis une marge, puis l'autre.
+#}
+{% set a = positions.camps[0] %}
+{% set b = positions.camps[1] %}
+<section class="section daf monde-etude" id="positions" aria-labelledby="titre-positions">
   <div class="conteneur conteneur--large">
-    <header class="entete-section">
-      <h2 class="titre-section" id="titre-positions">{{ positions.titre | typo }}</h2>
-      <p class="entete-section__intro">{{ positions.intro | safe }}</p>
+    <header class="daf__entete">
+      <p class="daf__hebreu" lang="he" dir="rtl" aria-hidden="true">מחלוקת</p>
+      <h2 class="titre-section" id="titre-positions" data-titre-anime>{{ positions.titre | typo }}</h2>
+      <p class="entete-section__intro" data-revele>{{ positions.intro | safe }}</p>
+      <p class="daf__note" data-revele>
+        <em lang="he-Latn">Mahloket</em>, la controverse. La page reprend la disposition des livres
+        d'étude, où les avis opposés sont consignés côte à côte, le texte au centre et les
+        commentaires autour.
+      </p>
     </header>
 
-    <div class="face-a-face">
-      {% for camp in positions.camps %}
-      <section class="camp camp--{{ camp.famille }}" aria-labelledby="camp-{{ camp.id }}">
-        <h3 class="camp__titre" id="camp-{{ camp.id }}">{{ pastille(camp.famille) }}{{ camp.titre | typo }}</h3>
-        <p class="camp__resume">{{ camp.resume | safe }}</p>
+    <div class="daf__page" data-daf>
+      <div class="daf__centre">
+        {% for camp in [a, b] %}
+        <section class="daf__principe camp--{{ camp.famille }}" aria-labelledby="camp-{{ camp.id }}">
+          <h3 class="daf__principe-titre" id="camp-{{ camp.id }}">{{ pastille(camp.famille) }}{{ camp.titre | typo }}</h3>
+          <p class="daf__principe-texte">{{ camp.resume | safe }}</p>
+        </section>
+        {% endfor %}
+      </div>
+
+      {% for camp in [a, b] %}
+      <aside class="daf__marge daf__marge--{{ 'a' if loop.first else 'b' }} camp--{{ camp.famille }}" aria-labelledby="marge-{{ camp.id }}">
+        <h4 class="daf__marge-titre" id="marge-{{ camp.id }}">Arguments : {{ camp.titre | typo }}</h4>
         <ul class="arguments">
           {% for arg in camp.arguments %}
           <li class="argument">
@@ -19,17 +40,17 @@
           </li>
           {% endfor %}
         </ul>
-      </section>
+      </aside>
       {% endfor %}
     </div>
 
-    <div class="nuances">
-      <section class="nuance">
-        <h3 class="nuance__titre">{{ positions.entreDeux.titre | typo }}</h3>
+    <div class="daf__pied" data-revele="groupe">
+      <section class="daf__glose">
+        <h3 class="daf__glose-titre">{{ positions.entreDeux.titre | typo }}</h3>
         <div class="prose-dossier">{{ positions.entreDeux.texte | safe }}</div>
       </section>
-      <section class="nuance nuance--donnees">
-        <h3 class="nuance__titre">{{ positions.donnees.titre | typo }}</h3>
+      <section class="daf__glose daf__glose--donnees">
+        <h3 class="daf__glose-titre">{{ positions.donnees.titre | typo }}</h3>
         <div class="prose-dossier">{{ positions.donnees.texte | safe }}</div>
       </section>
     </div>

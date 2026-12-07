@@ -5,11 +5,11 @@
   La dernière carte (la plus récente) est affichée par défaut.
 #}
 {% set derniere = acteurs.cartes | last %}
-<section class="section section--surface" id="acteurs" aria-labelledby="titre-acteurs">
+<section class="section acteurs" id="acteurs" aria-labelledby="titre-acteurs">
   <div class="conteneur conteneur--large">
     <header class="entete-section">
-      <h2 class="titre-section" id="titre-acteurs">{{ acteurs.titre | typo }}</h2>
-      <p class="entete-section__intro">{{ acteurs.intro | safe }}</p>
+      <h2 class="titre-section" id="titre-acteurs" data-titre-anime>{{ acteurs.titre | typo }}</h2>
+      <p class="entete-section__intro" data-revele>{{ acteurs.intro | safe }}</p>
     </header>
 
     <div data-onglets data-onglets-defaut="carte-{{ derniere.id }}">

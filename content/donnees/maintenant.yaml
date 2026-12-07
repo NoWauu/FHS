@@ -21,15 +21,46 @@ chapo: |
   Le futur gouvernement dépend des partis haredim, et leur prix est connu : la question de la
   conscription.
 
-compteur:
-  total: 24000
-  reponses: 1200
-  unite: 100
-  libelleTotal: convocations envoyées à des haredim depuis juillet 2024
-  libelleReponses: se sont présentés
-  legende: >-
-    Chiffres présentés à la Knesset en 2025 par le chef de la direction du personnel de Tsahal
-    [@ynet-2025-24000-convocations].
+# Prologue de l'accueil : « chaque point est une personne ».
+# Chaque scène dessine `total` points, dont `allumes` en jaune.
+# disposition : bloc (points allumés groupés au centre) | disperse (répartis au hasard).
+# Les points sont réels : 400 scène = 400 points. Limite : 100 000 points par scène.
+prologue:
+  invite: Faites défiler. Chaque point est une personne.
+  scenes:
+    - id: report-1948
+      annee: 1948
+      chiffre: 400
+      libelle: étudiants de yeshiva
+      texte: >-
+        En pleine guerre d'indépendance, David Ben-Gourion accorde un report de service à environ
+        400 étudiants de [[yeshiva]], pour 1948 seulement
+        [@jpost-2024-ben-gourion; @ynet-ben-gourion-avertissement].
+      unite: Un point = un étudiant
+      points: { total: 400, allumes: 400, disposition: bloc }
+
+    - id: exemptes-2024
+      annee: 2024
+      chiffre: 63000
+      libelle: étudiants de yeshiva exemptés
+      texte: >-
+        Le report est devenu une exemption de masse. Quand la [[Cour suprême|cour-supreme]] la
+        déclare illégale en juin 2024, quelque 63 000 étudiants en bénéficient
+        [@jpost-2024-ben-gourion; @loc-2024-cour-supreme].
+      unite: Un point = un étudiant. En jaune, l'effectif de 1948, pour comparer
+      points: { total: 63000, allumes: 400, disposition: bloc }
+
+    - id: convocations
+      annee: 2024-2025
+      chiffre: 24000
+      libelle: convocations envoyées à des haredim
+      texte: >-
+        Depuis juillet 2024, l'armée convoque des étudiants de yeshiva. Sur 24 000 convocations,
+        environ 1 200 jeunes hommes se sont présentés, selon les chiffres présentés à la Knesset
+        en 2025 par le chef de la direction du personnel de Tsahal
+        [@ynet-2025-24000-convocations].
+      unite: Un point = une convocation. En jaune, les personnes qui se sont présentées
+      points: { total: 24000, allumes: 1200, disposition: disperse }
 
 faits:
   - date: 2026-07

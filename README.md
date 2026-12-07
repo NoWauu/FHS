@@ -6,7 +6,8 @@ Auteurs : Robin Nahélou, Rafaël Touze, Samuel Nikiema, Mathilde Aimard-Fontene
 Le site part de la situation actuelle (décembre 2026), puis remonte l'histoire (1948, 2023) pour
 l'expliquer. Chaque fait renvoie à une source numérotée.
 
-- **Accueil** : la situation aujourd'hui, « Avoir 18 ans en Israël », la controverse, la frise
+- **Accueil** : un prologue où « chaque point est une personne » (400 étudiants en 1948,
+  63 000 en 2024, 24 000 convocations), la situation aujourd'hui, « Avoir 18 ans en Israël », la controverse, la frise
   1948-2026, les trois cartes d'acteurs, les chiffres, les positions, les questions ouvertes,
   le dossier et le lexique.
 - **Dossier** (`/dossier/:slug`) : chapitres longs, avec sommaire et sources du chapitre.
@@ -46,7 +47,7 @@ content/                  ← TOUT le texte du site (aucun texte dans le code)
   donnees/
     sources.yaml          bibliographie : l'ordre du fichier donne les numéros [1], [2]…
     lexique.yaml          termes (avec hébreu) liés depuis le texte
-    maintenant.yaml       ouverture : situation actuelle, compteur, faits récents, questions
+    maintenant.yaml       prologue (scènes du champ de points), situation actuelle, faits récents, questions
     controverse.yaml      problématique et lignes de tension
     profils.yaml          « Avoir 18 ans en Israël »
     frise.yaml            actes et événements de la frise
@@ -57,10 +58,13 @@ assets/styles/            ← CHARTE GRAPHIQUE (Tailwind v4)
   theme.css               couleurs, polices, tailles : le seul fichier à toucher pour changer de charte
   base.css                styles des éléments HTML
   composants.css          composants du site (classes sémantiques)
+  mouvement.css           états initiaux des animations (et leurs garde-fous)
   main.css                point d'entrée (+ chargement des polices Google)
 views/                    gabarits Nunjucks (layouts, pages, partials, macros)
 public/                   fichiers servis tels quels (JS, images, favicon, CSS compilée)
   js/main.js              démarre les modules de public/js/modules/
+  js/modules/mouvement.js animations (GSAP, Lenis), chargées à part
+  js/modules/champ-points.js  le champ de points WebGL du prologue
 src/                      serveur NestJS
   content/                lecture, validation (zod) et rendu Markdown du contenu
   site/                   routes, et « presenter » qui prépare les données des pages
@@ -131,23 +135,86 @@ La situation politique de 2026 évolue vite. Avant chaque présentation, mettre 
 `content/donnees/maintenant.yaml` (faits récents, « Situation au … ») et `miseAJour` dans
 `content/site.yaml`.
 
+### Modifier le prologue (le champ de points)
+
+Les scènes du prologue sont dans `maintenant.yaml`, sous `prologue.scenes` (1 à 8 scènes).
+Chacune affiche un chiffre et dessine une foule :
+
+```yaml
+- id: exemptes-2024
+  annee: 2024
+  chiffre: 63000
+  libelle: étudiants de yeshiva exemptés
+  texte: "… [@jpost-2024-ben-gourion; @loc-2024-cour-supreme]."
+  unite: "Un point = un étudiant. En jaune, l'effectif de 1948, pour comparer"
+  points:
+    total: 63000        # nombre de points dessinés (100 000 au plus)
+    allumes: 400        # combien sont en couleur
+    disposition: bloc   # bloc : les points allumés forment un carré au centre ; disperse : au hasard
+```
+
+Un point représente toujours une personne : si un chiffre change, changer aussi `total`.
+
+## Direction artistique : « Deux écritures »
+
+Le site alterne entre deux mondes, et la controverse naît de leur frottement :
+
+- **le monde de l'État** (par défaut) : nuit kaki, quadrillage de carte d'état-major, titres et
+  chiffres au pochoir (comme sur les caisses et les registres militaires), lumière sodium ;
+- **le monde de l'étude** (classe `.monde-etude`) : la page imprimée, encre sur papier, rubriques
+  en rouge. La section « Deux principes face à face » reprend la mise en page d'une page de
+  Talmud : le texte au centre, les commentaires dans les marges.
+
+Pas de photo ni d'illustration : les données sont l'image (le champ de points, les unités, les
+cartes d'acteurs). Toutes les figures sont dessinées à partir du contenu et renvoient à leurs sources.
+
 ## Changer la charte graphique
 
 Tout est dans **`assets/styles/theme.css`** :
 
 - **Couleurs** : `--color-fond`, `--color-encre`, `--color-accent`… ; les couleurs des camps
   (`--color-torah`, `--color-etat`, `--color-droit`, `--color-societe`) colorent cartes, frise et
-  positions. Le bloc `[data-theme='papier']` définit le « mode lecture » clair.
-- **Polices** : `--font-titre` (Barlow Condensed) et `--font-texte` (Frank Ruhl Libre, qui
-  contient l'hébreu). Pour en changer, modifier aussi la ligne `@import url(…)` en tête de
+  positions. Le bloc `[data-theme='papier'], .monde-etude` redéfinit les mêmes jetons pour le
+  papier : il sert au « mode lecture » et aux sections du monde de l'étude.
+- **Polices** : `--font-pochoir` (Big Shoulders Stencil, grands titres et chiffres),
+  `--font-titre` (Big Shoulders, petits titres et interface) et `--font-texte` (Frank Ruhl Libre,
+  qui contient l'hébreu). Pour en changer, modifier aussi la ligne `@import url(…)` en tête de
   `assets/styles/main.css`.
 - **Tailles et formes** : échelle typographique (`--text-*`), largeurs (`--container-*`), coin
-  coupé des cartes (`--coin`), biais des bandeaux rouges (`--biais`).
+  coupé des cartes (`--coin`), courbes d'animation (`--ease-*`).
+- **Champ de points** : ses couleurs sont lues dans `--color-encre-douce` (points éteints) et
+  `--color-accent` (points allumés), et suivent le mode lecture.
 
 Les noms Tailwind suivent ces jetons (`bg-fond`, `text-encre`, `font-titre`…). Les couleurs par
 défaut de Tailwind sont désactivées : une couleur hors charte ne compile pas. Si vous changez les
 couleurs des camps, vérifiez qu'elles restent distinguables par les personnes daltoniennes et
 lisibles sur les deux fonds (sombre et papier).
+
+## Animations
+
+| Outil | Rôle |
+|---|---|
+| [GSAP](https://gsap.com) 3 (ScrollTrigger, SplitText) | apparitions, titres mot à mot, frise épinglée, compteurs |
+| [Lenis](https://lenis.dev) | défilement doux (seul moteur de défilement, synchronisé avec ScrollTrigger) |
+| WebGL2 (sans bibliothèque) | le champ de points du prologue : un seul shader, jusqu'à 100 000 points |
+
+Pas de bundler : GSAP et Lenis sont servis depuis `node_modules` sous `/vendor/…`
+(`src/configure-app.ts`) et importés grâce à l'*import map* de `views/layouts/base.njk`.
+
+Les gabarits déclarent les animations par attributs, sans JavaScript dans le HTML :
+`data-titre-anime` (titre mot à mot), `data-revele` (apparition ; `="groupe"` : enfants l'un après
+l'autre), `data-texte-eclaire` (texte qui s'éclaire à la lecture), `data-compteur` (nombre qui
+défile), `data-barre` et `data-unites` (graphiques). La liste complète est en tête de
+`public/js/modules/mouvement.js`.
+
+Garde-fous :
+
+- **Animations réduites** (réglage du système) : ni défilement doux, ni frise épinglée, ni champ de
+  points ; tout s'affiche directement dans son état final.
+- **Sans WebGL2**, ou si le contexte graphique est perdu : le prologue reste une suite de textes.
+- **Si le module d'animation ne charge pas** : une animation CSS de secours révèle le premier
+  écran au bout de 2,5 s (`assets/styles/mouvement.css`).
+- Le champ de points ne calcule rien quand il est hors de l'écran ou que l'onglet est caché.
 
 ## Déboguer
 
@@ -161,7 +228,11 @@ lisibles sur les deux fonds (sombre et papier).
 - **JavaScript** : aucun build, le navigateur exécute les fichiers de `public/js/` tels quels.
   Ajouter `?debug` à l'URL (ou `localStorage.debug = '1'`) pour voir dans la console ce que fait
   chaque module. Une erreur dans un module n'empêche pas les autres de démarrer.
+- **Animations** : pour voir le site sans elles, activer « réduire les animations » dans le
+  système, ou dans Chrome : DevTools › Rendering › *Emulate CSS prefers-reduced-motion*. Le
+  champ de points journalise sa mise en pause et sa reprise avec `?debug`.
 - **Requêtes** : chaque requête est journalisée dans le terminal avec son statut et sa durée.
 
-Sans JavaScript, le site reste entièrement lisible : onglets dépliés, relations des cartes en
-liste, appels de note qui mènent à la page des sources.
+Sans JavaScript, le site reste entièrement lisible : menu en ligne de liens, prologue en texte,
+frise verticale, onglets dépliés, relations des cartes en liste, appels de note qui mènent à la
+page des sources.

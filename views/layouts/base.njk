@@ -4,7 +4,7 @@
   (voir src/site/site.presenter.ts).
 #}
 <!doctype html>
-<html lang="fr" data-theme="sombre">
+<html lang="fr" data-theme="sombre" class="sans-js">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,16 +13,32 @@
   <meta property="og:title" content="{{ page.titre }}">
   <meta property="og:description" content="{{ page.description }}">
   <meta property="og:type" content="article">
-  <meta name="theme-color" content="#0f0f12">
+  <meta name="theme-color" content="#12130e">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="/css/site.css">
-  {# Applique le thème mémorisé avant le premier affichage (évite un flash). #}
-  <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+  {#
+    Avant le premier affichage : thème mémorisé, et classes qui décrivent ce que le navigateur
+    permet (html.js, html.mouvement-reduit). Les états initiaux des animations n'existent que
+    sous html.js : sans JavaScript, tout est visible (voir assets/styles/mouvement.css).
+  #}
+  <script>
+    (function (d) {
+      var h = d.documentElement;
+      h.classList.remove('sans-js');
+      h.classList.add('js');
+      try { var t = localStorage.getItem('theme'); if (t) h.dataset.theme = t; } catch (e) {}
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) h.classList.add('mouvement-reduit');
+    })(document);
+  </script>
+  {# Bibliothèques servies depuis node_modules (src/configure-app.ts). #}
+  <script type="importmap">
+    { "imports": { "gsap": "/vendor/gsap/index.js", "gsap/": "/vendor/gsap/", "lenis": "/vendor/lenis/lenis.mjs" } }
+  </script>
   <script type="module" src="/js/main.js"></script>
 </head>
-<body class="trame bg-fond font-texte text-corps text-encre antialiased{% if flags.editorial %} mode-editorial{% endif %}">
+<body class="bg-fond font-texte text-corps text-encre antialiased{% if flags.editorial %} mode-editorial{% endif %}">
   <a class="lien-evitement" href="#contenu">Aller au contenu</a>
   {% include "partials/entete.njk" %}
 

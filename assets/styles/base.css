@@ -2,7 +2,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 6rem;
+    scroll-padding-top: 5rem;
     -webkit-text-size-adjust: 100%;
   }
 
@@ -12,10 +12,19 @@
     text-rendering: optimizeLegibility;
   }
 
-  /* Trame diagonale discrète, reprise du fond des cartes d'acteurs */
-  .trame {
-    background-image: repeating-linear-gradient(135deg, transparent 0 22px, var(--trame) 22px 23px);
-    background-attachment: fixed;
+  /* Quadrillage des cartes d'état-major : fond du monde de l'État */
+  .quadrillage {
+    background-image:
+      linear-gradient(var(--quadrillage) 1px, transparent 1px),
+      linear-gradient(90deg, var(--quadrillage) 1px, transparent 1px);
+    background-size: 96px 96px;
+    background-position: -1px -1px;
+  }
+
+  /* Monde de l'étude : la section passe sur papier (les jetons sont redéfinis dans theme.css) */
+  .monde-etude {
+    background-color: var(--color-fond);
+    color: var(--color-encre);
   }
 
   h1,
@@ -39,7 +48,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-encre);
+    outline: 2px solid var(--color-accent);
     outline-offset: 3px;
   }
 
@@ -55,6 +64,29 @@
     display: none !important;
   }
 
+  /* Transition entre pages (navigateurs compatibles ; ignorée ailleurs) */
+  @view-transition {
+    navigation: auto;
+  }
+
+  /* Lenis (défilement doux) : règles de lenis/dist/lenis.css */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis:not(.lenis-autoToggle).lenis-stopped {
+    overflow: clip;
+  }
+  .lenis [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+  .lenis.lenis-smooth iframe {
+    pointer-events: none;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;
@@ -65,6 +97,9 @@
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
+    }
+    @view-transition {
+      navigation: none;
     }
   }
 }

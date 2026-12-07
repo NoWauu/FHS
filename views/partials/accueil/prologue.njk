@@ -1,0 +1,51 @@
+{#
+  Prologue : « chaque point est une personne ».
+  Un champ de points WebGL (public/js/modules/champ-points.js) reste fixe pendant que les
+  étapes défilent ; chaque étape décrit sa formation dans ses attributs data-* :
+  le HTML est la seule source des chiffres, lus par le JavaScript.
+  Sans WebGL, sans JavaScript ou avec les animations réduites, les étapes s'affichent
+  comme de simples blocs de texte, avec leurs chiffres.
+#}
+{% set p = maintenant.prologue %}
+{% set s0 = p.scenes[0] %}
+<section class="prologue" id="ouverture" aria-labelledby="titre-principal" data-prologue>
+  <div class="prologue__decor" aria-hidden="true">
+    <canvas class="prologue__toile" data-prologue-toile></canvas>
+    <div class="prologue__compteur">
+      <p class="prologue__compte"><span data-prologue-compte>{{ s0.points.total | nombre }}</span> points</p>
+    </div>
+  </div>
+
+  <div class="prologue__etapes">
+    <header class="prologue__etape prologue__etape--titre"
+            data-etape-prologue data-scene="0">
+      <div class="prologue__ouverture">
+        <p class="surtitre intro">{{ maintenant.situation }}</p>
+        <h1 class="prologue__titre" id="titre-principal" data-titre-intro>{{ site.titre | typo }}</h1>
+        <p class="prologue__sous-titre intro">{{ site.sousTitre | typo }}</p>
+        <p class="prologue__actions intro">
+          <a class="bouton bouton--plein" href="#etape-{{ s0.id }}">Commencer</a>
+          <a class="bouton" href="#dossier">Aller au dossier</a>
+        </p>
+      </div>
+      <p class="prologue__invite intro"><span class="prologue__invite-trait" aria-hidden="true"></span>{{ p.invite }}</p>
+    </header>
+
+    {% for s in p.scenes %}
+    <section class="prologue__etape" id="etape-{{ s.id }}" aria-labelledby="scene-{{ s.id }}"
+             data-etape-prologue data-scene="{{ loop.index0 }}"
+             data-total="{{ s.points.total }}" data-allumes="{{ s.points.allumes }}"
+             data-disposition="{{ s.points.disposition }}" data-unite="{{ s.unite }}">
+      <div class="scene">
+        <p class="scene__annee">{{ s.annee }}</p>
+        <h2 class="scene__chiffre" id="scene-{{ s.id }}">
+          <span class="scene__nombre" data-compteur>{{ s.chiffre | nombre }}</span>
+          <span class="scene__libelle">{{ s.libelle | typo }}</span>
+        </h2>
+        <p class="scene__texte">{{ s.texte | safe }}</p>
+        <p class="scene__unite"><span class="scene__point" aria-hidden="true"></span>{{ s.unite }}</p>
+      </div>
+    </section>
+    {% endfor %}
+  </div>
+</section>

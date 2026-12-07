@@ -1,41 +1,121 @@
 /**
- * Frise : l'étape au centre de l'écran devient active, et le bandeau rouge
- * affiche son année et son acte.
+ * Frise 1948-2026.
+ * Grand écran (et animations permises) : la section est épinglée et la piste défile à
+ * l'horizontale ; l'étape qui passe au centre devient active, le compteur d'années
+ * tourne jusqu'à son année. Ailleurs : la liste verticale du HTML, sans rien changer.
  */
 import { journal } from './journal.js';
 
-export function initFrise() {
-  const frise = document.querySelector('.frise');
-  const annee = document.querySelector('[data-frise-annee]');
-  const acte = document.querySelector('[data-frise-acte]');
-  const etapes = [...document.querySelectorAll('[data-etape]')];
-  if (!frise || !annee || etapes.length === 0) return;
+export function initFrise({ gsap, ScrollTrigger }) {
+  const frise = document.querySelector('[data-frise]');
+  const fenetre = frise?.querySelector('[data-frise-fenetre]');
+  const piste = frise?.querySelector('[data-frise-piste]');
+  if (!frise || !fenetre || !piste) return;
 
-  frise.dataset.js = '';
-  let courante = null;
+  const anneeEl = frise.querySelector('[data-frise-annee]');
+  const acteEl = frise.querySelector('[data-frise-acte]');
+  const barre = frise.querySelector('[data-frise-progression]');
+  const etapes = [...frise.querySelectorAll('[data-etape]')];
+  const odometre = creerOdometre(anneeEl, gsap);
 
-  const activer = (etape) => {
-    if (etape === courante) return;
-    courante?.classList.remove('est-active');
-    etape.classList.add('est-active');
-    courante = etape;
+  const mm = gsap.matchMedia();
+  mm.add('(min-width: 64rem) and (prefers-reduced-motion: no-preference)', () => {
+    frise.classList.add('frise--horizontale');
+    const distance = () => Math.max(0, piste.scrollWidth - fenetre.clientWidth);
 
-    if (annee.textContent !== etape.dataset.annee) {
-      annee.textContent = etape.dataset.annee;
-      annee.classList.remove('est-change');
-      void annee.offsetWidth; // relance l'animation
-      annee.classList.add('est-change');
+    let courante = null;
+    const activer = (etape) => {
+      if (etape === courante) return;
+      courante?.classList.remove('est-active');
+      etape.classList.add('est-active');
+      courante = etape;
+      odometre.afficher(etape.dataset.annee);
+      if (acteEl) acteEl.textContent = etape.dataset.acte;
+      journal('frise', 'étape :', etape.id);
+    };
+
+    const defilement = gsap.to(piste, {
+      x: () => -distance(),
+      ease: 'none',
+      scrollTrigger: {
+        trigger: fenetre,
+        pin: true,
+        start: 'top top',
+        end: () => `+=${distance()}`,
+        scrub: 0.7,
+        invalidateOnRefresh: true,
+        onUpdate: (self) => barre?.style.setProperty('--progression', self.progress.toFixed(4)),
+      },
+    });
+
+    for (const etape of etapes) {
+      ScrollTrigger.create({
+        trigger: etape,
+        containerAnimation: defilement,
+        start: 'left 62%',
+        end: 'right 38%',
+        onToggle: (self) => self.isActive && activer(etape),
+      });
     }
-    if (acte) acte.textContent = etape.dataset.acte;
-    journal('frise', 'étape :', etape.id);
+    activer(etapes[0]);
+
+    return () => {
+      frise.classList.remove('frise--horizontale');
+      for (const etape of etapes) etape.classList.remove('est-active');
+      gsap.set(piste, { clearProps: 'transform' });
+    };
+  });
+}
+
+/**
+ * Compteur mécanique : chaque chiffre est une roue 0-9 qui tourne jusqu'à sa valeur.
+ * Le texte d'origine reste la valeur affichée sans JavaScript.
+ */
+function creerOdometre(element, gsap) {
+  if (!element) return { afficher() {} };
+  let roues = [];
+  let valeurCourante = '';
+
+  const construire = (valeur) => {
+    element.replaceChildren();
+    roues = [...valeur].map((caractere) => {
+      const roue = document.createElement('span');
+      roue.className = 'odometre__roue';
+      if (!/\d/.test(caractere)) {
+        roue.textContent = caractere;
+        element.append(roue);
+        return null;
+      }
+      const bande = document.createElement('span');
+      bande.className = 'odometre__bande';
+      for (let chiffre = 0; chiffre <= 9; chiffre++) {
+        const s = document.createElement('span');
+        s.textContent = String(chiffre);
+        bande.append(s);
+      }
+      roue.append(bande);
+      element.append(roue);
+      return bande;
+    });
+    element.classList.add('odometre');
   };
 
-  const observateur = new IntersectionObserver(
-    (entrees) => {
-      for (const entree of entrees) if (entree.isIntersecting) activer(entree.target);
+  return {
+    afficher(valeur) {
+      if (valeur === valeurCourante) return;
+      if (valeur.length !== valeurCourante.length) construire(valeur);
+      [...valeur].forEach((caractere, i) => {
+        const bande = roues[i];
+        if (!bande) return;
+        gsap.to(bande, {
+          yPercent: -10 * Number(caractere),
+          duration: 0.9,
+          ease: 'power3.inOut',
+          delay: i * 0.05,
+          overwrite: true,
+        });
+      });
+      valeurCourante = valeur;
     },
-    { rootMargin: '-45% 0px -50% 0px' },
-  );
-  for (const etape of etapes) observateur.observe(etape);
-  activer(etapes[0]);
+  };
 }

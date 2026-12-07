@@ -1,16 +1,17 @@
 {% from "macros/ui.njk" import pastille %}
-<section class="section" id="controverse" aria-labelledby="titre-controverse">
-  <div class="conteneur">
+{# Pourquoi c'est une controverse : la problématique s'éclaire mot à mot au défilement. #}
+<section class="section controverse monde-etude" id="controverse" aria-labelledby="titre-controverse">
+  <div class="conteneur conteneur--large">
     <header class="entete-section">
-      <h2 class="titre-section" id="titre-controverse">{{ controverse.titre | typo }}</h2>
+      <h2 class="titre-section" id="titre-controverse" data-titre-anime>{{ controverse.titre | typo }}</h2>
     </header>
-    <div class="prose-dossier">{{ controverse.introduction | safe }}</div>
+    <div class="prose-dossier controverse__intro" data-revele>{{ controverse.introduction | safe }}</div>
 
     <blockquote class="problematique">
-      <p>{{ controverse.problematique | typo }}</p>
+      <p data-texte-eclaire>{{ controverse.problematique | typo }}</p>
     </blockquote>
 
-    <ul class="tensions">
+    <ul class="tensions" data-revele="groupe">
       {% for t in controverse.tensions %}
       <li class="tension tension--{{ t.famille }}">
         <h3 class="tension__titre">{{ pastille(t.famille) }}{{ t.titre | typo }}</h3>

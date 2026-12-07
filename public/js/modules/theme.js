@@ -1,6 +1,7 @@
 /**
  * Bouton « Mode lecture » : bascule entre le thème sombre et le thème « papier »
  * (couleurs définies dans assets/styles/theme.css). Le choix est mémorisé.
+ * Émet « theme:change » (detail.theme) sur document : le champ de points s'y abonne.
  */
 import { journal } from './journal.js';
 
@@ -13,6 +14,7 @@ export function initTheme() {
   const appliquer = (theme) => {
     document.documentElement.dataset.theme = theme;
     for (const bouton of boutons) bouton.setAttribute('aria-pressed', String(theme === 'papier'));
+    document.dispatchEvent(new CustomEvent('theme:change', { detail: { theme } }));
     journal('theme', theme);
   };
 

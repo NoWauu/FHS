@@ -22,9 +22,12 @@
     animation: intro-secours 600ms var(--ease-sortie) 2.5s forwards;
   }
 
-  /* Mots découpés par SplitText : chaque mot monte depuis un masque */
-  .mot-masque {
-    @apply overflow-hidden pb-[0.06em] align-top;
+  /* Mots découpés par SplitText (classe « mot-mask », posée par mouvement.js) : chaque mot
+     monte depuis un masque. Le masque déborde au-dessus et au-dessous du mot, sans changer la
+     mise en page, pour ne pas couper les accents des capitales (À, Ê) ni les jambages. */
+  .mot-mask {
+    padding-block: 0.18em 0.08em;
+    margin-block: -0.18em -0.08em;
   }
 
   /* Texte éclairé mot à mot au défilement : avant d'être lus, les mots sont éteints */
@@ -65,7 +68,7 @@
   }
   100% {
     opacity: 1;
-    transform: rotate(-2.5deg) scale(1);
+    transform: rotate(var(--rotation, -2.5deg)) scale(1);
   }
 }
 

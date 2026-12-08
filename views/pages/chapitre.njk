@@ -7,7 +7,7 @@
 {% block contenu %}
 <article class="chapitre">
   <header class="chapitre__entete quadrillage">
-    <p class="chapitre__annee" aria-hidden="true">{{ chapitre.annee }}</p>
+    <p class="chapitre__annee" aria-hidden="true" data-parallaxe="-18">{{ chapitre.annee }}</p>
     <div class="conteneur conteneur--large chapitre__titres">
       <p class="surtitre intro">Dossier, chapitre {{ chapitre.ordre }} sur {{ chapitres | length }}</p>
       <h1 class="chapitre__titre" data-titre-intro>{{ chapitre.titre | typo }}</h1>

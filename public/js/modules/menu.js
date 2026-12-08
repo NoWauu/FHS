@@ -11,7 +11,9 @@ export function initMenu() {
   const bouton = document.querySelector('[data-menu-bouton]');
   const menu = document.querySelector('[data-menu]');
   if (!bouton || !menu) return;
-  const arrierePlan = [document.querySelector('main'), document.querySelector('footer')].filter(Boolean);
+  const arrierePlan = [document.querySelector('main'), document.querySelector('footer')].filter(
+    Boolean,
+  );
   menu.setAttribute('data-lenis-prevent', '');
 
   const basculer = (ouvert, { rendreFocus = true } = {}) => {

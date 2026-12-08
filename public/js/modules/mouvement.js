@@ -14,6 +14,11 @@
  *   data-texte-eclaire    texte qui s'éclaire mot à mot au défilement ; ="bloc" : paragraphe par paragraphe
  *   data-compteur         nombres qui défilent jusqu'à leur valeur
  *   data-barre, data-unites  graphiques qui se construisent
+ *   data-ecriture         texte hébreu qui s'écrit de droite à gauche
+ *   data-parallaxe="-20"  élément décoratif qui glisse plus lentement que la page (en % de sa hauteur)
+ *
+ * Scènes (un module chacune) : prologue.js (champ de points), hemicycle.js (Knesset),
+ * tissu.js (drapeau WebGL), frise.js (frise horizontale).
  */
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger.js';
@@ -21,8 +26,10 @@ import { SplitText } from 'gsap/SplitText.js';
 import Lenis from 'lenis';
 import { definirMoteur } from './defilement.js';
 import { initFrise } from './frise.js';
+import { initHemicycle } from './hemicycle.js';
 import { journal } from './journal.js';
 import { initPrologue } from './prologue.js';
+import { initTissu } from './tissu.js';
 
 const reduit = matchMedia('(prefers-reduced-motion: reduce)');
 const DEPART = 'top 86%';
@@ -44,12 +51,16 @@ export async function initMouvement() {
   // Ordre de création = ordre dans la page : la frise épinglée avant ce qui la suit
   lancer('prologue', () => initPrologue({ gsap, ScrollTrigger }));
   lancer('intro', intro);
+  lancer('hémicycle', () => initHemicycle({ gsap, ScrollTrigger }));
+  lancer('tissu', () => initTissu({ gsap, ScrollTrigger }));
   lancer('frise', () => initFrise({ gsap, ScrollTrigger }));
   lancer('titres', titres);
   lancer('apparitions', apparitions);
   lancer('textes éclairés', textesEclaires);
   lancer('compteurs', compteurs);
   lancer('graphiques', graphiques);
+  lancer('écriture', ecriture);
+  lancer('parallaxe', parallaxe);
 
   ScrollTrigger.sort();
   ScrollTrigger.refresh();
@@ -94,7 +105,12 @@ function initLenis() {
 
 /** Mots qui montent depuis un masque. Le titre garde son texte complet pour les lecteurs d'écran. */
 function decouperMots(element) {
-  return SplitText.create(element, { type: 'words', mask: 'words', aria: 'auto', wordsClass: 'mot' });
+  return SplitText.create(element, {
+    type: 'words',
+    mask: 'words',
+    aria: 'auto',
+    wordsClass: 'mot',
+  });
 }
 
 function intro() {
@@ -150,7 +166,9 @@ function apparitions() {
 function textesEclaires() {
   for (const element of gsap.utils.toArray('[data-texte-eclaire]')) {
     const parBloc = element.dataset.texteEclaire === 'bloc' || element.querySelector('a');
-    const cibles = parBloc ? element.children : SplitText.create(element, { type: 'words', aria: 'auto' }).words;
+    const cibles = parBloc
+      ? element.children
+      : SplitText.create(element, { type: 'words', aria: 'auto' }).words;
     gsap.fromTo(
       cibles,
       { opacity: 0.14 },
@@ -168,7 +186,10 @@ function textesEclaires() {
 const MOTIF_NOMBRE = /\d+(?:[\s  ]\d{3})*(?:,\d+)?/g;
 function compteurs() {
   const format = (valeur, decimales) =>
-    valeur.toLocaleString('fr-FR', { minimumFractionDigits: decimales, maximumFractionDigits: decimales });
+    valeur.toLocaleString('fr-FR', {
+      minimumFractionDigits: decimales,
+      maximumFractionDigits: decimales,
+    });
 
   for (const element of gsap.utils.toArray('[data-compteur]')) {
     const modele = element.textContent;
@@ -218,5 +239,41 @@ function graphiques() {
       stagger: { amount: 1.6, from: 'start' },
       scrollTrigger: { trigger: grille, start: 'top 85%', once: true },
     });
+  }
+}
+
+/** L'hébreu s'écrit de droite à gauche : le mot se dévoile dans ce sens. */
+function ecriture() {
+  for (const element of gsap.utils.toArray('[data-ecriture]')) {
+    gsap.fromTo(
+      element,
+      { clipPath: 'inset(0% 0% 0% 100%)' },
+      {
+        clipPath: 'inset(0% 0% 0% 0%)',
+        duration: 1.6,
+        ease: 'power2.inOut',
+        scrollTrigger: { trigger: element, start: 'top 85%', once: true },
+      },
+    );
+  }
+}
+
+function parallaxe() {
+  for (const element of gsap.utils.toArray('[data-parallaxe]')) {
+    const amplitude = Number(element.dataset.parallaxe) || -20;
+    gsap.fromTo(
+      element,
+      { yPercent: -amplitude / 2 },
+      {
+        yPercent: amplitude / 2,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: element.parentElement,
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: true,
+        },
+      },
+    );
   }
 }

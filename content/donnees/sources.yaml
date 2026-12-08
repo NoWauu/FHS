@@ -394,3 +394,18 @@ sources:
     langue: fr
     type: groupe
     note: synthèse du groupe à partir de Times of Israel, Jerusalem Post, Ynet, JNS, IDI, Al Jazeera, i24NEWS, Israel Hayom
+
+  # --- Le drapeau (scène « Le même tissu ») ----------------------------------------
+  - id: britannica-drapeau-israel
+    titre: Flag of Israel
+    media: Encyclopaedia Britannica
+    url: https://www.britannica.com/topic/flag-of-Israel
+    type: encyclopedie
+
+  - id: jns-drapeau-1948
+    titre: "Before we had a country, we had a flag"
+    media: Jewish News Syndicate
+    url: https://www.jns.org/feature/before-we-had-a-country-we-had-a-flag
+    type: analyse
+    aVerifier: true
+    note: date de publication à relever ; source de l'adoption du drapeau le 28 octobre 1948

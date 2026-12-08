@@ -1,6 +1,30 @@
 # Pourquoi le sujet est une controverse : introduction, problématique, lignes de fracture.
 titre: Pourquoi c'est une controverse
 
+# Scène « Le même tissu », juste avant cette section : le drapeau d'Israël ondule, son étoile
+# s'efface, il reste le tallit ; puis la caméra plonge dans le blanc du tissu, qui devient la
+# page du « monde de l'étude ». Une étape = un écran de défilement.
+# vue : drapeau (drapeau complet) | tallit (l'étoile s'efface) | lectures (le tissu seul)
+tissu:
+  titre: Le même tissu
+  etapes:
+    - id: drapeau
+      vue: drapeau
+      texte: >-
+        Le 28 octobre 1948, quelques mois après la création de l'État, le Conseil provisoire
+        adopte le drapeau bleu et blanc d'Israël [@jns-drapeau-1948].
+    - id: tallit
+      vue: tallit
+      texte: >-
+        Ses deux bandes bleues reprennent celles du [[tallit]], le châle de prière juif
+        [@britannica-drapeau-israel]. Retirez l'étoile de David : il reste le vêtement de la prière.
+    - id: lectures
+      vue: lectures
+      texte: >-
+        Le même tissu se lit de deux façons. Pour l'État, l'armée est celle du peuple : chacun
+        doit servir [@idi-armee-du-peuple]. Pour les [[haredim]], l'étude de la Torah protège le
+        peuple juif autant que l'armée [@wikipedia-torato-umanuto].
+
 introduction: |
   Israël repose sur une armée de conscription, souvent appelée « armée du peuple »
   [@idi-armee-du-peuple]. Plus de 80 % des jeunes Juifs israéliens font leur service ; les Druzes y

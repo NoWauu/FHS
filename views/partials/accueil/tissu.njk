@@ -1,0 +1,39 @@
+{#
+  Le même tissu (controverse.yaml › tissu) : passage du monde de l'État à celui de l'étude.
+  Le drapeau est dessiné en WebGL (public/js/modules/drapeau.js) : il ondule, son étoile
+  s'efface fil à fil, puis la caméra plonge dans le blanc du tissu, qui devient la page
+  (papier) de la section suivante.
+  Sans WebGL, sans JavaScript ou avec les animations réduites : une affiche fixe du drapeau
+  et les textes, l'un sous l'autre.
+#}
+{% set t = controverse.tissu %}
+<section class="tissu" id="tissu" aria-labelledby="titre-tissu" data-tissu>
+  <div class="tissu__decor" aria-hidden="true">
+    <canvas class="tissu__toile" data-tissu-toile></canvas>
+  </div>
+
+  <div class="tissu__affiche" aria-hidden="true">
+    {# Proportions de la loi sur le drapeau (220 × 160) : bandes de 25, à 15 des bords #}
+    <svg viewBox="0 0 220 160" class="tissu__drapeau-fixe">
+      <rect width="220" height="160" fill="#fff"/>
+      <rect y="15" width="220" height="25" fill="#0038b8"/>
+      <rect y="120" width="220" height="25" fill="#0038b8"/>
+      <g fill="none" stroke="#0038b8" stroke-width="5.5">
+        <polygon points="110,47 138.6,96.5 81.4,96.5"/>
+        <polygon points="110,113 81.4,63.5 138.6,63.5"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="tissu__etapes">
+    {% for e in t.etapes %}
+    <div class="tissu__etape" data-etape-tissu data-vue="{{ e.vue }}">
+      <div class="tissu__carte">
+        {% if loop.first %}<h2 class="tissu__titre" id="titre-tissu" data-titre-anime>{{ t.titre | typo }}</h2>{% endif %}
+        <p class="tissu__texte">{{ e.texte | safe }}</p>
+      </div>
+    </div>
+    {% endfor %}
+    <div class="tissu__fin" data-tissu-fin></div>
+  </div>
+</section>

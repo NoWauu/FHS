@@ -1,0 +1,56 @@
+{#
+  Personne à 61 : l'hémicycle de la Knesset (maintenant.yaml › knesset).
+  Les sièges sont placés par src/site/hemicycle.ts : sans JavaScript, le SVG est complet
+  (blocs colorés, légende chiffrée). public/js/modules/hemicycle.js le garde à l'écran
+  pendant que les étapes défilent et colore les blocs étape par étape ; chaque étape
+  décrit son état dans ses attributs data-*.
+#}
+{% set k = knesset %}
+<section class="hemicycle" id="knesset" aria-labelledby="titre-knesset" data-hemicycle>
+  <div class="hemicycle__decor">
+    <figure class="hemicycle__figure">
+      <svg class="hemicycle__plan" viewBox="{{ k.plan.viewBox }}" aria-hidden="true" focusable="false">
+        {%- for s in k.plan.sieges %}
+        <circle class="siege siege--{{ s.couleur }}" data-bloc="{{ s.bloc }}" cx="{{ s.x }}" cy="{{ s.y }}" r="{{ k.plan.rayon }}" style="--rang: {{ s.rang }}"/>
+        {%- endfor %}
+      </svg>
+      <figcaption class="hemicycle__legende">
+        <p class="sr-only">Répartition des {{ k.sieges }} sièges de la Knesset après les législatives du 27 octobre 2026 :</p>
+        <ul class="hemicycle__blocs">
+          {% for b in k.blocs %}
+          <li class="hemicycle__bloc hemicycle__bloc--{{ b.couleur }}" data-bloc="{{ b.id }}">
+            <span class="hemicycle__pastille" aria-hidden="true"></span>{{ b.nom }}<span class="hemicycle__sieges">{{ b.sieges }}</span>
+          </li>
+          {% endfor %}
+        </ul>
+      </figcaption>
+    </figure>
+    <div class="hemicycle__compteur" aria-hidden="true">
+      <p class="hemicycle__nombre" data-hemicycle-nombre>{{ k.majorite }}</p>
+      <p class="hemicycle__libelle" data-hemicycle-libelle>sièges pour gouverner, sur {{ k.sieges }}</p>
+      <div class="hemicycle__jauge" style="--seuil: {{ k.majorite / k.sieges }}">
+        <span class="hemicycle__remplissage" data-hemicycle-jauge></span>
+        <span class="hemicycle__seuil">{{ k.majorite }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hemicycle__etapes">
+    {% for e in k.etapes %}
+    {% if e.bloc %}
+      {% set libelle = e.bloc.nom + (" : il manque " + e.bloc.manque + (" sièges" if e.bloc.manque > 1 else " siège") if e.bloc.manque > 0 else " : majorité atteinte") %}
+      {% set nombre = e.bloc.sieges %}
+    {% else %}
+      {% set libelle = "sièges pour gouverner, sur " + k.sieges %}
+      {% set nombre = k.majorite %}
+    {% endif %}
+    <div class="hemicycle__etape" data-etape-knesset data-montre="{{ e.montre | join(' ') }}"
+         data-souligne="{{ e.souligne or '' }}" data-nombre="{{ nombre }}" data-libelle="{{ libelle }}">
+      <div class="hemicycle__carte">
+        {% if loop.first %}<h2 class="titre-section" id="titre-knesset" data-titre-anime>{{ k.titre | typo }}</h2>{% endif %}
+        <p class="hemicycle__texte">{{ e.texte | safe }}</p>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>

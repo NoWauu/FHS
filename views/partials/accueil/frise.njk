@@ -36,6 +36,7 @@
               <time datetime="{{ e.date if e.date else e.annee }}">{{ (e.date | dateFr) if e.date else e.annee }}</time>
             </p>
             <h4 class="etape__titre">{{ e.titre | typo }}</h4>
+            {% if e.tampon %}<p class="etape__tampon"><span>{{ e.tampon }}</span></p>{% endif %}
             <div class="etape__texte">{{ e.texte | safe }}</div>
             {% if e.chapitre %}
             <p class="etape__suite"><a href="/dossier/{{ e.chapitre }}">Approfondir dans le dossier</a></p>

@@ -88,6 +88,44 @@ faits:
       avec UTJ, sans feu vert final du parti haredi
       [@jns-2026-eisenkot-accords; @jpost-2026-accord-bennett; @toi-2026-yashar-utj].
 
+# Scène « Personne à 61 » : l'hémicycle de la Knesset, siège par siège.
+# Les blocs sont rangés de gauche à droite dans l'hémicycle ; la somme doit faire `sieges`.
+# couleur : une famille de theme.css (etat, societe, torah, droit) ou neutre.
+# Chaque étape : `montre` = blocs colorés, `compte` = bloc dont le nombre de sièges s'affiche,
+# `souligne` = bloc mis en évidence.
+knesset:
+  titre: Personne à 61
+  sieges: 120
+  majorite: 61
+  blocs:
+    - { id: arabes, nom: Partis arabes, sieges: 19, couleur: neutre }
+    - { id: eisenkot, nom: Bloc Eisenkot, sieges: 48, couleur: societe }
+    - { id: netanyahou, nom: Bloc Netanyahou, sieges: 53, couleur: etat }
+  etapes:
+    - id: seuil
+      montre: []
+      texte: >-
+        La [[Knesset]] compte 120 sièges. Pour gouverner, une coalition doit en réunir au moins 61.
+    - id: bloc-netanyahou
+      montre: [netanyahou]
+      compte: netanyahou
+      texte: >-
+        Aux législatives du 27 octobre 2026, le bloc de Benjamin Netanyahou obtient 53 sièges :
+        il lui en manque 8 [@toi-2026-resultats].
+    - id: bloc-eisenkot
+      montre: [netanyahou, eisenkot, arabes]
+      compte: eisenkot
+      texte: >-
+        Celui de Gadi Eisenkot en obtient 48, soit 13 de moins que la majorité. Les partis arabes
+        totalisent 19 sièges [@toi-2026-resultats; @manara-2026-election].
+    - id: arbitre
+      montre: [netanyahou, eisenkot, arabes]
+      souligne: netanyahou
+      texte: >-
+        Les partis haredim, UTJ et Shas, deviennent l'arbitre : alliés de Netanyahou, ils sont
+        aussi courtisés par Eisenkot, qui évoque avec UTJ un cadre sur les exemptions. Leur prix
+        est connu : la conscription [@toi-2026-resultats; @toi-2026-yashar-utj].
+
 transition: Pour comprendre comment une mesure d'exception de 1948 en est arrivée là, il faut remonter le temps.
 
 questions:

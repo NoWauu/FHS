@@ -49,7 +49,9 @@ export function initPrologue({ gsap, ScrollTrigger }) {
 
   const titre = prologue.querySelector('.prologue__ouverture');
   const limite = () =>
-    titre ? titre.getBoundingClientRect().top - etapes[0].getBoundingClientRect().top : innerHeight * 0.5;
+    titre
+      ? titre.getBoundingClientRect().top - etapes[0].getBoundingClientRect().top
+      : innerHeight * 0.5;
 
   let champ;
   try {

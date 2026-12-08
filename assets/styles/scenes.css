@@ -1,0 +1,215 @@
+/* ==========================================================================
+   SCÈNES IMMERSIVES
+   --------------------------------------------------------------------------
+   Sections « épinglées » : un décor (canvas ou SVG) reste à l'écran pendant que des
+   étapes de texte défilent par-dessus. Le décor n'est fixé que si le JavaScript a
+   ajouté la classe --anime / --webgl ; sinon tout s'affiche à la suite, en entier.
+   - hémicycle de la Knesset : public/js/modules/hemicycle.js
+   - « Le même tissu » (drapeau WebGL) : public/js/modules/tissu.js et drapeau.js
+   ========================================================================== */
+
+@layer components {
+  /* ------------------------------------------------------------------------
+     Personne à 61 : l'hémicycle
+     ------------------------------------------------------------------------ */
+  .hemicycle {
+    @apply relative border-t border-trait;
+  }
+  .hemicycle__decor {
+    @apply mx-auto grid max-w-(--container-large) gap-8 px-[clamp(1.25rem,5vw,4.5rem)] pt-[clamp(4rem,9vw,8rem)];
+  }
+  .hemicycle--anime .hemicycle__decor {
+    @apply pointer-events-none sticky top-0 z-0 h-svh max-w-none content-start gap-5 pt-20 lg:grid-cols-[1fr_minmax(0,1.15fr)] lg:content-center lg:gap-8 lg:pt-0;
+  }
+  .hemicycle__figure {
+    @apply m-0 w-full max-w-[46rem] justify-self-center lg:col-start-2;
+  }
+  .hemicycle__plan {
+    @apply block h-auto w-full overflow-visible;
+  }
+  .hemicycle__legende {
+    @apply mt-3 lg:mt-5;
+  }
+  .hemicycle__blocs {
+    @apply flex flex-wrap justify-center gap-x-5 gap-y-1 font-titre text-base font-semibold lg:gap-x-6 lg:gap-y-2 lg:text-lg;
+  }
+  .hemicycle__bloc {
+    @apply flex items-center gap-2 transition-opacity duration-500;
+  }
+  .hemicycle--anime .hemicycle__bloc:not(.est-montre) {
+    @apply opacity-35;
+  }
+  .hemicycle__pastille {
+    @apply size-3 rounded-full;
+    background: var(--fam);
+  }
+  .hemicycle__sieges {
+    @apply font-pochoir text-xl font-black tabular-nums;
+  }
+  .hemicycle__bloc--etat,
+  .siege--etat {
+    --fam: var(--color-etat);
+  }
+  .hemicycle__bloc--societe,
+  .siege--societe {
+    --fam: var(--color-societe);
+  }
+  .hemicycle__bloc--torah,
+  .siege--torah {
+    --fam: var(--color-torah);
+  }
+  .hemicycle__bloc--droit,
+  .siege--droit {
+    --fam: var(--color-droit);
+  }
+  .hemicycle__bloc--neutre,
+  .siege--neutre {
+    --fam: var(--color-encre-douce);
+  }
+
+  .siege {
+    fill: var(--fam);
+    transition: fill 500ms var(--ease-sortie);
+    transition-delay: calc(var(--rang, 0) * 8ms);
+  }
+  .hemicycle--anime .siege:not(.est-montre) {
+    fill: var(--color-trait);
+  }
+  .siege.est-souligne {
+    animation: siege-pouls 1.8s ease-in-out infinite;
+    animation-delay: calc(var(--rang, 0) * 25ms);
+  }
+  .hemicycle__bloc.est-souligne .hemicycle__pastille {
+    box-shadow:
+      0 0 0 3px var(--color-fond),
+      0 0 0 5px var(--color-accent);
+  }
+
+  /* Compteur : sièges du bloc en cours, et jauge jusqu'au seuil de 61 */
+  .hemicycle__compteur {
+    @apply hidden;
+  }
+  .hemicycle--anime .hemicycle__compteur {
+    @apply block w-full max-w-[46rem] justify-self-center lg:col-start-2 lg:row-start-2;
+  }
+  .hemicycle__nombre {
+    @apply font-pochoir text-[clamp(3.25rem,8vw,7rem)] leading-[0.85] font-black text-accent tabular-nums;
+  }
+  .hemicycle__libelle {
+    @apply mt-1 font-titre text-lg font-semibold text-encre-douce lg:text-xl;
+  }
+  .hemicycle__jauge {
+    @apply relative mt-7 h-2 w-full bg-trait lg:mt-8;
+  }
+  .hemicycle__remplissage {
+    @apply absolute inset-0 bg-accent;
+  }
+  .hemicycle__seuil {
+    @apply absolute -top-7 -translate-x-1/2 font-titre text-base font-bold;
+    left: calc(var(--seuil) * 100%);
+  }
+  .hemicycle__seuil::after {
+    @apply absolute top-6 left-1/2 h-5 w-[2px] -translate-x-1/2 bg-encre content-[''];
+  }
+
+  .hemicycle__etapes {
+    @apply relative z-10 mx-auto max-w-(--container-large) px-[clamp(1.25rem,5vw,4.5rem)] pb-[clamp(4rem,9vw,8rem)];
+  }
+  .hemicycle--anime .hemicycle__etapes {
+    @apply max-w-none pb-0;
+    margin-top: -100svh;
+  }
+  .hemicycle__etape {
+    @apply py-6;
+  }
+  .hemicycle--anime .hemicycle__etape {
+    @apply flex min-h-[120svh] items-center py-0 max-lg:items-end max-lg:pb-[5svh];
+  }
+  .hemicycle--anime .hemicycle__etape:first-child {
+    @apply min-h-svh;
+  }
+  .hemicycle--anime .hemicycle__carte {
+    @apply max-lg:p-5;
+  }
+  .hemicycle__carte {
+    @apply max-w-[30rem];
+  }
+  .hemicycle--anime .hemicycle__carte {
+    @apply border-l-2 border-accent bg-fond/88 p-6 backdrop-blur-[2px] lg:max-w-[min(30rem,38vw)];
+  }
+  .hemicycle__texte {
+    @apply text-chapo;
+  }
+  .hemicycle__carte .titre-section {
+    @apply mb-5;
+  }
+
+  /* ------------------------------------------------------------------------
+     Le même tissu : drapeau WebGL, puis plongée dans le papier
+     ------------------------------------------------------------------------ */
+  .tissu {
+    @apply relative bg-fond;
+  }
+  .tissu__decor {
+    @apply hidden;
+  }
+  .tissu--webgl .tissu__decor {
+    @apply pointer-events-none sticky top-0 z-0 block h-svh overflow-hidden;
+  }
+  /* Vignette : la nuit se referme autour du drapeau */
+  .tissu--webgl .tissu__decor::after {
+    @apply absolute inset-0 content-[''];
+    background: radial-gradient(ellipse at 62% 50%, transparent 45%, rgb(0 0 0 / 0.45) 100%);
+    opacity: calc(1 - var(--voile, 0));
+  }
+  .tissu__toile {
+    @apply block size-full;
+  }
+  .tissu__affiche {
+    @apply flex justify-center px-[clamp(1.25rem,5vw,4.5rem)] pt-[clamp(4rem,9vw,8rem)];
+  }
+  .tissu--webgl .tissu__affiche {
+    @apply hidden;
+  }
+  .tissu__drapeau-fixe {
+    @apply h-auto w-[min(34rem,86vw)];
+    box-shadow: 0 30px 80px rgb(0 0 0 / 0.45);
+  }
+  .tissu__etapes {
+    @apply relative z-10 mx-auto max-w-(--container-large) px-[clamp(1.25rem,5vw,4.5rem)] py-[clamp(3rem,6vw,5rem)];
+  }
+  .tissu--webgl .tissu__etapes {
+    @apply max-w-none py-0;
+    margin-top: -100svh;
+  }
+  .tissu__etape {
+    @apply py-4;
+  }
+  .tissu--webgl .tissu__etape {
+    @apply flex min-h-[130svh] items-center py-0 max-lg:items-end max-lg:pb-[6svh];
+  }
+  .tissu__carte {
+    @apply max-w-[32rem];
+  }
+  .tissu--webgl .tissu__carte {
+    @apply border-l-2 border-accent bg-fond/85 p-6 backdrop-blur-[2px] lg:max-w-[min(32rem,38vw)];
+  }
+  .tissu__titre {
+    @apply mb-4 font-pochoir text-titre-2 font-black uppercase;
+  }
+  .tissu__texte {
+    @apply text-chapo;
+  }
+  .tissu__fin {
+    @apply hidden;
+  }
+  .tissu--webgl .tissu__fin {
+    @apply block h-[120svh];
+  }
+}
+
+@keyframes siege-pouls {
+  50% {
+    fill: var(--color-accent);
+  }
+}

@@ -11,7 +11,9 @@
 @import './base.css';
 /* 3. Composants, rangés dans l'ordre de la page */
 @import './composants.css';
-/* 4. États initiaux et finaux des animations (GSAP, public/js/modules/mouvement.js) */
+/* 4. Scènes immersives (hémicycle, drapeau) */
+@import './scenes.css';
+/* 5. États initiaux et finaux des animations (GSAP, public/js/modules/mouvement.js) */
 @import './mouvement.css';
 
 /* Fichiers où Tailwind cherche des classes utilitaires */

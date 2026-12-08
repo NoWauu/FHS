@@ -27,7 +27,7 @@ export function initFrise({ gsap, ScrollTrigger }) {
     const activer = (etape) => {
       if (etape === courante) return;
       courante?.classList.remove('est-active');
-      etape.classList.add('est-active');
+      etape.classList.add('est-active', 'est-tamponnee');
       courante = etape;
       odometre.afficher(etape.dataset.annee);
       if (acteEl) acteEl.textContent = etape.dataset.acte;
@@ -61,7 +61,7 @@ export function initFrise({ gsap, ScrollTrigger }) {
 
     return () => {
       frise.classList.remove('frise--horizontale');
-      for (const etape of etapes) etape.classList.remove('est-active');
+      for (const etape of etapes) etape.classList.remove('est-active', 'est-tamponnee');
       gsap.set(piste, { clearProps: 'transform' });
     };
   });
@@ -75,6 +75,19 @@ function creerOdometre(element, gsap) {
   if (!element) return { afficher() {} };
   let roues = [];
   let valeurCourante = '';
+  // Largeur de chaque chiffre dans la police du compteur : la roue épouse le chiffre
+  // affiché (sinon un « 1 », étroit, laisse un trou : « 1 958 »)
+  let largeurs = null;
+  const mesurer = () => {
+    const sonde = document.createElement('span');
+    sonde.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap';
+    element.append(sonde);
+    largeurs = Array.from({ length: 10 }, (_, chiffre) => {
+      sonde.textContent = String(chiffre);
+      return sonde.getBoundingClientRect().width;
+    });
+    sonde.remove();
+  };
 
   const construire = (valeur) => {
     element.replaceChildren();
@@ -103,17 +116,14 @@ function creerOdometre(element, gsap) {
   return {
     afficher(valeur) {
       if (valeur === valeurCourante) return;
+      if (!largeurs) mesurer();
       if (valeur.length !== valeurCourante.length) construire(valeur);
       [...valeur].forEach((caractere, i) => {
         const bande = roues[i];
         if (!bande) return;
-        gsap.to(bande, {
-          yPercent: -10 * Number(caractere),
-          duration: 0.9,
-          ease: 'power3.inOut',
-          delay: i * 0.05,
-          overwrite: true,
-        });
+        const reglage = { duration: 0.9, ease: 'power3.inOut', delay: i * 0.05, overwrite: true };
+        gsap.to(bande, { yPercent: -10 * Number(caractere), ...reglage });
+        gsap.to(bande.parentElement, { width: largeurs[Number(caractere)], ...reglage });
       });
       valeurCourante = valeur;
     },

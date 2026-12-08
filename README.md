@@ -7,7 +7,8 @@ Le site part de la situation actuelle (décembre 2026), puis remonte l'histoire 
 l'expliquer. Chaque fait renvoie à une source numérotée.
 
 - **Accueil** : un prologue où « chaque point est une personne » (400 étudiants en 1948,
-  63 000 en 2024, 24 000 convocations), la situation aujourd'hui, « Avoir 18 ans en Israël », la controverse, la frise
+  63 000 en 2024, 24 000 convocations), la situation aujourd'hui, l'hémicycle de la Knesset
+  (« Personne à 61 »), « Le même tissu » (le drapeau d'Israël devient tallit, puis page d'étude), « Avoir 18 ans en Israël », la controverse, la frise
   1948-2026, les trois cartes d'acteurs, les chiffres, les positions, les questions ouvertes,
   le dossier et le lexique.
 - **Dossier** (`/dossier/:slug`) : chapitres longs, avec sommaire et sources du chapitre.
@@ -47,8 +48,8 @@ content/                  ← TOUT le texte du site (aucun texte dans le code)
   donnees/
     sources.yaml          bibliographie : l'ordre du fichier donne les numéros [1], [2]…
     lexique.yaml          termes (avec hébreu) liés depuis le texte
-    maintenant.yaml       prologue (scènes du champ de points), situation actuelle, faits récents, questions
-    controverse.yaml      problématique et lignes de tension
+    maintenant.yaml       prologue (champ de points), situation actuelle, faits récents, hémicycle, questions
+    controverse.yaml      scène du drapeau (« Le même tissu »), problématique et lignes de tension
     profils.yaml          « Avoir 18 ans en Israël »
     frise.yaml            actes et événements de la frise
     acteurs.yaml          les trois cartes d'acteurs (positions et relations)
@@ -58,6 +59,7 @@ assets/styles/            ← CHARTE GRAPHIQUE (Tailwind v4)
   theme.css               couleurs, polices, tailles : le seul fichier à toucher pour changer de charte
   base.css                styles des éléments HTML
   composants.css          composants du site (classes sémantiques)
+  scenes.css              scènes épinglées : hémicycle, drapeau
   mouvement.css           états initiaux des animations (et leurs garde-fous)
   main.css                point d'entrée (+ chargement des polices Google)
 views/                    gabarits Nunjucks (layouts, pages, partials, macros)
@@ -65,6 +67,8 @@ public/                   fichiers servis tels quels (JS, images, favicon, CSS c
   js/main.js              démarre les modules de public/js/modules/
   js/modules/mouvement.js animations (GSAP, Lenis), chargées à part
   js/modules/champ-points.js  le champ de points WebGL du prologue
+  js/modules/drapeau.js   le drapeau WebGL de « Le même tissu » (tissu.js le relie au défilement)
+  js/modules/hemicycle.js l'hémicycle de la Knesset (sièges placés par src/site/hemicycle.ts)
 src/                      serveur NestJS
   content/                lecture, validation (zod) et rendu Markdown du contenu
   site/                   routes, et « presenter » qui prépare les données des pages
@@ -155,6 +159,36 @@ Chacune affiche un chiffre et dessine une foule :
 
 Un point représente toujours une personne : si un chiffre change, changer aussi `total`.
 
+### Modifier l'hémicycle (« Personne à 61 »)
+
+Dans `maintenant.yaml`, sous `knesset`. Les blocs sont rangés de gauche à droite et doivent
+totaliser `sieges` (sinon `check:content` signale l'erreur). Les sièges sont placés par
+`src/site/hemicycle.ts` ; « il manque N sièges » est calculé à partir de `majorite`.
+
+```yaml
+blocs:
+  - { id: netanyahou, nom: Bloc Netanyahou, sieges: 53, couleur: etat }  # couleur : famille de theme.css, ou neutre
+etapes:
+  - id: bloc-netanyahou
+    montre: [netanyahou]   # blocs colorés à cette étape
+    compte: netanyahou     # bloc dont le nombre s'affiche à côté de l'hémicycle
+    souligne: netanyahou   # (facultatif) bloc qui clignote
+    texte: "… [@toi-2026-resultats]."
+```
+
+### La scène « Le même tissu »
+
+Dans `controverse.yaml`, sous `tissu` : une étape par écran, avec sa `vue` (`drapeau` : drapeau
+complet ; `tallit` : l'étoile s'efface ; `lectures` : la caméra s'approche). Après la dernière
+étape, la caméra plonge dans le blanc du tissu, qui prend la couleur de la section suivante.
+Le motif suit les proportions de la loi sur le drapeau (220 × 160) et il est calculé dans le
+shader de `public/js/modules/drapeau.js` (rien n'est une image).
+
+### Tamponner une étape de la frise
+
+Dans `frise.yaml`, `tampon: Invalidée` sur un événement imprime cette mention en tampon rouge
+quand la frise atteint l'étape. Le tampon résume un fait déjà sourcé dans le texte de l'étape.
+
 ## Direction artistique : « Deux écritures »
 
 Le site alterne entre deux mondes, et la controverse naît de leur frottement :
@@ -196,7 +230,7 @@ lisibles sur les deux fonds (sombre et papier).
 |---|---|
 | [GSAP](https://gsap.com) 3 (ScrollTrigger, SplitText) | apparitions, titres mot à mot, frise épinglée, compteurs |
 | [Lenis](https://lenis.dev) | défilement doux (seul moteur de défilement, synchronisé avec ScrollTrigger) |
-| WebGL2 (sans bibliothèque) | le champ de points du prologue : un seul shader, jusqu'à 100 000 points |
+| WebGL2 (sans bibliothèque) | le champ de points du prologue (jusqu'à 100 000 points) et le drapeau qui ondule (tissu de 120 × 80 cases, éclairage calculé) |
 
 Pas de bundler : GSAP et Lenis sont servis depuis `node_modules` sous `/vendor/…`
 (`src/configure-app.ts`) et importés grâce à l'*import map* de `views/layouts/base.njk`.
@@ -204,17 +238,23 @@ Pas de bundler : GSAP et Lenis sont servis depuis `node_modules` sous `/vendor/�
 Les gabarits déclarent les animations par attributs, sans JavaScript dans le HTML :
 `data-titre-anime` (titre mot à mot), `data-revele` (apparition ; `="groupe"` : enfants l'un après
 l'autre), `data-texte-eclaire` (texte qui s'éclaire à la lecture), `data-compteur` (nombre qui
-défile), `data-barre` et `data-unites` (graphiques). La liste complète est en tête de
+défile), `data-barre` et `data-unites` (graphiques), `data-ecriture` (l'hébreu s'écrit de droite à
+gauche), `data-parallaxe` (filigrane qui glisse plus lentement que la page). La liste complète est en tête de
 `public/js/modules/mouvement.js`.
 
 Garde-fous :
 
 - **Animations réduites** (réglage du système) : ni défilement doux, ni frise épinglée, ni champ de
   points ; tout s'affiche directement dans son état final.
-- **Sans WebGL2**, ou si le contexte graphique est perdu : le prologue reste une suite de textes.
+- **Sans WebGL2**, ou si le contexte graphique est perdu : le prologue reste une suite de textes,
+  « Le même tissu » affiche un drapeau fixe (SVG) au-dessus de ses textes.
+- **Scènes épinglées** (hémicycle, drapeau) : sans JavaScript, le graphique est complet dans le HTML
+  et les étapes s'affichent à la suite.
 - **Si le module d'animation ne charge pas** : une animation CSS de secours révèle le premier
   écran au bout de 2,5 s (`assets/styles/mouvement.css`).
-- Le champ de points ne calcule rien quand il est hors de l'écran ou que l'onglet est caché.
+- Les canvas WebGL ne calculent rien quand ils sont hors de l'écran ou que l'onglet est caché.
+- Le grain de pellicule (`body::after` dans `base.css`) est une texture fixe ; il ne tremble pas
+  avec les animations réduites.
 
 ## Déboguer
 

@@ -13,7 +13,8 @@ export function initEntete() {
     const max = document.documentElement.scrollHeight - innerHeight;
     const part = max > 0 ? Math.min(1, scrollY / max) : 0;
     barre?.style.setProperty('--progression', part.toFixed(4));
-    if (entete && prologue) entete.classList.toggle('entete--transparent', scrollY < innerHeight * 0.5);
+    if (entete && prologue)
+      entete.classList.toggle('entete--transparent', scrollY < innerHeight * 0.5);
   });
   addEventListener('scroll', majDefilement, { passive: true });
   addEventListener('resize', majDefilement);
@@ -22,7 +23,9 @@ export function initEntete() {
   // Section visible : lien actif du menu, et nom affiché dans l'en-tête
   const liens = [...document.querySelectorAll('[data-nav-lien]')];
   const libelle = document.querySelector('[data-entete-section]');
-  const sections = liens.map((lien) => document.getElementById(lien.dataset.navLien)).filter(Boolean);
+  const sections = liens
+    .map((lien) => document.getElementById(lien.dataset.navLien))
+    .filter(Boolean);
   if (sections.length === 0) return;
 
   const marquer = (id) => {
@@ -31,7 +34,9 @@ export function initEntete() {
       lien.classList.toggle('est-actif', actif);
       if (actif) {
         lien.setAttribute('aria-current', 'location');
-        if (libelle) libelle.textContent = lien.querySelector('.menu__libelle')?.textContent ?? lien.textContent;
+        if (libelle)
+          libelle.textContent =
+            lien.querySelector('.menu__libelle')?.textContent ?? lien.textContent;
       } else {
         lien.removeAttribute('aria-current');
       }

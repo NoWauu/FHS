@@ -124,12 +124,15 @@ function initCarte(carte) {
 
   new ResizeObserver(dessiner).observe(plan);
   // Première apparition à l'écran : tous les liens se tracent
-  const premiereVue = new IntersectionObserver((entrees) => {
-    if (!entrees.some((e) => e.isIntersecting)) return;
-    aTracer = 'tout';
-    dessiner();
-    premiereVue.disconnect();
-  }, { threshold: 0.25 });
+  const premiereVue = new IntersectionObserver(
+    (entrees) => {
+      if (!entrees.some((e) => e.isIntersecting)) return;
+      aTracer = 'tout';
+      dessiner();
+      premiereVue.disconnect();
+    },
+    { threshold: 0.25 },
+  );
   premiereVue.observe(plan);
   ECRAN_LARGE.addEventListener('change', dessiner);
   carte.closest('[data-onglets]')?.addEventListener('onglets:change', dessiner);

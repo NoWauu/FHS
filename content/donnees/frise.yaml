@@ -2,6 +2,8 @@
 # FRISE : les étapes de la controverse, regroupées en trois actes (comme les cartes d'acteurs).
 # famille : couleur du repère (torah | etat | droit | societe | evenement)
 # chapitre : slug d'un fichier de content/chapitres/ pour le lien « Approfondir »
+# tampon : mention tamponnée sur l'étape quand on l'atteint (« Invalidée », « Annulée »…) ;
+#          elle doit résumer un fait du texte de l'étape, sourcé dans ce texte.
 # =============================================================================
 
 titre: De 400 étudiants à une crise nationale
@@ -76,6 +78,7 @@ evenements:
 
   # --- Acte II --------------------------------------------------------------------
   - id: arret-1998
+    tampon: Sans base légale
     annee: 1998
     acte: 2
     famille: droit
@@ -98,6 +101,7 @@ evenements:
       [@wikipedia-loi-tal].
 
   - id: fin-loi-tal-2012
+    tampon: Invalidée
     annee: 2012
     acte: 2
     famille: droit
@@ -108,6 +112,7 @@ evenements:
       La loi expire en août [@wikipedia-loi-tal].
 
   - id: invalidation-2017
+    tampon: Invalidée
     annee: 2017
     acte: 2
     famille: droit
@@ -120,6 +125,7 @@ evenements:
       [@inss-recrutement-yeshiva; @jns-report-exemption].
 
   - id: expiration-2023
+    tampon: Expiré
     annee: 2023
     date: 2023-06-30
     acte: 2
@@ -205,6 +211,7 @@ evenements:
       [@toi-2026-sanctions-financieres; @globes-2026-sanctions].
 
   - id: loi-gel-2026
+    tampon: Annulée
     annee: 2026
     date: 2026-07
     acte: 3

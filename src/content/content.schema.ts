@@ -155,6 +155,57 @@ export function createContentSchemas(md: MarkdownRenderer) {
         .superRefine(uniqueIds),
     }),
     faits: z.array(z.object({ date: dateSchema, titre: z.string(), texte: markdownInline })).min(1),
+    knesset: z
+      .object({
+        titre: z.string(),
+        sieges: z.number().int().positive().max(400),
+        majorite: z.number().int().positive(),
+        blocs: z
+          .array(
+            z.object({
+              id: idSchema,
+              nom: z.string(),
+              sieges: z.number().int().nonnegative(),
+              couleur: z.enum(['etat', 'societe', 'torah', 'droit', 'neutre']),
+            }),
+          )
+          .min(1)
+          .superRefine(uniqueIds),
+        etapes: z
+          .array(
+            z.object({
+              id: idSchema,
+              montre: z.array(idSchema).default([]),
+              compte: idSchema.optional(),
+              souligne: idSchema.optional(),
+              texte: markdownInline,
+            }),
+          )
+          .min(1)
+          .superRefine(uniqueIds),
+      })
+      .superRefine((k, ctx) => {
+        const somme = k.blocs.reduce((total, bloc) => total + bloc.sieges, 0);
+        if (somme !== k.sieges) {
+          ctx.addIssue({
+            code: z.ZodIssueCode.custom,
+            path: ['blocs'],
+            message: `les blocs totalisent ${somme} sièges au lieu de ${k.sieges}`,
+          });
+        }
+        const blocs = new Set(k.blocs.map((bloc) => bloc.id));
+        k.etapes.forEach((etape, index) => {
+          for (const id of [...etape.montre, etape.compte, etape.souligne]) {
+            if (id && !blocs.has(id)) {
+              ctx.addIssue({
+                code: z.ZodIssueCode.custom,
+                path: ['etapes', index],
+                message: `bloc inconnu « ${id} » (blocs : ${[...blocs].join(', ')})`,
+              });
+            }
+          }
+        });
+      }),
     transition: z.string(),
     questions: z.array(z.object({ question: z.string(), texte: markdownInline })).min(1),
     conclusion: markdown,
@@ -162,6 +213,20 @@ export function createContentSchemas(md: MarkdownRenderer) {
 
   const controverse = z.object({
     titre: z.string(),
+    tissu: z.object({
+      titre: z.string(),
+      etapes: z
+        .array(
+          z.object({
+            id: idSchema,
+            vue: z.enum(['drapeau', 'tallit', 'lectures']),
+            texte: markdownInline,
+          }),
+        )
+        .min(1)
+        .max(6)
+        .superRefine(uniqueIds),
+    }),
     introduction: markdown,
     problematique: z.string(),
     tensions: z
@@ -213,6 +278,7 @@ export function createContentSchemas(md: MarkdownRenderer) {
             titre: z.string(),
             texte: markdown,
             chapitre: idSchema.optional(),
+            tampon: z.string().max(24).optional(),
           }),
         )
         .min(1)

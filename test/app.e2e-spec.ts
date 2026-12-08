@@ -36,6 +36,24 @@ describe('Site (e2e)', () => {
     expect(res.text).toContain('id="donnees-client"');
   });
 
+  it("dessine l'hémicycle complet et le drapeau de repli dans le HTML (lisibles sans JavaScript)", async () => {
+    const res = await request(app.getHttpServer()).get('/').expect(200);
+    const sieges = res.text.match(/<circle class="siege /g) ?? [];
+    expect(sieges).toHaveLength(contenu.maintenant.knesset.sieges);
+    for (const bloc of contenu.maintenant.knesset.blocs) {
+      expect(res.text.match(new RegExp(`data-bloc="${bloc.id}" cx=`, 'g'))).toHaveLength(bloc.sieges);
+    }
+    expect(res.text).toContain('data-tissu-toile');
+    expect(res.text).toContain('tissu__drapeau-fixe');
+    expect(res.text.match(/data-etape-tissu/g)).toHaveLength(contenu.controverse.tissu.etapes.length);
+  });
+
+  it('tamponne les étapes de la frise qui ont un tampon', async () => {
+    const res = await request(app.getHttpServer()).get('/').expect(200);
+    const tampons = contenu.frise.evenements.filter((e) => e.tampon);
+    expect(res.text.match(/class="etape__tampon"/g)).toHaveLength(tampons.length);
+  });
+
   it.each(contenu.chapitres.map((c) => [c.slug, c.titre]))(
     'rend le chapitre « %s »',
     async (slug) => {

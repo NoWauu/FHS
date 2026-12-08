@@ -105,7 +105,11 @@ export class ChampPoints {
    *           surPerte?: () => void }} options
    */
   constructor(toile, { formations, zone, surPerte }) {
-    const gl = toile.getContext('webgl2', { antialias: false, alpha: true, premultipliedAlpha: true });
+    const gl = toile.getContext('webgl2', {
+      antialias: false,
+      alpha: true,
+      premultipliedAlpha: true,
+    });
     if (!gl) throw new Error('WebGL2 indisponible');
     this.toile = toile;
     this.gl = gl;
@@ -123,9 +127,19 @@ export class ChampPoints {
       graine: gl.getAttribLocation(this.programme, 'aGraine'),
     };
     this.uniformes = Object.fromEntries(
-      ['uResolution', 'uT', 'uTailleDe', 'uTailleVers', 'uIntro', 'uTemps', 'uPointeur', 'uDpr', 'uEteint', 'uAllume', 'uAlphaEteint'].map(
-        (nom) => [nom, gl.getUniformLocation(this.programme, nom)],
-      ),
+      [
+        'uResolution',
+        'uT',
+        'uTailleDe',
+        'uTailleVers',
+        'uIntro',
+        'uTemps',
+        'uPointeur',
+        'uDpr',
+        'uEteint',
+        'uAllume',
+        'uAlphaEteint',
+      ].map((nom) => [nom, gl.getUniformLocation(this.programme, nom)]),
     );
 
     // Graines : un nombre au hasard (reproductible) par point

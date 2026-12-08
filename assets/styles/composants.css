@@ -357,7 +357,14 @@
      Avoir 18 ans : choisir un profil, recevoir un verdict
      ------------------------------------------------------------------------ */
   .profils-section {
-    @apply bg-kaki;
+    @apply relative overflow-hidden bg-kaki;
+  }
+  .profils-section > .conteneur {
+    @apply relative z-10;
+  }
+  /* « 18 » géant au pochoir, en filigrane (glisse plus lentement que la page) */
+  .profils__age {
+    @apply pointer-events-none absolute top-[4%] -right-[3vw] font-pochoir text-[clamp(16rem,40vw,38rem)] leading-[0.8] font-black text-encre opacity-[0.05] select-none;
   }
   .profils {
     @apply grid gap-10 lg:grid-cols-[minmax(16rem,22rem)_1fr] lg:gap-16;
@@ -494,6 +501,32 @@
   .etape__titre {
     @apply mt-2 text-titre-3 font-bold;
   }
+  /* Tampon (« Invalidée », « Annulée ») : la loi tombe, encore une fois */
+  .etape__tampon {
+    @apply mt-3;
+  }
+  .etape__tampon span {
+    @apply inline-block border-[3px] border-conflit px-2.5 pt-1 pb-0.5 font-pochoir text-2xl leading-none font-black tracking-wide text-conflit uppercase;
+    --rotation: -5deg;
+    transform: rotate(var(--rotation));
+    mix-blend-mode: screen;
+  }
+  .monde-etude .etape__tampon span,
+  [data-theme='papier'] .etape__tampon span {
+    mix-blend-mode: multiply;
+  }
+  .frise--horizontale .etape {
+    @apply relative;
+  }
+  .frise--horizontale .etape__tampon {
+    @apply pointer-events-none absolute top-5 right-4 m-0;
+  }
+  .frise--horizontale .etape__tampon span {
+    @apply opacity-0;
+  }
+  .frise--horizontale .etape.est-tamponnee .etape__tampon span {
+    animation: tampon 520ms var(--ease-tampon) 250ms both;
+  }
   .etape__texte {
     @apply mt-3 max-w-(--container-lecture);
   }
@@ -565,10 +598,10 @@
     height: 0.86em;
   }
   .odometre__roue {
-    @apply block;
+    @apply block overflow-hidden;
   }
   .odometre__bande {
-    @apply flex flex-col;
+    @apply flex flex-col items-center;
   }
   .odometre__bande span {
     @apply block;

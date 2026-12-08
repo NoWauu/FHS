@@ -3,6 +3,7 @@ import { APP_CONFIG, type AppConfig } from '../config/app.config';
 import { formatDateFr } from '../common/format';
 import { ContentService } from '../content/content.service';
 import type { SiteContent, Source } from '../content/content.loader';
+import { disposerHemicycle } from './hemicycle';
 
 /** Ce que reçoit chaque gabarit de page, en plus de ses données propres. */
 export interface BaseViewModel {
@@ -52,6 +53,7 @@ export class SitePresenter {
     return {
       ...this.base(c, { titre: c.site.titre, description: c.site.description, chemin: '/' }),
       maintenant: c.maintenant,
+      knesset: this.knesset(c.maintenant.knesset),
       controverse: c.controverse,
       profils: c.profils,
       frise: { ...c.frise, actes },
@@ -112,6 +114,21 @@ export class SitePresenter {
       }),
       sources: c.sources,
       aVerifier: c.sources.filter((s) => s.aVerifier).length,
+    };
+  }
+
+  /** Scène « Personne à 61 » : sièges placés, et ce qui manque à chaque bloc pour gouverner. */
+  private knesset(k: SiteContent['maintenant']['knesset']) {
+    const blocs = k.blocs.map((bloc) => ({ ...bloc, manque: Math.max(0, k.majorite - bloc.sieges) }));
+    const parId = new Map(blocs.map((bloc) => [bloc.id, bloc]));
+    return {
+      ...k,
+      blocs,
+      etapes: k.etapes.map((etape) => ({
+        ...etape,
+        bloc: etape.compte ? (parId.get(etape.compte) ?? null) : null,
+      })),
+      plan: disposerHemicycle(k.blocs, k.sieges),
     };
   }
 

@@ -253,8 +253,21 @@ Garde-fous :
 - **Si le module d'animation ne charge pas** : une animation CSS de secours révèle le premier
   écran au bout de 2,5 s (`assets/styles/mouvement.css`).
 - Les canvas WebGL ne calculent rien quand ils sont hors de l'écran ou que l'onglet est caché.
-- Le grain de pellicule (`body::after` dans `base.css`) est une texture fixe ; il ne tremble pas
-  avec les animations réduites.
+- Le grain de pellicule (`body::after` dans `base.css`) est une texture fixe.
+
+### Performance (machines modestes)
+
+- **Champ de points** : un point invisible est rejeté dès le vertex shader (sans cela, les
+  62 600 points cachés sous les 400 de 1948 étaient dessinés en transparent : 17 images/s sur
+  le premier écran d'une machine lente, contre ~60 maintenant). Seule la première formation est
+  calculée au chargement. Si l'affichage descend sous ~35 images/s, le champ passe seul en
+  qualité réduite (résolution 1×, foule immobile, redessinée seulement quand elle change).
+- **Drapeau** : son contexte WebGL n'est créé qu'à l'approche de la scène.
+- **Démarrage** : le premier écran est animé d'abord ; le reste se prépare par petites
+  tranches qui laissent le navigateur respirer. Les grilles d'unités et les sièges de
+  l'hémicycle s'animent en CSS (pas d'animation JavaScript par élément).
+- Pas de flou d'arrière-plan (`backdrop-filter`) au-dessus des canvas : il serait recalculé à
+  chaque image.
 
 ## Déboguer
 
@@ -268,6 +281,9 @@ Garde-fous :
 - **JavaScript** : aucun build, le navigateur exécute les fichiers de `public/js/` tels quels.
   Ajouter `?debug` à l'URL (ou `localStorage.debug = '1'`) pour voir dans la console ce que fait
   chaque module. Une erreur dans un module n'empêche pas les autres de démarrer.
+- **Lenteurs** : avec `?debug`, la console donne la durée de démarrage de chaque module ; dans
+  DevTools › Performance, les mesures « interface › … » et « mouvement › … » apparaissent sur la
+  piste *Timings*. Pour simuler une machine lente : DevTools › Performance › CPU : 4× slowdown.
 - **Animations** : pour voir le site sans elles, activer « réduire les animations » dans le
   système, ou dans Chrome : DevTools › Rendering › *Emulate CSS prefers-reduced-motion*. Le
   champ de points journalise sa mise en pause et sa reprise avec `?debug`.

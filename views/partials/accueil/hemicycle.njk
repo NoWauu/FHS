@@ -11,7 +11,7 @@
     <figure class="hemicycle__figure">
       <svg class="hemicycle__plan" viewBox="{{ k.plan.viewBox }}" aria-hidden="true" focusable="false">
         {%- for s in k.plan.sieges %}
-        <circle class="siege siege--{{ s.couleur }}" data-bloc="{{ s.bloc }}" cx="{{ s.x }}" cy="{{ s.y }}" r="{{ k.plan.rayon }}" style="--rang: {{ s.rang }}"/>
+        <circle class="siege siege--{{ s.couleur }}" data-bloc="{{ s.bloc }}" cx="{{ s.x }}" cy="{{ s.y }}" r="{{ k.plan.rayon }}" style="--rang: {{ s.rang }}; --entree: {{ s.entree }}"/>
         {%- endfor %}
       </svg>
       <figcaption class="hemicycle__legende">

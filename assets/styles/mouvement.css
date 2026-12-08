@@ -35,6 +35,14 @@
     transition: color 200ms;
   }
 
+  /* Grille d'unités (Chiffres) : dévoilée de haut en bas, comme on compte */
+  .unites--anime {
+    clip-path: inset(0 0 100% 0);
+  }
+  .unites--anime.est-visible {
+    animation: balayage 1.6s cubic-bezier(0.45, 0, 0.25, 1) forwards;
+  }
+
   /* Tampon du verdict (Avoir 18 ans) : rejoué à chaque changement de profil */
   .profil__statut.est-tamponne span {
     animation: tampon 520ms var(--ease-tampon) both;
@@ -49,6 +57,12 @@
   .lien--pointille.est-trace {
     animation: apparition 600ms var(--ease-sortie) both;
     animation-delay: var(--retard, 0ms);
+  }
+}
+
+@keyframes balayage {
+  to {
+    clip-path: inset(0 0 0 0);
   }
 }
 

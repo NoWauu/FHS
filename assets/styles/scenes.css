@@ -75,9 +75,23 @@
   .hemicycle--anime .siege:not(.est-montre) {
     fill: var(--color-trait);
   }
-  .siege.est-souligne {
-    animation: siege-pouls 1.8s ease-in-out infinite;
-    animation-delay: calc(var(--rang, 0) * 25ms);
+  /* Entrée des sièges (classe posée par hemicycle.js), du centre vers les bords */
+  .hemicycle--anime .siege {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .hemicycle--anime:not(.hemicycle--entree) .siege {
+    opacity: 0;
+  }
+  .hemicycle--entree .siege {
+    animation: siege-entree 500ms var(--ease-tampon) both;
+    animation-delay: calc(var(--entree, 0) * 14ms);
+  }
+  .hemicycle--entree .siege.est-souligne {
+    animation:
+      siege-entree 500ms var(--ease-tampon) both,
+      siege-pouls 1.8s ease-in-out infinite;
+    animation-delay: calc(var(--entree, 0) * 14ms), calc(var(--rang, 0) * 25ms);
   }
   .hemicycle__bloc.est-souligne .hemicycle__pastille {
     box-shadow:
@@ -135,7 +149,7 @@
     @apply max-w-[30rem];
   }
   .hemicycle--anime .hemicycle__carte {
-    @apply border-l-2 border-accent bg-fond/88 p-6 backdrop-blur-[2px] lg:max-w-[min(30rem,38vw)];
+    @apply border-l-2 border-accent bg-fond/92 p-6 lg:max-w-[min(30rem,38vw)];
   }
   .hemicycle__texte {
     @apply text-chapo;
@@ -192,7 +206,7 @@
     @apply max-w-[32rem];
   }
   .tissu--webgl .tissu__carte {
-    @apply border-l-2 border-accent bg-fond/85 p-6 backdrop-blur-[2px] lg:max-w-[min(32rem,38vw)];
+    @apply border-l-2 border-accent bg-fond/92 p-6 lg:max-w-[min(32rem,38vw)];
   }
   .tissu__titre {
     @apply mb-4 font-pochoir text-titre-2 font-black uppercase;
@@ -205,6 +219,13 @@
   }
   .tissu--webgl .tissu__fin {
     @apply block h-[120svh];
+  }
+}
+
+@keyframes siege-entree {
+  from {
+    opacity: 0;
+    transform: scale(0);
   }
 }
 

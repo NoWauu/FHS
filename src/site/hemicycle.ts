@@ -21,8 +21,10 @@ export interface Siege {
   y: string;
   bloc: string;
   couleur: string;
-  /** Rang du siège dans son bloc (sert à décaler les animations). */
+  /** Rang du siège dans son bloc (décale la coloration des sièges d'un bloc). */
   rang: number;
+  /** Distance au siège central (décale l'apparition : du centre vers les bords). */
+  entree: number;
 }
 
 export interface Hemicycle {
@@ -68,6 +70,7 @@ export function disposerHemicycle(blocs: readonly BlocEntree[], total: number): 
         bloc: bloc.id,
         couleur: bloc.couleur,
         rang,
+        entree: Math.round(Math.abs(k - (total - 1) / 2)),
       });
     }
   }

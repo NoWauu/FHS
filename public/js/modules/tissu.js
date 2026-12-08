@@ -9,6 +9,10 @@
  * prend la couleur du papier de la section suivante : le passage au monde de l'étude.
  *
  * Sans WebGL2 : on ne touche à rien (affiche fixe du drapeau et textes).
+ *
+ * Performance : la mise en page de la scène est posée au chargement (classe tissu--webgl),
+ * mais le drapeau lui-même (contexte WebGL, compilation des shaders) n'est créé qu'à
+ * l'approche de la scène, environ trois écrans avant : rien ne coûte au premier affichage.
  */
 import { Drapeau } from './drapeau.js';
 import { journal } from './journal.js';
@@ -25,27 +29,43 @@ export function initTissu({ gsap, ScrollTrigger }) {
   if (!scene || !toile || !Drapeau.disponible()) return null;
 
   scene.classList.add('tissu--webgl');
-  let drapeau;
-  try {
-    drapeau = new Drapeau(toile, {
-      surPerte: () => {
-        scene.classList.remove('tissu--webgl');
-        ScrollTrigger.refresh();
-      },
-    });
-  } catch (erreur) {
-    console.warn('[tissu] drapeau indisponible', erreur);
-    scene.classList.remove('tissu--webgl');
-    return null;
-  }
+  let drapeau = null;
+  let echec = false;
 
   // Le papier vers lequel on plonge : le fond de la section qui suit
   const lirePapier = () => {
+    if (!drapeau) return;
     const suivante = scene.nextElementSibling ?? document.body;
     drapeau.definirPapier(getComputedStyle(suivante).getPropertyValue('--color-fond') || '#e8e5db');
   };
-  lirePapier();
   document.addEventListener('theme:change', lirePapier);
+
+  // Échec (création impossible, contexte perdu) : retour à l'affiche fixe et aux textes
+  const abandonner = () => {
+    echec = true;
+    activer(false);
+    scene.classList.remove('tissu--webgl');
+    ScrollTrigger.refresh();
+  };
+  const creer = () => {
+    if (drapeau || echec) return;
+    const debut = performance.now();
+    try {
+      drapeau = new Drapeau(toile, { surPerte: abandonner });
+      lirePapier();
+      journal('tissu', `drapeau créé en ${(performance.now() - debut).toFixed(0)} ms`);
+    } catch (erreur) {
+      console.warn('[tissu] drapeau indisponible', erreur);
+      abandonner();
+    }
+  };
+  ScrollTrigger.create({
+    trigger: scene,
+    start: 'top 300%',
+    end: 'bottom top',
+    onEnter: creer,
+    onEnterBack: creer,
+  });
 
   // --- État animé par le défilement -------------------------------------------
   const etapes = [...scene.querySelectorAll('[data-etape-tissu]')];
@@ -102,6 +122,7 @@ export function initTissu({ gsap, ScrollTrigger }) {
   let voileAffiche = -1;
 
   const rendre = (temps) => {
+    if (!drapeau) return;
     if (Math.abs(etat.voile - voileAffiche) > 0.005) {
       voileAffiche = etat.voile;
       decor.style.setProperty('--voile', voileAffiche.toFixed(3));
@@ -121,13 +142,15 @@ export function initTissu({ gsap, ScrollTrigger }) {
   };
 
   let actif = false;
-  const activer = (oui) => {
+  function activer(oui) {
+    if (oui && !drapeau) creer();
+    if (oui && echec) return;
     if (oui === actif) return;
     actif = oui;
     if (oui) gsap.ticker.add(rendre);
     else gsap.ticker.remove(rendre);
     journal('tissu', oui ? 'rendu actif' : 'rendu en pause');
-  };
+  }
   ScrollTrigger.create({
     trigger: scene,
     start: 'top bottom',
@@ -149,7 +172,7 @@ export function initTissu({ gsap, ScrollTrigger }) {
   let attente;
   const observateur = new ResizeObserver(() => {
     clearTimeout(attente);
-    attente = setTimeout(() => drapeau.redimensionner(), 120);
+    attente = setTimeout(() => drapeau?.redimensionner(), 120);
   });
   observateur.observe(toile);
 
@@ -159,6 +182,6 @@ export function initTissu({ gsap, ScrollTrigger }) {
     observateur.disconnect();
     removeEventListener('pointermove', quandBouge);
     document.removeEventListener('theme:change', lirePapier);
-    drapeau.detruire();
+    drapeau?.detruire();
   };
 }

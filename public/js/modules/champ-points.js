@@ -13,7 +13,13 @@
  * - les points absents d'une formation se replient sur un point présent (même position) :
  *   ils « naissent » des 400 de 1948, ou se fondent dans les 24 000 convocations ;
  * - aucune allocation par image ; rendu à la demande (`rendre`), la boucle est fournie
- *   par l'appelant (prologue.js, via le ticker de GSAP).
+ *   par l'appelant (prologue.js, via le ticker de GSAP) ;
+ * - performance : un point invisible dans ses deux formations est rejeté dès le vertex
+ *   shader (sinon les 62 600 points cachés, empilés sous les 400 de 1948, seraient tous
+ *   dessinés en transparent : c'est ce qui ralentissait le premier écran) ; seule la
+ *   première formation est calculée au chargement, les autres quand le navigateur est libre ;
+ * - `reduireQualite()` (appelé par prologue.js sur une machine lente) : résolution 1×, plus de
+ *   respiration, et le champ n'est redessiné que lorsque quelque chose change.
  */
 
 const SOMMETS = `#version 300 es
@@ -29,6 +35,7 @@ uniform float uIntro;
 uniform float uTemps;
 uniform vec2 uPointeur;
 uniform float uDpr;
+uniform float uRespiration;
 
 out float vAllume;
 out float vAlpha;
@@ -39,9 +46,20 @@ void main() {
   float t = clamp((uT - aGraine * 0.35) / 0.65, 0.0, 1.0);
   t = t * t * (3.0 - 2.0 * t);
 
+  float apparu = smoothstep(aGraine - 0.04, aGraine, uIntro);
+  vAlpha = mix(aDe.z, aVers.z, t) * apparu;
+  // Point invisible : rejeté hors de l'écran, il ne coûte aucun pixel au processeur graphique
+  if (vAlpha < 0.004) {
+    gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
+    gl_PointSize = 0.0;
+    vAllume = 0.0;
+    vTaille = 0.0;
+    return;
+  }
+
   vec2 p = mix(aDe.xy, aVers.xy, t);
   // Respiration : chaque point oscille de moins d'un pixel
-  p += vec2(sin(uTemps * 0.7 + aGraine * 40.0), cos(uTemps * 0.6 + aGraine * 31.0)) * 0.55;
+  p += vec2(sin(uTemps * 0.7 + aGraine * 40.0), cos(uTemps * 0.6 + aGraine * 31.0)) * 0.55 * uRespiration;
   // Le pointeur écarte la foule
   vec2 d = p - uPointeur;
   float dist = length(d);
@@ -52,12 +70,13 @@ void main() {
   }
 
   vAllume = mix(aDe.w, aVers.w, t);
-  float apparu = smoothstep(aGraine - 0.04, aGraine, uIntro);
-  vAlpha = mix(aDe.z, aVers.z, t) * apparu;
 
   vec2 clip = (p / uResolution) * 2.0 - 1.0;
   gl_Position = vec4(clip.x, -clip.y, 0.0, 1.0);
-  vTaille = mix(uTailleDe, uTailleVers, t) * uDpr * (1.0 + vAllume * 0.2);
+  // Un point qui naît a d'emblée la taille de sa nouvelle formation, un point qui disparaît
+  // garde la sienne : pas de gros points transparents pendant les transitions
+  float taille = aDe.z < 0.5 ? uTailleVers : (aVers.z < 0.5 ? uTailleDe : mix(uTailleDe, uTailleVers, t));
+  vTaille = taille * uDpr * (1.0 + vAllume * 0.2);
   gl_PointSize = max(1.0, vTaille);
 }`;
 
@@ -89,13 +108,12 @@ const DPR_MAX = 2;
 const ESPACEMENT_MAX = 26; // px CSS entre deux points, pour les petites formations
 
 export class ChampPoints {
-  /** Le navigateur sait-il afficher le champ ? */
+  /**
+   * Le navigateur connaît-il WebGL2 ? (Vérification sans créer de contexte, ce qui coûte
+   * cher ; si la carte graphique refuse, le constructeur échoue et l'appelant se replie.)
+   */
   static disponible() {
-    try {
-      return Boolean(document.createElement('canvas').getContext('webgl2'));
-    } catch {
-      return false;
-    }
+    return typeof WebGL2RenderingContext !== 'undefined';
   }
 
   /**
@@ -139,6 +157,7 @@ export class ChampPoints {
         'uEteint',
         'uAllume',
         'uAlphaEteint',
+        'uRespiration',
       ].map((nom) => [nom, gl.getUniformLocation(this.programme, nom)]),
     );
 
@@ -152,6 +171,10 @@ export class ChampPoints {
 
     this.tampons = formations.map(() => gl.createBuffer());
     this.donnees = formations.map(() => new Float32Array(this.n * 4));
+    this.pretes = formations.map(() => false);
+    this.dprMax = DPR_MAX;
+    this.respiration = true;
+    this.dernier = null; // état de la dernière image dessinée (rendu à la demande)
 
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
@@ -171,29 +194,68 @@ export class ChampPoints {
   /** Couleurs des points éteints et allumés (hex CSS), relues à chaque changement de thème. */
   definirCouleurs({ eteint, allume, alphaEteint }) {
     this.couleurs = { eteint: hexVersRvb(eteint), allume: hexVersRvb(allume), alphaEteint };
+    this.dernier = null;
   }
 
   /** Position du pointeur en px CSS relatifs à la toile, ou null quand il sort. */
   definirPointeur(x, y) {
     this.pointeur = x == null ? [-1e4, -1e4] : [x, y];
+    this.dernier = null;
   }
 
-  /** À appeler quand la taille de la toile change : recalcule les grilles et les envoie au GPU. */
+  /** Machine lente : résolution 1×, foule immobile, redessinée seulement quand elle change. */
+  reduireQualite() {
+    if (!this.respiration && this.dprMax === 1) return false;
+    this.respiration = false;
+    this.dprMax = 1;
+    this.ajusterToile();
+    return true;
+  }
+
+  /**
+   * À appeler quand la taille de la toile change. Renvoie false si elle n'a pas changé.
+   * Seule la première formation est recalculée tout de suite ; les autres le sont quand le
+   * navigateur est libre, ou au plus tard quand une transition en a besoin (`preparer`).
+   */
   redimensionner() {
+    const largeur = this.toile.clientWidth || innerWidth;
+    const hauteur = this.toile.clientHeight || innerHeight;
+    if (largeur === this.largeur && hauteur === this.hauteur) return false;
+    this.largeur = largeur;
+    this.hauteur = hauteur;
+    this.ajusterToile();
+    this.zoneCourante = this.zone(largeur, hauteur);
+    this.pretes.fill(false);
+    this.preparer(0);
+    const auRepos = window.requestIdleCallback ?? ((fn) => setTimeout(fn, 200));
+    for (let f = 1; f < this.formations.length; f++) auRepos(() => this.preparer(f));
+    return true;
+  }
+
+  ajusterToile() {
     const { gl, toile } = this;
-    this.dpr = Math.min(devicePixelRatio || 1, DPR_MAX);
-    this.largeur = toile.clientWidth || innerWidth;
-    this.hauteur = toile.clientHeight || innerHeight;
+    this.dpr = Math.min(devicePixelRatio || 1, this.dprMax);
     toile.width = Math.round(this.largeur * this.dpr);
     toile.height = Math.round(this.hauteur * this.dpr);
     gl.viewport(0, 0, toile.width, toile.height);
+    this.dernier = null;
+  }
 
-    const zone = this.zone(this.largeur, this.hauteur);
-    this.formations.forEach((formation, f) => {
-      this.tailles[f] = disposer(formation, zone, this.donnees[f], this.n, 1948 + f);
-      gl.bindBuffer(gl.ARRAY_BUFFER, this.tampons[f]);
-      gl.bufferData(gl.ARRAY_BUFFER, this.donnees[f], gl.STATIC_DRAW);
-    });
+  /** Calcule la grille d'une formation et l'envoie au GPU, si ce n'est pas déjà fait. */
+  preparer(f) {
+    if (this.pretes[f] || this.perdu) return;
+    const { gl } = this;
+    this.tailles[f] = disposer(
+      this.formations[f],
+      this.zoneCourante,
+      this.donnees[f],
+      this.n,
+      1948 + f,
+    );
+    gl.bindBuffer(gl.ARRAY_BUFFER, this.tampons[f]);
+    gl.bufferData(gl.ARRAY_BUFFER, this.donnees[f], gl.STATIC_DRAW);
+    this.pretes[f] = true;
+    this.dernier = null;
   }
 
   /**
@@ -208,6 +270,15 @@ export class ChampPoints {
     const de = Math.min(Math.floor(s), dernier);
     const vers = Math.min(de + 1, dernier);
     const t = de === vers ? 0 : s - de;
+
+    // Sans respiration, une image identique à la précédente n'est pas redessinée
+    if (!this.respiration) {
+      const d = this.dernier;
+      if (d && d.scene === s && d.intro === intro) return;
+      this.dernier = { scene: s, intro };
+    }
+    this.preparer(de);
+    this.preparer(vers);
 
     gl.clearColor(0, 0, 0, 0);
     gl.clear(gl.COLOR_BUFFER_BIT);
@@ -234,6 +305,7 @@ export class ChampPoints {
     gl.uniform3fv(u.uEteint, this.couleurs.eteint);
     gl.uniform3fv(u.uAllume, this.couleurs.allume);
     gl.uniform1f(u.uAlphaEteint, this.couleurs.alphaEteint);
+    gl.uniform1f(u.uRespiration, this.respiration ? 1 : 0);
 
     gl.drawArrays(gl.POINTS, 0, this.n);
   }
@@ -294,7 +366,8 @@ function disposer({ total, allumes, disposition }, zone, sortie, n, graine) {
     if (disposition === 'disperse') {
       // Tirage reproductible de `allumes` points parmi `total` (Fisher-Yates partiel)
       const aleatoire = generateur(graine);
-      const indices = Int32Array.from({ length: total }, (_, k) => k);
+      const indices = new Int32Array(total);
+      for (let k = 0; k < total; k++) indices[k] = k;
       for (let j = 0; j < Math.min(allumes, total); j++) {
         const r = j + Math.floor(aleatoire() * (total - j));
         [indices[j], indices[r]] = [indices[r], indices[j]];

@@ -119,9 +119,27 @@ export function initPrologue({ gsap, ScrollTrigger }) {
   }
 
   // --- Boucle de rendu : seulement quand le prologue est visible -------------
-  const rendre = (temps) => {
+  // Machine lente : si, une fois l'apparition finie, la médiane des images dépasse 28 ms
+  // (moins de ~35 images/s), le champ passe en qualité réduite (voir champ-points.js).
+  const durees = new Float32Array(60);
+  let nDurees = 0;
+  const surveiller = (dureeImage) => {
+    if (etat.intro < 1 || nDurees < 0) return;
+    durees[nDurees++] = dureeImage;
+    if (nDurees < durees.length) return;
+    const mediane = [...durees].sort((a, b) => a - b)[durees.length >> 1];
+    nDurees = 0;
+    if (mediane > 28 && champ.reduireQualite()) {
+      journal('prologue', `machine lente (${mediane.toFixed(0)} ms par image) : qualité réduite`);
+    } else if (mediane <= 28) {
+      nDurees = -1; // tout va bien : on arrête de surveiller
+    }
+  };
+
+  const rendre = (temps, dureeImage) => {
     champ.rendre({ scene: etat.scene, intro: etat.intro, temps });
     majCompteur(etat.scene);
+    surveiller(dureeImage);
   };
   let actif = false;
   const activer = (oui) => {
@@ -143,7 +161,7 @@ export function initPrologue({ gsap, ScrollTrigger }) {
 
   // --- Pointeur (souris uniquement : au toucher, on fait défiler) -------------
   const quandBouge = (event) => {
-    if (event.pointerType !== 'mouse') return;
+    if (event.pointerType !== 'mouse' || !actif) return;
     const r = toile.getBoundingClientRect();
     champ.definirPointeur(event.clientX - r.left, event.clientY - r.top);
   };
@@ -154,6 +172,7 @@ export function initPrologue({ gsap, ScrollTrigger }) {
 
   // --- Taille ----------------------------------------------------------------
   let attente;
+  // (le premier appel, à l'observation, ne recalcule rien : la taille n'a pas changé)
   const observateur = new ResizeObserver(() => {
     clearTimeout(attente);
     attente = setTimeout(() => champ.redimensionner(), 120);

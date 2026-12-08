@@ -170,12 +170,9 @@ const DPR_MAX = 2;
 const TAILLE = [2.2, 1.6]; // proportions 220 × 160
 
 export class Drapeau {
+  /** WebGL2 connu du navigateur ? (sans créer de contexte : voir ChampPoints.disponible) */
   static disponible() {
-    try {
-      return Boolean(document.createElement('canvas').getContext('webgl2'));
-    } catch {
-      return false;
-    }
+    return typeof WebGL2RenderingContext !== 'undefined';
   }
 
   /** @param {HTMLCanvasElement} toile @param {{ surPerte?: () => void }} options */

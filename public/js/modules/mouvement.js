@@ -48,22 +48,35 @@ export async function initMouvement() {
   await Promise.race([document.fonts?.ready, new Promise((r) => setTimeout(r, 1500))]);
 
   document.documentElement.classList.add('intro-geree');
-  // Ordre de création = ordre dans la page : la frise épinglée avant ce qui la suit
+
+  // Le premier écran d'abord (champ de points, titre) ; le reste ensuite, par petites
+  // tranches qui rendent la main au navigateur entre elles : sur une machine modeste, la
+  // page reste fluide au lieu de se figer le temps de tout préparer.
+  // Ordre de création = ordre dans la page : la frise épinglée avant ce qui la suit.
   lancer('prologue', () => initPrologue({ gsap, ScrollTrigger }));
   lancer('intro', intro);
-  lancer('hémicycle', () => initHemicycle({ gsap, ScrollTrigger }));
-  lancer('tissu', () => initTissu({ gsap, ScrollTrigger }));
-  lancer('frise', () => initFrise({ gsap, ScrollTrigger }));
-  lancer('titres', titres);
-  lancer('apparitions', apparitions);
-  lancer('textes éclairés', textesEclaires);
-  lancer('compteurs', compteurs);
-  lancer('graphiques', graphiques);
-  lancer('écriture', ecriture);
-  lancer('parallaxe', parallaxe);
+  const suite = [
+    ['hémicycle', () => initHemicycle({ gsap, ScrollTrigger })],
+    ['tissu', () => initTissu({ gsap, ScrollTrigger })],
+    ['frise', () => initFrise({ gsap, ScrollTrigger })],
+    ['titres', titres],
+    ['apparitions', apparitions],
+    ['textes éclairés', textesEclaires],
+    ['compteurs', compteurs],
+    ['graphiques', graphiques],
+    ['écriture', ecriture],
+    ['parallaxe', parallaxe],
+  ];
+  for (const [nom, fn] of suite) {
+    await rendreLaMain();
+    lancer(nom, fn);
+  }
 
-  ScrollTrigger.sort();
-  ScrollTrigger.refresh();
+  await rendreLaMain();
+  lancer('mesure des déclencheurs', () => {
+    ScrollTrigger.sort();
+    ScrollTrigger.refresh();
+  });
   // Les images et polices tardives changent les hauteurs : on remesure
   addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
 
@@ -80,12 +93,26 @@ export async function initMouvement() {
   journal('mouvement', `${ScrollTrigger.getAll().length} déclencheurs de défilement`);
 }
 
+/**
+ * Démarre une partie du mouvement. Sa durée est mesurée : elle s'affiche avec ?debug et
+ * dans l'onglet Performance des DevTools (mesures « mouvement › nom »).
+ */
+/** Laisse le navigateur traiter clics, défilement et affichage avant de continuer. */
+function rendreLaMain() {
+  if (globalThis.scheduler?.yield) return globalThis.scheduler.yield();
+  return new Promise((resolve) => setTimeout(resolve, 0));
+}
+
 function lancer(nom, fn) {
+  const debut = performance.now();
   try {
     fn();
   } catch (erreur) {
     console.error(`[mouvement] « ${nom} » a échoué`, erreur);
   }
+  const duree = performance.now() - debut;
+  performance.measure?.(`mouvement › ${nom}`, { start: debut, duration: duree });
+  journal('mouvement', `${nom} : ${duree.toFixed(1)} ms`);
 }
 
 /** Lenis, seul moteur de défilement doux, branché sur le ticker de GSAP et sur ScrollTrigger. */
@@ -230,14 +257,16 @@ function graphiques() {
       scrollTrigger: { trigger: piste, start: 'top 90%', once: true },
     });
   }
+  // Grilles d'unités (jusqu'à 630 carrés) : la grille se dévoile ligne après ligne, par un
+  // balayage CSS (mouvement.css). Animer chaque carré avec GSAP bloquait la page 2 s sur une
+  // machine modeste.
   for (const grille of gsap.utils.toArray('[data-unites]')) {
-    gsap.from(grille.children, {
-      scale: 0,
-      opacity: 0,
-      duration: 0.35,
-      ease: 'back.out(2)',
-      stagger: { amount: 1.6, from: 'start' },
-      scrollTrigger: { trigger: grille, start: 'top 85%', once: true },
+    grille.classList.add('unites--anime');
+    ScrollTrigger.create({
+      trigger: grille,
+      start: 'top 85%',
+      once: true,
+      onEnter: () => grille.classList.add('est-visible'),
     });
   }
 }

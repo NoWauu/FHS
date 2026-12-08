@@ -86,8 +86,8 @@
      ------------------------------------------------------------------------ */
   .entete {
     @apply fixed inset-x-0 top-0 z-50 border-b border-trait transition-[background-color,border-color] duration-500;
-    background: color-mix(in oklab, var(--color-fond) 92%, transparent);
-    backdrop-filter: blur(10px);
+    /* Pas de flou d'arrière-plan : au-dessus des canvas WebGL, il serait recalculé à chaque image */
+    background: color-mix(in oklab, var(--color-fond) 96%, transparent);
   }
   /* Au-dessus du prologue de l'accueil : l'en-tête s'efface devant le champ de points */
   .entete--transparent {
@@ -291,7 +291,7 @@
 
   /* Étapes chiffrées */
   .scene {
-    @apply w-full max-w-[29rem] border-l-2 border-accent bg-fond/85 py-6 pr-6 pl-6 backdrop-blur-[2px] max-lg:max-w-none;
+    @apply w-full max-w-[29rem] border-l-2 border-accent bg-fond/92 py-6 pr-6 pl-6 max-lg:max-w-none;
   }
   .scene__annee {
     @apply font-pochoir text-[clamp(1.75rem,3vw,2.5rem)] leading-none font-extrabold text-accent;

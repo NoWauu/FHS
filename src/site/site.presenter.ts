@@ -119,7 +119,10 @@ export class SitePresenter {
 
   /** Scène « Personne à 61 » : sièges placés, et ce qui manque à chaque bloc pour gouverner. */
   private knesset(k: SiteContent['maintenant']['knesset']) {
-    const blocs = k.blocs.map((bloc) => ({ ...bloc, manque: Math.max(0, k.majorite - bloc.sieges) }));
+    const blocs = k.blocs.map((bloc) => ({
+      ...bloc,
+      manque: Math.max(0, k.majorite - bloc.sieges),
+    }));
     const parId = new Map(blocs.map((bloc) => [bloc.id, bloc]));
     return {
       ...k,

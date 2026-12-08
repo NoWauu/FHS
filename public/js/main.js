@@ -35,9 +35,12 @@ const interface_ = {
 };
 
 for (const [nom, init] of Object.entries(interface_)) {
+  const debut = performance.now();
   try {
     init();
-    journal('main', `module « ${nom} » prêt`);
+    const duree = performance.now() - debut;
+    performance.measure?.(`interface › ${nom}`, { start: debut, duration: duree });
+    journal('main', `module « ${nom} » prêt (${duree.toFixed(1)} ms)`);
   } catch (erreur) {
     console.error(`[site] le module « ${nom} » a échoué au démarrage`, erreur);
   }

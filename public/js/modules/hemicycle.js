@@ -53,14 +53,13 @@ export function initHemicycle({ gsap, ScrollTrigger }) {
     journal('hemicycle', 'étape', etape.dataset.montre || '(seuil)');
   };
 
-  // Entrée : les sièges apparaissent du centre vers les bords
-  gsap.from(sieges, {
-    scale: 0,
-    transformOrigin: '50% 50%',
-    duration: 0.5,
-    ease: 'back.out(2)',
-    stagger: { amount: 0.9, from: 'center' },
-    scrollTrigger: { trigger: scene, start: 'top 65%', once: true },
+  // Entrée : les sièges apparaissent du centre vers les bords. Animation CSS (scenes.css),
+  // décalée par --entree, calculé côté serveur : aucun calcul par siège ici.
+  ScrollTrigger.create({
+    trigger: scene,
+    start: 'top 65%',
+    once: true,
+    onEnter: () => scene.classList.add('hemicycle--entree'),
   });
 
   for (const etape of etapes) {
